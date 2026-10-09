@@ -6,8 +6,10 @@ const http = require('http'),
   fs = require('fs'),
   path = require('path'),
   {spawn} = require('child_process');
-const PORT = 18743,
-  HOST = '127.0.0.1',
+// --web mantém o servidor ativo e permite acesso pelo proxy do Replit.
+const WEB = process.argv.includes('--web');
+const PORT = WEB ? 5000 : 18743,
+  HOST = WEB ? '0.0.0.0' : '127.0.0.1',
   ORIGIN = `http://${HOST}:${PORT}`,
   ROOT = path.join(__dirname, 'app');
 const profile = path.join(process.env.LOCALAPPDATA || __dirname, 'MundiData3D', 'perfil');
@@ -22,7 +24,7 @@ function log(s) {
   fs.appendFileSync(logFile, new Date().toISOString() + ' ' + s + '\n');
 }
 function openApp() {
-  if (process.argv.includes('--no-open')) return;
+  if (WEB || process.argv.includes('--no-open')) return;
   const candidates = [
     path.join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)', 'Microsoft/Edge/Application/msedge.exe'),
     path.join(process.env.ProgramFiles || 'C:/Program Files', 'Microsoft/Edge/Application/msedge.exe'),
@@ -57,9 +59,9 @@ const mime = {
 const server = http.createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  if (!WEB) res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Cache-Control', 'no-cache');
-  if (req.headers.host !== `${HOST}:${PORT}`) {
+  if (!WEB && req.headers.host !== `${HOST}:${PORT}`) {
     res.writeHead(403);
     res.end('Host inválido');
     return;
@@ -70,7 +72,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (req.url === '/api/heartbeat') {
-    if (req.method !== 'POST' || req.headers['x-mundidata'] !== '1' || req.headers.origin !== ORIGIN) {
+    if (req.method !== 'POST' || req.headers['x-mundidata'] !== '1' || (!WEB && req.headers.origin !== ORIGIN)) {
       res.writeHead(403);
       res.end();
       return;
@@ -154,6 +156,10 @@ const server = http.createServer((req, res) => {
   });
 });
 server.on('error', err => {
+  if (WEB) {
+    console.error(err);
+    process.exit(1);
+  }
   if (err.code !== 'EADDRINUSE') {
     log(err.message);
     process.exitCode = 1;
@@ -180,6 +186,10 @@ server.on('error', err => {
 });
 server.listen(PORT, HOST, () => {
   log('Aplicativo iniciado em ' + ORIGIN);
+  if (WEB) {
+    console.log('MundiData 3D disponível na porta ' + PORT);
+    return;
+  }
   openApp();
   const timer = setInterval(() => {
     if (Date.now() - lastHeartbeat > 180000) {
