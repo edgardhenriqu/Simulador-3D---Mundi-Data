@@ -384,6 +384,10 @@ dialog h2 {
   background: white;
   border-radius: 5px;
 }
+#docPreview[hidden],
+#pdfLink[hidden] {
+  display: none;
+}
 #docTools {
   display: flex;
   gap: 10px;

@@ -796,10 +796,20 @@ function openDoc(id) {
   if (!d) return;
   activeDoc = d;
   $('docTitle').textContent = d.name;
-  $('docPreview').src = d.preview;
-  $('pdfLink').href = d.url + '#page=' + d.page;
-  $('pdfLink').textContent = 'Abrir PDF completo · ' + d.pages + ' páginas';
-  $('docNote').textContent = d.status + ' · ' + d.note + ' Prévia: página ' + d.page + '.';
+  // Na versão web os documentos confidenciais não são publicados: sem url/preview, só os dados descritivos aparecem.
+  $('docPreview').hidden = !d.preview;
+  if (d.preview) $('docPreview').src = d.preview;
+  else $('docPreview').removeAttribute('src');
+  $('pdfLink').hidden = !d.url;
+  if (d.url) {
+    $('pdfLink').href = d.url + '#page=' + d.page;
+    $('pdfLink').textContent = 'Abrir PDF completo · ' + d.pages + ' páginas';
+  }
+  $('docNote').textContent =
+    d.status +
+    ' · ' +
+    d.note +
+    (d.preview ? ' Prévia: página ' + d.page + '.' : ' Documento disponível somente no aplicativo instalado.');
   $('locateDoc').disabled = !floors[d.floor];
   if (!$('documentDialog').open) $('documentDialog').showModal();
 }

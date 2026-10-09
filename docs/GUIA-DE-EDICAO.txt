@@ -99,3 +99,11 @@ As cores dos fundos seguem configuracoes.js. A opção de modo escuro escolhida 
 Retomar uma sessão ou abrir uma vista salva pode restaurar a altura e a escala dessa vista. Salve novas vistas depois de mudar esses parâmetros.
 Use números com ponto decimal (2.7), preserve aspas, vírgulas, colchetes e chaves.
 As validações ajudam com medidas inválidas, mas não detectam sobreposição física ou incompatibilidade com as plantas.
+
+VERSÃO WEB (SEM DOCUMENTOS CONFIDENCIAIS)
+Para hospedar o simulador na internet, gere a pasta "web" e publique somente ela:
+  runtime\node.exe ferramentas\gerar-web.cjs
+A geração não copia app/MundiData-arquivos (PDFs, prévias e inventário) e retira os links do catálogo.
+Na web, a biblioteca mostra apenas nome, disciplina e observações de cada documento.
+A pasta "web" é recriada a cada geração; gere de novo depois de editar arquivos em app/.
+Nunca publique a pasta "app": ela contém os documentos confidenciais.

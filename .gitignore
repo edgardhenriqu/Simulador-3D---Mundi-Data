@@ -3,3 +3,5 @@ runtime/node.exe
 # Arquivos temporários de ferramentas de desenvolvimento.
 node_modules/
 package-lock.json
+# Versão web gerada por ferramentas/gerar-web.cjs (recriada a cada geração).
+web/
