@@ -17,6 +17,13 @@ launch Microsoft Edge, and stays running when no browser is open. The original
 Windows mode (`node server.cjs`, port 18743) keeps its local-only restrictions,
 Edge launcher, and three-minute idle shutdown.
 
+## Publishing
+
+The Autoscale publish command is `node server.cjs --web`, with no build step.
+The C# source is only for the Windows launcher; `dotnet run` is not a web-server
+command for this repository. Changes to publishing settings take effect on the
+next publish, not on an existing deployment.
+
 ## Project structure
 
 - `app/index.html`, `app/css/`, `app/js/`: existing viewer.
