@@ -1,0 +1,255 @@
+{
+  "pdfs": [
+    {
+      "id": "D01",
+      "ocorrencias_removidas": 1,
+      "sha256": "74fee214a2621d2392c0a7934a0baf242bd36e52a3dbe14579e498baad75d431"
+    },
+    {
+      "id": "D02",
+      "ocorrencias_removidas": 1,
+      "sha256": "c071912eeb52ec1fb30ef818e2444554691ebc2dcb1d3c37a16b30b0a87c180e"
+    },
+    {
+      "id": "D03",
+      "ocorrencias_removidas": 1,
+      "sha256": "cbdf163a0380c79e5bff76f80afd9f47c029c23878abb66c667aa5bf660c4db7"
+    },
+    {
+      "id": "D04",
+      "ocorrencias_removidas": 1,
+      "sha256": "bbcfaa196e9d6fdfeb9bec308dc34e89218eabca745460cae26c02c148c3d83e"
+    },
+    {
+      "id": "D05",
+      "ocorrencias_removidas": 1,
+      "sha256": "63cb5740b6c47371ba6dfc7c4c9282bd10167746c9d396d7bd6404f51ca2edbc"
+    },
+    {
+      "id": "D06",
+      "ocorrencias_removidas": 1,
+      "sha256": "f3d2aa048e4220a0a611941a15e050b2188aa83ad19935076f20be62dcb4d933"
+    },
+    {
+      "id": "D07",
+      "ocorrencias_removidas": 1,
+      "sha256": "0b170747fa92a0efcd8dbf788d80db55234afdf5dc8c0680e8ca164162110ad8"
+    },
+    {
+      "id": "D08",
+      "ocorrencias_removidas": 1,
+      "sha256": "76a22731bc502fbae6165fcc9e2cd0a4b8857a7f6ec8350c1867479ee160da8f"
+    },
+    {
+      "id": "D09",
+      "ocorrencias_removidas": 0,
+      "sha256": "e1ac10ee3ae25baee93239d5d7694fe4d1f5690ad180ed3a8e662e76edc4b9bc"
+    },
+    {
+      "id": "D10",
+      "ocorrencias_removidas": 1,
+      "sha256": "12a496d0cf19d3259091505d2a96aa6a972afb09553dfa26b7507a3900219db5"
+    },
+    {
+      "id": "D11",
+      "ocorrencias_removidas": 1,
+      "sha256": "a4341e014f17ab03c6a2c7d54a4ca36b7912c5fef2cc85953cb9fe2e20475424"
+    },
+    {
+      "id": "D12",
+      "ocorrencias_removidas": 1,
+      "sha256": "23dddace3428149119b5c28c389de3197ffb2fc5246339cb613fa742e622d9e6"
+    },
+    {
+      "id": "D13",
+      "ocorrencias_removidas": 1,
+      "sha256": "3ea5cd851978fa051d31c34fdd489cc8243e748efbe34a2ca25f0fec72b75750"
+    },
+    {
+      "id": "D14",
+      "ocorrencias_removidas": 5,
+      "sha256": "c30d6018cd664c3178923dbff5ba68e44fc43c9a2aa205ed5be8233cb28ca96a"
+    },
+    {
+      "id": "D15",
+      "ocorrencias_removidas": 0,
+      "sha256": "131e267764486f4169e3a05fbe6de406a3c111fdd8838f5d787dc9239e1b551e"
+    },
+    {
+      "id": "D16",
+      "ocorrencias_removidas": 0,
+      "sha256": "10d9c6811e9e588bfc5ffd59581c7ed39d5b8d6c69cb0797b6549238ecfabc4f"
+    },
+    {
+      "id": "D17",
+      "ocorrencias_removidas": 0,
+      "sha256": "8931c91a972036fe838ad33288866b73da22a5a436ec7f870901fa2b16850d88"
+    },
+    {
+      "id": "D18",
+      "ocorrencias_removidas": 0,
+      "sha256": "9227968c3d3bba2a7d17938640c24baecf4d19acbef25b3a7427dca993d29c53"
+    },
+    {
+      "id": "D19",
+      "ocorrencias_removidas": 0,
+      "sha256": "0fe167dbcb84c793b6404be2b10e1dcea98d86ade16676fa8488bac3ffe8486a"
+    },
+    {
+      "id": "D20",
+      "ocorrencias_removidas": 0,
+      "sha256": "fe1f56292526404f85ae2bc6e1fc371093396fb10e1f011a1f25c08bc51f631e"
+    },
+    {
+      "id": "D21",
+      "ocorrencias_removidas": 0,
+      "sha256": "bd89dd88522587cdf14edf781f06762261ef71fba2db1913880bfbe99465e253"
+    },
+    {
+      "id": "D22",
+      "ocorrencias_removidas": 0,
+      "sha256": "1bf26e03edb7b2acd0cc10f01c430443477206e100cb9581d3871c7b1505f412"
+    },
+    {
+      "id": "D23",
+      "ocorrencias_removidas": 0,
+      "sha256": "85278a0bd87a0da7e7d3814f92a6a537d3e03f47b39bbd4dba266929ddedb6c4"
+    },
+    {
+      "id": "D24",
+      "ocorrencias_removidas": 0,
+      "sha256": "aa5838c4765327169d91826451757c3db75a4c57d3836e39ef2fb7758fa004c3"
+    },
+    {
+      "id": "D25",
+      "ocorrencias_removidas": 5,
+      "sha256": "889b8570486070e9150f636d48b74850ef9a5e41ff3f8508f75e395881204759"
+    },
+    {
+      "id": "D26",
+      "ocorrencias_removidas": 5,
+      "sha256": "ef6d8af81b2f04270c993a9ef51e29a55b51ca95b911100ee80f13f402d43e2d"
+    },
+    {
+      "id": "D27",
+      "ocorrencias_removidas": 5,
+      "sha256": "89a95188688601086ebb600b7930bf41f0cb3dcb330ade90f196ddc6e6a3cb19"
+    },
+    {
+      "id": "D28",
+      "ocorrencias_removidas": 5,
+      "sha256": "2f821632591c5e17cddabbc25fbb16a097a7a872f6cbb71769d46831cd29269e"
+    },
+    {
+      "id": "D29",
+      "ocorrencias_removidas": 5,
+      "sha256": "5d7b8c8f7144d5a1ec04a6ff0b005e8dea1c1d8185e5f8820b96ec39d6a20663"
+    },
+    {
+      "id": "D30",
+      "ocorrencias_removidas": 5,
+      "sha256": "2bcba840992c1af31a67e4d0ee31e83f4dcc51014501de17b161da0deb6a2925"
+    },
+    {
+      "id": "D31",
+      "ocorrencias_removidas": 5,
+      "sha256": "1c7e0d0fe078356eb64ad714772f2775942f5300de9b04f5fa33083972e3b482"
+    },
+    {
+      "id": "D32",
+      "ocorrencias_removidas": 5,
+      "sha256": "599344ae5560ded3898b3b93e1896a31c0f05ec83f23727a115e92aeadb36fdf"
+    },
+    {
+      "id": "D33",
+      "ocorrencias_removidas": 13,
+      "sha256": "1f33ae886b15478efa4fd9f8fe8e9bed0f974d7efb2b05c6d3a84d7041564b8c"
+    },
+    {
+      "id": "D34",
+      "ocorrencias_removidas": 13,
+      "sha256": "6583746e78fc849bb33a3e064f9a143fbedc31b25e6561b0fb01c2be509b83c5"
+    },
+    {
+      "id": "D35",
+      "ocorrencias_removidas": 15,
+      "sha256": "e154bec00fe19e42b7783440da92aec526ae97dabf383fabd31a313fb3dc3f22"
+    },
+    {
+      "id": "D36",
+      "ocorrencias_removidas": 15,
+      "sha256": "7c0b23acfcdcbdfe20ac5680e72d6e737eb49f1b76d3992d8229025246a9c766"
+    },
+    {
+      "id": "D37",
+      "ocorrencias_removidas": 15,
+      "sha256": "725b6ef44c38bc4cd2416e6622740c6156ce33c054af2bb217c2fce7505958db"
+    },
+    {
+      "id": "D38",
+      "ocorrencias_removidas": 13,
+      "sha256": "9df58567c1d5e7989f27dd68de997b12863c86cb319d2c41e9fbcfab9a208054"
+    },
+    {
+      "id": "D39",
+      "ocorrencias_removidas": 13,
+      "sha256": "329fe2ee21d97b710d90e13ed7cfab8a62b9d420ca178ca6680ad1ae206e420c"
+    },
+    {
+      "id": "D40",
+      "ocorrencias_removidas": 13,
+      "sha256": "e3fd96712c9e2389c3f52e756bb976052a7893260126edcd0dfbadf930c062fa"
+    },
+    {
+      "id": "D41",
+      "ocorrencias_removidas": 13,
+      "sha256": "c0a590bc742f158f4596d4c6eea1dd8a82515ccce881d764a39fc4329c2a5842"
+    },
+    {
+      "id": "D42",
+      "ocorrencias_removidas": 1,
+      "sha256": "4f81b671cc1a14cd3d55f2c5dbe43cb3484c96a5d1121b3c8057a72cefb383ad"
+    },
+    {
+      "id": "D43",
+      "ocorrencias_removidas": 1,
+      "sha256": "caf0de3179a76fdb31305021b3873dd7492a3fcabaf3149580cd445f523114a6"
+    },
+    {
+      "id": "D44",
+      "ocorrencias_removidas": 1,
+      "sha256": "ee6accf061b317554a9be6a69329ad7df2c05b74e9419acdd41f5b665c9d9577"
+    },
+    {
+      "id": "D45",
+      "ocorrencias_removidas": 1,
+      "sha256": "88b651e7cf59df3270f42ff4cf3fc536543dd4c1a203388cdbf8d963948348c3"
+    },
+    {
+      "id": "D46",
+      "ocorrencias_removidas": 1,
+      "sha256": "25b76f29583153a964208627f949144d24b2261f504af74df0f61cb51cafd3eb"
+    },
+    {
+      "id": "D47",
+      "ocorrencias_removidas": 1,
+      "sha256": "0373d12a961fa7571821150701fa235b5b34b2fd559e8ab2cecb3c9426f89f8d"
+    },
+    {
+      "id": "D48",
+      "ocorrencias_removidas": 1,
+      "sha256": "1b3962b2d20651d08cb1b4bbcae6e9874c423e7ae2380a4c2b56db6e472ce993"
+    },
+    {
+      "id": "D49",
+      "ocorrencias_removidas": 1,
+      "sha256": "468725d6b2d173b7451bdfa45df4a86c6783f7ffbc9a291011baec81c885e879"
+    },
+    {
+      "id": "D50",
+      "ocorrencias_removidas": 1,
+      "sha256": "9314e48b522304a65eb1580fa5d72fb57854ac79d744c2b98de8d14da274e06a"
+    }
+  ],
+  "totalRemovido": 189
+}

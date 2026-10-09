@@ -1,0 +1,288 @@
+MundiData - MODELO 3D INTEGRADO
+Versão de integração: 08/10/2026
+
+COMO ABRIR
+Extraia todo o ZIP para uma pasta. Dê dois cliques em MundiData3D.exe; ele abre o modelo no Microsoft Edge.
+Mantenha a pasta app/MundiData-arquivos dentro da instalação. Não é necessário instalar programas ou acessar a internet.
+
+NAVEGAÇÃO
+Selecione um pavimento. Em Visão geral, arraste para girar, role para aproximar e use o botão direito para deslocar.
+Em Caminhar, use W/A/S/D ou as setas e arraste para olhar. Shift acelera. Esc volta à visão geral.
+Clique em um equipamento para consultar as referências vinculadas. Plantas e diagramas oferece busca em todos os documentos.
+
+CONTEÚDO
+- Quatro pavimentos: 2º subsolo, 1º subsolo, térreo e cobertura.
+- Geometria simplificada de paredes, pilares e principais equipamentos.
+- Camadas de climatização em planta, alinhadas pela malha de pilares.
+- Marcadores de detecção no piso e no forro, extraídos dos símbolos dos PDFs.
+- 50 PDFs de apresentação, com 155 páginas, preservados integralmente e vinculados na biblioteca.
+- Isométricos de gás, unifilar geral, fluxogramas e cadernos de painéis disponíveis para consulta.
+
+LIMITAÇÕES E DECISÕES
+Pé-direito inicial de 2,70 m. Escala-base horizontal nominal 1:100, não validada por levantamento.
+Alturas e acabamentos dos equipamentos são ilustrativos. Os contornos curvos e algumas divisórias foram simplificados.
+A separação vertical dos pavimentos serve somente à visualização; não representa cotas reais do edifício.
+A escada é esquemática. A navegação entre andares usa o seletor. Desníveis, lajes e piso elevado não foram detalhados.
+As camadas de climatização são traçados e símbolos 2D registrados, não redes volumétricas com alturas e diâmetros definidos.
+As posições verticais dos detectores são estimadas. Símbolos duplos foram mantidos conforme os desenhos, sem presumir equivalência física.
+Isométricos de gás sem escala e conexões de diagramas elétricos/óleo diesel não foram convertidos em percursos físicos presumidos.
+A vista de caixa d'água da prancha de climatização permanece como referência no PDF completo, sem criação de outro pavimento.
+FC-11 e FC-12 aparecem invertidos entre civil e climatização do térreo; foi adotada a identificação civil.
+Alguns carimbos de painéis mencionam 1º subsolo para equipamentos que o civil e o diagrama situam no térreo. Foi adotada a posição civil.
+Onze arquivos não apresentam desenho visível em suas páginas: CLIMA-Layout2, QDAR-A/B-CT, QDDC-A/B-S1.1/1.2/1.3-CT e QDLAN-A/B-S1. Foram mantidos, sinalizados e não usados para inventar conteúdo.
+Este arquivo é uma reconstrução para visualização, não um BIM executivo ou as-built validado.
+
+DOCUMENTOS E USO NA INTEGRAÇÃO
+
+D01 | ON-CIV-TOTV020A02-PRI-1SS-F02-R06-LAYOUT GERAL-A1.pdf
+1 página(s) | Geometria 3D
+Base para contorno, divisórias e posição dos equipamentos.
+Arquivo: MundiData-arquivos/plantas/D01.pdf
+
+D02 | ON-CIV-TOTV020A02-PRI-2SS-F01-R06-LAYOUT-A1.pdf
+1 página(s) | Geometria 3D
+Base para contorno, divisórias e posição dos equipamentos.
+Arquivo: MundiData-arquivos/plantas/D02.pdf
+
+D03 | ON-CIV-TOTV020A02-PRI-COB-F04-R06-LAYOUT-A1.pdf
+1 página(s) | Geometria 3D
+Base para contorno, divisórias e posição dos equipamentos.
+Arquivo: MundiData-arquivos/plantas/D03.pdf
+
+D04 | ON-CIV-TOTV020A02-PRI-TER-F03-R06-LAYOUT-A1.pdf
+1 página(s) | Geometria 3D
+Base para contorno, divisórias e posição dos equipamentos.
+Arquivo: MundiData-arquivos/plantas/D04.pdf
+
+D05 | ON-CLI-TOTV020A02-PRI-GER-F01-R02-FLUXOGRAMA-A0.pdf
+1 página(s) | Referência
+
+Arquivo: MundiData-arquivos/plantas/D05.pdf
+
+D06 | ON-CLI-TOTV020A02-PRI-GER-F02-R02-CLIMA-A0.pdf
+1 página(s) | Camada alinhada
+Traçados e símbolos em planta. Não representa cotas verticais ou tubulações volumétricas.
+Arquivo: MundiData-arquivos/plantas/D06.pdf
+
+D07 | ON-CLI-TOTV020A02-PRI-GER-F03-R02-DETALHES-A0.pdf
+1 página(s) | Referência
+
+Arquivo: MundiData-arquivos/plantas/D07.pdf
+
+D08 | ON-CLI-TOTV020A02-PRI-GER-F04-R02-CLIMA-A0.pdf
+1 página(s) | Camada alinhada
+Traçados e símbolos em planta. Não representa cotas verticais ou tubulações volumétricas.
+Arquivo: MundiData-arquivos/plantas/D08.pdf
+
+D09 | ON-CLI-TOTV020A02-PRI-GER-F04-R02-CLIMA-Layout2.pdf
+1 página(s) | Sem desenho visível
+Conferência visual das 1 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D09.pdf
+
+D10 | ON-CLI-TOTV020A02-PRI-GER-F05-R02-CLIMA-A0.pdf
+1 página(s) | Camada alinhada
+Traçados e símbolos em planta. Não representa cotas verticais ou tubulações volumétricas.
+Arquivo: MundiData-arquivos/plantas/D10.pdf
+
+D11 | ON-CLI-TOTV020A02-PRI-GER-F06-R02-QDBOMBAS-A2.pdf
+1 página(s) | Referência
+
+Arquivo: MundiData-arquivos/plantas/D11.pdf
+
+D12 | ON-ELE-TOTV020A02-PRI-GER-F01-R07-DIAGRAMA UNIFILAR-UNIFILAR GERAL A0.pdf
+1 página(s) | Referência
+
+Arquivo: MundiData-arquivos/plantas/D12.pdf
+
+D13 | ON-OLD-TOTV020A02-PRI-GER-F01-R00-OLD-FLUXOGRAMA.pdf
+1 página(s) | Referência
+
+Arquivo: MundiData-arquivos/plantas/D13.pdf
+
+D14 | ON-PEL-TOTV020A02-F01-R00-QD-OLD-1.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D14.pdf
+
+D15 | ON-PEL-TOTV020A02-F01-R00-QDAR-A-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D15.pdf
+
+D16 | ON-PEL-TOTV020A02-F01-R00-QDAR-B-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D16.pdf
+
+D17 | ON-PEL-TOTV020A02-F01-R00-QDDC-A-S1.1-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D17.pdf
+
+D18 | ON-PEL-TOTV020A02-F01-R00-QDDC-A-S1.2-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D18.pdf
+
+D19 | ON-PEL-TOTV020A02-F01-R00-QDDC-A-S1.3-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D19.pdf
+
+D20 | ON-PEL-TOTV020A02-F01-R00-QDDC-B-S1.1-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D20.pdf
+
+D21 | ON-PEL-TOTV020A02-F01-R00-QDDC-B-S1.2-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D21.pdf
+
+D22 | ON-PEL-TOTV020A02-F01-R00-QDDC-B-S1.3-CT.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D22.pdf
+
+D23 | ON-PEL-TOTV020A02-F01-R00-QDLAN-A-S1.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D23.pdf
+
+D24 | ON-PEL-TOTV020A02-F01-R00-QDLAN-B-S1.pdf
+4 página(s) | Sem desenho visível
+Conferência visual das 4 páginas: não foi encontrado desenho utilizável.
+Arquivo: MundiData-arquivos/plantas/D24.pdf
+
+D25 | ON-PEL-TOTV020A02-F01-R00-QDNB-A.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D25.pdf
+
+D26 | ON-PEL-TOTV020A02-F01-R00-QDNB-B.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D26.pdf
+
+D27 | ON-PEL-TOTV020A02-F01-R00-QDWAN-A-S1.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D27.pdf
+
+D28 | ON-PEL-TOTV020A02-F01-R00-QDWAN-B-S1.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D28.pdf
+
+D29 | ON-PEL-TOTV020A02-F01-R00-QGBT-REDE A.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D29.pdf
+
+D30 | ON-PEL-TOTV020A02-F01-R00-QGBT-REDE B.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D30.pdf
+
+D31 | ON-PEL-TOTV020A02-F01-R00-QGP-A.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D31.pdf
+
+D32 | ON-PEL-TOTV020A02-F01-R00-QGP-B.pdf
+4 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D32.pdf
+
+D33 | ON-PEL-TOTV020A02-F01-R02-QD-ITS-01.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D33.pdf
+
+D34 | ON-PEL-TOTV020A02-F01-R02-QD-ITS-1P.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D34.pdf
+
+D35 | ON-PEL-TOTV020A02-F01-R02-QDAC-A-S1.1.pdf
+7 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D35.pdf
+
+D36 | ON-PEL-TOTV020A02-F01-R02-QDAC-B-S1.1.pdf
+7 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D36.pdf
+
+D37 | ON-PEL-TOTV020A02-F01-R02-QDAC-B-S1.2.pdf
+7 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D37.pdf
+
+D38 | ON-PEL-TOTV020A02-F01-R02-QDS-AB-CT.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D38.pdf
+
+D39 | ON-PEL-TOTV020A02-F01-R02-QDS-AB-S1.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D39.pdf
+
+D40 | ON-PEL-TOTV020A02-F01-R02-QDS-AB-S2.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D40.pdf
+
+D41 | ON-PEL-TOTV020A02-F01-R02-QDS-AB-TR.pdf
+6 página(s) | Painel vinculado
+Caderno completo disponível. Posição física adotada do layout civil.
+Arquivo: MundiData-arquivos/plantas/D41.pdf
+
+D42 | ON-SEG-TOTV020A02-PRI-1SS-F01-R00-DET PISO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D42.pdf
+
+D43 | ON-SEG-TOTV020A02-PRI-1SS-F05-R00-DET FORRO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D43.pdf
+
+D44 | ON-SEG-TOTV020A02-PRI-1SS-F08-R00-GÁS-A1.pdf
+1 página(s) | Isométrico vinculado
+Isométrico sem escala. Consultável sem projeção espacial presumida.
+Arquivo: MundiData-arquivos/plantas/D44.pdf
+
+D45 | ON-SEG-TOTV020A02-PRI-2SS-F04-R00-DET FORRO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D45.pdf
+
+D46 | ON-SEG-TOTV020A02-PRI-COB-F03-R00-DET PISO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D46.pdf
+
+D47 | ON-SEG-TOTV020A02-PRI-COB-F07-R00-DET FORRO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D47.pdf
+
+D48 | ON-SEG-TOTV020A02-PRI-TER-F02-R00-DET PISO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D48.pdf
+
+D49 | ON-SEG-TOTV020A02-PRI-TER-F06-R00-DET FORRO-A1.pdf
+1 página(s) | Pontos em 3D
+Símbolos posicionados pelo PDF; alturas de visualização estimadas.
+Arquivo: MundiData-arquivos/plantas/D49.pdf
+
+D50 | ON-SEG-TOTV020A02-PRI-TER-F09-R00-GÁS-A1.pdf
+1 página(s) | Isométrico vinculado
+Isométrico sem escala. Consultável sem projeção espacial presumida.
+Arquivo: MundiData-arquivos/plantas/D50.pdf
+
+IDENTIDADE VISUAL
+Logo fornecida pelo usuário. As cópias de apresentação dos PDFs tiveram o nome do cliente removido. Os documentos originais recebidos permanecem em Downloads.

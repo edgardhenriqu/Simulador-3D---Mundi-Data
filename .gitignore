@@ -1,0 +1,5 @@
+# Runtime Node.js portátil (89 MB): faz parte da distribuição, mas não é código do projeto.
+runtime/node.exe
+# Arquivos temporários de ferramentas de desenvolvimento.
+node_modules/
+package-lock.json

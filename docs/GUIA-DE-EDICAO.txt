@@ -1,0 +1,101 @@
+SIMULADOR 3D — EDIÇÃO MANUAL DO CÓDIGO
+
+COMO COMEÇAR
+1. Faça uma cópia da pasta MundiData3D antes de alterar o projeto.
+2. Abra a pasta MundiData3D no seu editor de código.
+3. Comece por app/edicao/configuracoes.js ou pelo arquivo do pavimento.
+4. Salve o arquivo e pressione Ctrl+R na janela do simulador.
+Não é necessário compilar nem instalar bibliotecas. Mantenha o aplicativo aberto pelo executável.
+Se houver um erro, a faixa vermelha mostra o arquivo e, quando disponível, a linha.
+
+ARQUIVOS PRINCIPAIS
+app/edicao/configuracoes.js — nome, pé-direito inicial, escala horizontal, animações e cores principais.
+app/edicao/segundo-subsolo.js — paredes, pilares, equipamentos e ambientes do 2º subsolo.
+app/edicao/primeiro-subsolo.js — dados do 1º subsolo.
+app/edicao/terreo.js — dados do térreo.
+app/edicao/cobertura.js — dados da cobertura.
+app/edicao/documentos.js — catálogo e links dos documentos. Alterar um link não copia o PDF: coloque o arquivo na pasta correspondente.
+
+COMO EDITAR UM EQUIPAMENTO
+Procure o nome, por exemplo "Gerador G4", em terreo.js.
+x e z: posição horizontal no desenho original.
+w e d: largura e profundidade no desenho original.
+h: altura em metros; por exemplo, 2.2 significa 2,20 metros.
+a: rotação em graus.
+kind: tipo usado para construir a aparência. Preserve os tipos existentes ao duplicar um objeto.
+name: identificação; alguns acabamentos especiais dependem do nome exato.
+docs: referências aos documentos do catálogo.
+Exemplo: mudar somente "h": 2.2 para "h": 2.3 aumenta a altura de 2,20 para 2,30 metros.
+Para adicionar um equipamento, copie um objeto completo dentro de equipment, separe por vírgula e dê um nome próprio.
+
+UNIDADES DA PLANTA
+x, z, w e d usam pontos do desenho PDF, não metros.
+Na escala horizontal 1, cada ponto corresponde a 0,0352777777778 metro.
+Um deslocamento de 1 metro equivale a aproximadamente 28,35 pontos.
+Origem interna: x=1000 e z=850 correspondem ao centro de referência da cena.
+Paredes: cada linha em walls é [x1, z1, x2, z2, espessura, altura].
+Os primeiros cinco números estão em pontos do desenho. A altura está em metros.
+Altura null usa o pé-direito configurado. Não use zero para ocultar uma parede; remova a linha.
+columns contém [x, z, largura]. footprint define o contorno do piso.
+rooms define destinos de navegação; labels define os nomes sobre o modelo.
+
+ACABAMENTOS E COMPORTAMENTOS ESPECIAIS
+Todos os arquivos JavaScript estão abertos para edição. Nem tudo é controlado pelos dados dos pavimentos:
+app/js/acabamentos/visual.js — materiais, texturas desenhadas por código, detalhes dos equipamentos e animações.
+app/js/acabamentos/exaustores.js — exaustores do térreo.
+app/js/acabamentos/subestacao.js — painéis, piso, teto e detalhes da subestação baseados nas fotografias.
+app/js/acabamentos/circulacao.js — vidros, portas, ferragens, corrimãos, saída e forro da circulação.
+app/js/nucleo/modelo.js — construção geral, câmera, caminhada, colisões e alturas dos pavimentos na vista conjunta.
+app/js/nucleo/multivista.js — quatro telas e ajustes independentes de câmera.
+app/js/nucleo/ferramentas.js — busca, documentos, vistas salvas e exportação.
+app/index.html — interface, botões e textos.
+app/css/estilos.css — estilos CSS da interface, separados por blocos comentados.
+app/dados/model-data.js — base gerada: imagens das plantas, camadas de climatização e registro entre pavimentos. Paredes, pilares, equipamentos, ambientes e o catálogo de documentos existem somente em app/edicao (fonte única).
+app/js/integracao/aplicar.js, personalizar.js e avisos.js — integração dos dados, configurações e aviso de erros; normalmente não precisam de alteração.
+
+ESTRUTURA DE PASTAS
+MundiData3D.exe ............ iniciador (abre server.cjs com runtime/node.exe e o Edge).
+server.cjs ................. servidor local em 127.0.0.1:18743 (precisa ficar na raiz).
+Editar-projeto.cmd ......... abre app/edicao.
+app/index.html ............. página principal.
+app/edicao/ ................ DADOS EDITÁVEIS: configurações, pavimentos e documentos.
+app/css/ ................... estilos.
+app/js/nucleo/ ............. motor 3D, ferramentas e multivista.
+app/js/acabamentos/ ........ detalhes visuais baseados em fotos.
+app/js/integracao/ ......... junta os dados editáveis ao modelo.
+app/dados/ ................. base gerada do modelo (não editar à mão).
+app/vendor/ ................ biblioteca Three.js (não editar).
+app/img/ ................... logo.
+app/MundiData-arquivos/ .... PDFs (plantas), prévias JPG e inventário.
+runtime/ ................... Node.js portátil.
+fontes/ .................... código do iniciador e compilar-iniciador.cmd para gerar o .exe.
+ferramentas/ ............... iniciador alternativo (Abrir-MundiData.cmd/.vbs), caso o .exe seja bloqueado,
+                             e atualizar-dependencias.cjs (gera o cabeçalho de dependências dos scripts).
+docs/ ...................... guias, referências, paleta e relatórios de verificação.
+licencas/ .................. licenças do Three.js e do Node.js.
+A ordem dos scripts em app/index.html importa: os arquivos compartilham variáveis globais.
+O início de cada arquivo em app/js lista as variáveis que ele usa de outros arquivos e quem depende dele.
+Ao adicionar um arquivo JavaScript, inclua a tag script na posição correta.
+Ao adicionar um novo tipo de arquivo servido, inclua a extensão na lista mime de server.cjs.
+
+MANUTENÇÃO DO CÓDIGO (opcional, requer Node.js e npm instalados)
+Formatação padrão: na pasta MundiData3D, execute  npx prettier --write app/js app/css app/index.html server.cjs
+As regras de formatação ficam em .prettierrc.
+Atualizar a lista de dependências no início dos arquivos: npm i acorn acorn-walk  e depois  node ferramentas/atualizar-dependencias.cjs app
+Versão do aplicativo: constante VERSION em server.cjs, AssemblyVersion em fontes/Launcher.cs (recompile com fontes/compilar-iniciador.cmd) e LEIA-ME.txt.
+O caminho do Microsoft Edge é procurado em fontes/Launcher.cs (verificação inicial) e em server.cjs (abertura da janela); mantenha as duas listas iguais.
+O registro aplicativo.log é girado ao passar de 1 MB (a cópia anterior fica em aplicativo.log.1).
+As contagens de pavimentos, documentos e páginas no cabeçalho e em Sobre são calculadas pelos dados (atributo data-contagem no index.html).
+Controle de versões: a pasta é um repositório Git. Antes de alterar, use  git status ; depois,  git add -A  e  git commit -m "descrição" .
+
+ATENÇÃO AO ALTERAR A GEOMETRIA
+Os detalhes fotográficos de circulacao.js e subestacao.js têm coordenadas próprias. Se mover as paredes, equipamentos ou portas desses locais, ajuste também esses detalhes e suas colisões nesses arquivos.
+Os nomes "Cubículos de MT" e dos painéis QDNB identificam tratamentos específicos. Renomeá-los exige ajustar as referências correspondentes.
+Alterar a geometria 3D não altera a imagem da planta PDF colocada sobre o piso.
+As cotas entre pavimentos na vista conjunta são apenas de apresentação.
+
+PREFERÊNCIAS E VISTAS SALVAS
+As cores dos fundos seguem configuracoes.js. A opção de modo escuro escolhida pelo usuário fica salva no navegador.
+Retomar uma sessão ou abrir uma vista salva pode restaurar a altura e a escala dessa vista. Salve novas vistas depois de mudar esses parâmetros.
+Use números com ponto decimal (2.7), preserve aspas, vírgulas, colchetes e chaves.
+As validações ajudam com medidas inválidas, mas não detectam sobreposição física ou incompatibilidade com as plantas.

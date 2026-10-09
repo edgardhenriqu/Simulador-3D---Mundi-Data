@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simulador 3D - Conatus Core· MundiData</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 class="brandLogo"><img src="img/mundidata-logo.png" alt="Mundi Data — Infraestrutura crítica" /></h1>
+        <div class="sub">Visualizador local · <span data-contagem="pavimentos">4</span> pavimentos · <span data-contagem="documentos">50</span> documentos</div>
+      </div>
+      <div class="productTitle" role="heading" aria-level="1">Simulador <span>3D</span></div>
+      <div class="headerActions">
+        <span class="pill"><span data-contagem="documentos">50</span> PDFs vinculados</span><button id="libraryBtn">Plantas e diagramas</button
+        ><button class="desktop" id="aboutBtn">Sobre</button><button class="desktop" id="fullBtn">Tela cheia</button
+        ><button id="mobileBtn">Menu</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <section>
+          <h2>Pavimento</h2>
+          <select id="floorSelect" aria-label="Pavimento">
+            <option value="all">Todos · vista separada</option>
+            <option value="cob">Cobertura</option>
+            <option value="ter">Térreo</option>
+            <option value="s1">1º subsolo</option>
+            <option value="s2">2º subsolo</option>
+          </select>
+          <p class="small" id="floorSummary"></p>
+          <select id="roomSelect" aria-label="Ir para ambiente">
+            <option value="all">Enquadrar pavimento</option>
+          </select>
+        </section>
+        <section>
+          <h2>Visualização</h2>
+          <button class="wide" id="fourFloorsBtn">4 pavimentos na mesma tela</button
+          ><button class="wide" id="expandViewBtn">Expandir visualização</button
+          ><label class="layer" for="darkSurroundings"
+            >Modo escuro<input id="darkSurroundings" type="checkbox" aria-describedby="darkSurroundingsHelp"
+          /></label>
+          <p class="small" id="darkSurroundingsHelp">Escurece o fundo ao redor das plantas.</p>
+        </section>
+        <section>
+          <h2>Ferramentas do projeto</h2>
+          <button class="wide" id="assetsBtn">Buscar equipamento</button
+          ><button class="wide" id="viewsBtn">Vistas salvas e backup</button
+          ><button class="wide" id="resumeBtn">Retomar última sessão</button>
+          <p class="small" id="saveNotice" role="status">Seus favoritos ficam neste computador.</p>
+        </section>
+        <section>
+          <h2>Navegação</h2>
+          <div class="buttons">
+            <button id="orbitBtn" class="active">Visão geral</button><button id="walkBtn">Caminhar</button
+            ><button id="topBtn">Vista superior</button><button id="resetBtn">Enquadrar</button>
+          </div>
+        </section>
+        <section>
+          <h2>Camadas</h2>
+          <label class="layer"
+            ><span class="dot" style="background: #c9cfcd"></span>Paredes<input
+              id="walls"
+              type="checkbox"
+              checked /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #597286"></span>Equipamentos<input
+              id="equipment"
+              type="checkbox"
+              checked /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #c2d5e0"></span>Nomes dos ambientes<input
+              id="labels"
+              type="checkbox"
+              checked /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #f4f1dc"></span>Planta civil no piso<input
+              id="civil"
+              type="checkbox" /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #e27579"></span>Climatização em planta<input
+              id="climate"
+              type="checkbox" /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #559de3"></span>Detecção no piso<input
+              id="floorDetection"
+              type="checkbox" /></label
+          ><label class="layer"
+            ><span class="dot" style="background: #a995f2"></span>Detecção no forro<input
+              id="ceilingDetection"
+              type="checkbox"
+          /></label>
+          <p class="small" id="layerNote" hidden></p>
+          <div class="field"><label for="cut">Altura visível das paredes</label><span id="cutValue">100%</span></div>
+          <input id="cut" type="range" min="15" max="100" value="100" />
+        </section>
+        <section class="sectionLine">
+          <h2>Documentação relacionada</h2>
+          <button class="wide" id="floorDocs">Plantas deste pavimento</button
+          ><button class="wide" id="gasBtn">Gás · isométrico</button>
+          <div class="buttons" style="margin-top: 7px">
+            <button id="electricBtn">Unifilar geral</button><button id="dieselBtn">Óleo diesel</button>
+          </div>
+          <p class="small">Clique nos equipamentos para abrir seus desenhos e referências.</p>
+        </section>
+        <section class="sectionLine">
+          <h2>Premissas do modelo</h2>
+          <div class="field">
+            <label for="height">Pé-direito inicial (m)</label
+            ><input id="height" type="number" value="2.7" min="2.2" max="6" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="scale">Fator da escala horizontal</label
+            ><input id="scale" type="number" value="1" min="0.25" max="2" step="0.05" />
+          </div>
+          <p class="small">
+            Escala-base civil 1:100. Alturas estimadas. A separação entre pavimentos é esquemática, sem cotas
+            altimétricas confirmadas.
+          </p>
+          <button class="wide" id="aboutSide">Integração e pendências</button
+          ><button class="wide" id="shotBtn">Salvar imagem da vista</button>
+        </section>
+        <div class="legend">
+          <span><i style="background: #496679"></i>TI</span><span><i style="background: #80bdb0"></i>Climatização</span
+          ><span><i style="background: #d2af73"></i>Elétrica</span
+          ><span><i style="background: #a69577"></i>Diesel</span>
+        </div>
+      </aside>
+      <div id="stage">
+        <canvas
+          id="view"
+          tabindex="0"
+          aria-label="Modelo navegável de quatro pavimentos. Use o seletor de pavimento e os controles de navegação."
+        ></canvas>
+        <div id="loading">
+          <strong>Montando os pavimentos…</strong>
+          <p>Modelo e camadas incorporados ao arquivo.</p>
+        </div>
+        <div id="error" role="alert"></div>
+        <div id="status" aria-live="polite"></div>
+        <div id="selection">
+          <button class="close" id="clearSelection" aria-label="Fechar seleção">×</button>
+          <h3 id="objectName"></h3>
+          <p class="small" id="objectDetail"></p>
+          <div id="objectDocs"></div>
+        </div>
+        <canvas
+          id="minimap"
+          width="380"
+          height="380"
+          aria-label="Minimapa. Clique em um corredor para mudar de posição."
+        ></canvas>
+        <div id="overviewHint" class="overviewHint">
+          Pavimentos separados para inspeção.<br /><strong>Selecione um andar para caminhar.</strong>
+        </div>
+        <div id="pad">
+          <span></span><button data-move="w" aria-label="Avançar">↑</button><span></span
+          ><button data-move="a" aria-label="Esquerda">←</button><button data-move="s" aria-label="Recuar">↓</button
+          ><button data-move="d" aria-label="Direita">→</button>
+        </div>
+        <div id="crosshair">+</div>
+        <div id="tip">
+          Arraste para girar · Rolagem para aproximar · Botão direito para deslocar · Selecione um pavimento para entrar
+        </div>
+      </div>
+    </div>
+    <dialog id="library">
+      <header>
+        <h2>Plantas e diagramas</h2>
+        <button data-close="library">Fechar</button>
+      </header>
+      <div id="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Buscar nome, painel ou disciplina…"
+          aria-label="Buscar documentos"
+        /><select id="docCategory" aria-label="Disciplina">
+          <option value="all">Todas as disciplinas</option>
+          <option>Civil</option>
+          <option>Climatização</option>
+          <option>Detecção</option>
+          <option>Gás</option>
+          <option>Elétrica</option>
+          <option>Óleo diesel</option></select
+        ><select id="docFloor" aria-label="Pavimento dos documentos">
+          <option value="all">Todos os pavimentos</option>
+          <option value="s2">2º subsolo</option>
+          <option value="s1">1º subsolo</option>
+          <option value="ter">Térreo</option>
+          <option value="cob">Cobertura</option>
+          <option value="geral">Geral</option>
+        </select>
+      </div>
+      <div class="libraryCount" id="libraryCount"></div>
+      <div id="docList"></div>
+    </dialog>
+    <dialog id="documentDialog">
+      <header>
+        <h2 id="docTitle"></h2>
+        <button data-close="documentDialog">Fechar</button>
+      </header>
+      <img id="docPreview" alt="Prévia do documento selecionado" />
+      <div id="docTools">
+        <a id="pdfLink" class="action" target="_blank" rel="noopener">Abrir PDF completo</a
+        ><button id="locateDoc">Ver pavimento</button>
+      </div>
+      <p id="docNote"></p>
+    </dialog>
+    <dialog id="aboutDialog">
+      <header>
+        <h2>Integração e premissas</h2>
+        <button data-close="aboutDialog">Fechar</button>
+      </header>
+      <p>
+        <strong><span data-contagem="documentos">50</span> documentos, <span data-contagem="paginas">155</span> páginas.</strong> Os quatro layouts civis orientam a geometria. A malha comum de
+        pilares foi usada para registrar pavimentos e plantas de instalações. Equipamentos e contornos são
+        representações simplificadas, com alturas e acabamentos ilustrativos.
+      </p>
+      <ul>
+        <li>
+          <strong>Civil:</strong> 2º subsolo, 1º subsolo, térreo e cobertura, com seleção de pavimento e caminhada.
+          Pé-direito inicial de 2,70 m. A distância entre andares na vista conjunta é somente de apresentação; não
+          representa alturas reais do edifício.
+        </li>
+        <li>
+          <strong>Detecção:</strong> símbolos posicionados conforme plantas de piso e forro. As posições verticais dos
+          marcadores são estimadas; o afastamento de símbolos duplos foi preservado do desenho.
+        </li>
+        <li>
+          <strong>Climatização:</strong> camadas de traçados e símbolos dos PDFs registradas sobre o piso, com cores
+          originais. Não são tubulações 3D e não definem alturas ou diâmetros. Desligue os equipamentos para conferir os
+          traçados completos.
+        </li>
+        <li>
+          <strong>Gás, unifilar, óleo diesel e painéis:</strong> documentação completa vinculada, com busca e acesso aos
+          PDFs. Isométricos sem escala e conexões de diagramas não foram convertidos em percursos físicos presumidos.
+        </li>
+        <li>
+          <strong>11 arquivos sem desenho visível:</strong> o CLIMA-Layout2 e os cadernos QDAR-A/B-CT,
+          QDDC-A/B-S1.1/1.2/1.3 e QDLAN-A/B-S1. As cópias de apresentação foram identificadas na biblioteca.
+        </li>
+        <li>
+          <strong>Divergências:</strong> o civil e a climatização do térreo invertem FC-11/FC-12; foi mantida a
+          identificação do civil. Alguns carimbos de painéis mencionam 1º subsolo para equipamentos localizados no
+          térreo pelo civil e pelos diagramas; a localização foi adotada do civil.
+        </li>
+      </ul>
+      <p>
+        A escada é esquemática; a troca de pavimentos é feita pelo seletor. Desníveis, piso elevado, lajes, fachada e
+        demais andares não foram detalhados. Não é um levantamento as-built validado nem um modelo BIM para execução.
+      </p>
+      <p>
+        <strong>Uso offline:</strong> abra pelo executável MundiData3D. Mantenha a pasta do aplicativo completa. Use
+        Vistas salvas e backup para exportar seus favoritos. A visualização e os documentos não dependem de internet.
+      </p>
+    </dialog>
+    <script src="js/integracao/avisos.js"></script>
+    <script src="vendor/three.min.js"></script>
+    <dialog id="assetDialog">
+      <header>
+        <h2>Buscar equipamento</h2>
+        <button data-close="assetDialog">Fechar</button>
+      </header>
+      <div class="toolFilters">
+        <input
+          id="assetQuery"
+          type="search"
+          placeholder="Nome, tipo ou referência…"
+          aria-label="Buscar equipamento"
+        /><select id="assetFloor" aria-label="Pavimento dos equipamentos">
+          <option value="all">Todos os pavimentos</option>
+          <option value="s2">2º subsolo</option>
+          <option value="s1">1º subsolo</option>
+          <option value="ter">Térreo</option>
+          <option value="cob">Cobertura</option>
+        </select>
+      </div>
+      <div id="assetCount"></div>
+      <div id="assetList" class="resultList"></div>
+      <p class="small">
+        Selecione um resultado para localizar no modelo. A numeração dos racks é uma identificação visual deste modelo.
+      </p>
+    </dialog>
+    <dialog id="viewsDialog">
+      <header>
+        <h2>Vistas salvas e backup</h2>
+        <button data-close="viewsDialog">Fechar</button>
+      </header>
+      <p class="small">
+        Guarde posição, pavimento, camadas, escala e pé-direito. Exporte um backup para transferir suas vistas.
+      </p>
+      <div class="toolFilters">
+        <input id="viewName" maxlength="80" placeholder="Nome da vista" aria-label="Nome da vista" /><button
+          id="saveView"
+        >
+          Salvar vista atual
+        </button>
+      </div>
+      <p id="viewsMessage" class="toolMessage" role="status"></p>
+      <div id="viewsList" class="resultList"></div>
+      <div class="toolFooter">
+        <button id="exportViews">Exportar backup</button><button id="importViews">Importar backup</button
+        ><button id="exportAssets">Exportar lista de equipamentos</button
+        ><input id="backupFile" type="file" accept=".json,application/json" hidden />
+      </div>
+      <p class="note">
+        Dimensões nominais, pé-direito estimado. Este modelo é uma reconstrução visual; não substitui as plantas de
+        engenharia.
+      </p>
+    </dialog>
+    <script src="dados/model-data.js"></script>
+    <script src="edicao/configuracoes.js"></script>
+    <script src="edicao/segundo-subsolo.js"></script>
+    <script src="edicao/primeiro-subsolo.js"></script>
+    <script src="edicao/terreo.js"></script>
+    <script src="edicao/cobertura.js"></script>
+    <script src="edicao/documentos.js"></script>
+    <script src="js/integracao/aplicar.js"></script>
+    <script src="js/nucleo/modelo.js"></script>
+    <script src="js/nucleo/ferramentas.js"></script>
+    <script src="js/acabamentos/visual.js"></script>
+    <script src="js/acabamentos/exaustores.js"></script>
+    <script src="js/nucleo/multivista.js"></script>
+    <script src="js/acabamentos/subestacao.js"></script>
+    <script src="js/acabamentos/circulacao.js"></script>
+    <script src="js/integracao/personalizar.js"></script>
+  </body>
+</html>

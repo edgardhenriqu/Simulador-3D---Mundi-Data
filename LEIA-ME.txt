@@ -1,0 +1,109 @@
+MUNDIDATA 3D | PROJETO MundiData | VERSÃO 1.0.0
+
+ABRIR
+Dê dois cliques em MundiData3D.exe ou no atalho MundiData 3D da pasta Mundidata.
+O programa abre uma janela própria do Microsoft Edge. Não precisa de internet.
+Windows 10/11 de 64 bits, Microsoft Edge e aceleração gráfica são necessários.
+O runtime Node.js está incluído; não é necessário instalar ferramentas de programação.
+
+EXPLORAR
+Escolha um dos quatro pavimentos e clique em Caminhar.
+Use W/A/S/D ou as setas; arraste para olhar. Shift acelera. Esc volta à visão geral.
+Na visão geral, arraste para girar, role para aproximar e use o botão direito para deslocar.
+O seletor de ambientes e o minimapa ajudam a chegar aos corredores.
+Buscar equipamento localiza os 201 volumes representados e abre suas referências.
+Plantas e diagramas dá acesso aos 50 PDFs de apresentação e às suas prévias.
+
+GUARDAR E COMPARTILHAR
+Vistas salvas e backup guarda câmera, pavimento, camadas, escala e pé-direito.
+Use Exportar backup para guardar as vistas em JSON e Importar backup para recuperá-las.
+A importação acrescenta vistas, sem substituir as existentes (limite de 100 vistas).
+Retomar última sessão recupera a vista registrada automaticamente a cada 15 segundos.
+Exportar lista de equipamentos gera um CSV para planilhas.
+Salvar imagem da vista gera uma imagem PNG.
+As preferências ficam no perfil local do aplicativo, em %LOCALAPPDATA%\MundiData3D\perfil.
+Ao copiar o programa para outro computador, exporte o backup das vistas primeiro.
+
+INSTALAÇÃO E MANUTENÇÃO
+A pasta MundiData3D é portátil: mantenha todos os arquivos juntos.
+O executável abre um serviço apenas neste computador em http://127.0.0.1:18743.
+Ao fechar todas as janelas, o serviço encerra após até três minutos sem atividade.
+Não é criado serviço do Windows, tarefa agendada, entrada de inicialização ou regra de firewall.
+O registro de funcionamento fica em %LOCALAPPDATA%\MundiData3D\aplicativo.log.
+Para remover: feche as janelas, aguarde três minutos e remova a pasta e seu atalho.
+O perfil local fica preservado; exporte seus favoritos antes de apagá-lo.
+
+TECNOLOGIA
+HTML/CSS e JavaScript com Three.js para o 3D; Node.js para os arquivos locais;
+iniciador Windows em C#. Código do iniciador na pasta fontes; código do visualizador
+em app/js. Dados editáveis em app/edicao; base do modelo em app/dados/model-data.js.
+Estrutura de pastas e guia de edição: docs/GUIA-DE-EDICAO.txt.
+Licenças dos componentes incluídas na pasta licencas.
+
+LIMITES DA VERIFICAÇÃO
+A revisão confirmou funcionamento do software e integridade dos arquivos da instalação.
+Não é uma validação de engenharia ou de medidas reais do prédio.
+Pé-direito inicial: 2,70 m, estimado. Escala horizontal nominal da planta civil: 1:100.
+Volumes, escadas e afastamento vertical entre andares são simplificados.
+Numeração dos racks criada para identificação visual, sem equivalência garantida ao inventário patrimonial.
+Climatização é sobreposição de desenhos em planta, não tubulação 3D.
+Gás, elétrica e óleo diesel estão vinculados como documentos; não são redes físicas modeladas.
+11 PDFs recebidos não apresentam desenho visível e estão identificados na biblioteca.
+Divergências e identificação dos originais: consulte docs/REFERENCIAS-E-PREMISSAS.txt.
+
+ATUALIZAÇÃO VISUAL
+Texturas de pintura, metal, painéis e racks geradas localmente, sem recursos externos.
+Paredes com rodapés e pintura texturizada. Iluminação com reflexos suaves.
+Ventoinhas, luzes de atividade e vibração de geradores são ilustrativos.
+Use Animar equipamentos para pausar. Preferência de movimento reduzido é respeitada.
+Não há conexão com sensores ou indicação do funcionamento real.
+
+IDENTIDADE VISUAL
+Logo fornecida pelo usuário. As cópias de apresentação dos PDFs tiveram o nome do cliente removido. Os documentos originais recebidos permanecem em Downloads.
+
+MODO ESCURO
+Em Visualização, ative Modo escuro para escurecer o fundo ao redor das plantas.
+A preferência fica salva neste computador. A iluminação dos equipamentos é mantida.
+
+QUATRO PAVIMENTOS E TELA CHEIA
+Em Visualização, use 4 pavimentos na mesma tela para comparar os quatro andares.
+Clique no nome do pavimento para explorá-lo individualmente.
+Expandir visualização ou Tela cheia oculta o cabeçalho e o menu lateral.
+Use Sair da tela cheia ou Esc para voltar. Vista conjunta retorna aos andares empilhados.
+
+AJUSTES INDEPENDENTES DOS QUATRO QUADROS
+Arraste com o botão esquerdo para girar o pavimento sob o cursor.
+Use a rolagem ou os botões + e − para aproximar e afastar.
+Arraste com o botão direito, com Shift ou com Mover ativado para deslocar.
+O botão ↺ reenquadra somente aquele pavimento.
+No celular, arraste para girar e use +, − e Mover para ajustar.
+
+SUBESTAÇÃO — REFERÊNCIA FOTOGRÁFICA
+O botão Entrar no corredor abre a vista interna entre os quadros QGBT.
+Nove gabinetes receberam pintura escura e portas modulares, sem mudança de posição.
+Piso com placas perfuradas e instalações aparentes no teto são acabamentos ilustrativos.
+As dimensões continuam baseadas na escala nominal da planta, não na foto.
+
+CUBÍCULOS DE MÉDIA TENSÃO
+Acabamento específico em quatro módulos claros com painéis escuros, sinalização e indicadores, inspirado na foto fornecida.
+O botão Ver cubículos de média tensão abre a vista frontal.
+As luzes são ilustrativas e não indicam estado real ou instruções de manobra.
+
+ÁREA DOS PAINÉIS CLAROS
+Os painéis ao lado dos cubículos receberam acabamento claro e sinótico em vinho, conforme referência fotográfica.
+Use Ver sala dos painéis claros para abrir a vista interna.
+Teto nervurado, luminárias, conduítes e desenho dos painéis são representações visuais aproximadas, sem dimensionamento de instalações.
+
+ACESSO ENVIDRAÇADO
+Ver acesso envidraçado abre a circulação da subestação.
+Divisórias de vidro, portas abertas, sinalização, tapetes, corrimãos e detalhes de parede/teto foram aproximados a partir das fotos.
+O fechamento diante da escada foi representado como mureta baixa. Alturas e detalhes não constituem levantamento cadastral.
+
+CORREDOR DE VIDRO — DETALHAMENTO
+Percorrer corredor de vidro abre a circulação entre as divisórias.
+Forro modular com luminárias embutidas, molduras pretas, identificação da sala, puxador, leitor e acionadores são detalhes visuais inspirados nas fotos.
+Dispositivos e indicadores não representam telemetria ou sistemas funcionais.
+
+SAÍDA JUNTO À ESCADA
+O botão Ver saída junto à escada mostra a porta dupla escura, barras de saída, tapete azul e acabamento do patamar.
+A porta está representada fechada; o exterior não faz parte da navegação. Ferragens e acabamentos são aproximações visuais das fotos.

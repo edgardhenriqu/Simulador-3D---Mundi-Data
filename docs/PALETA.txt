@@ -1,0 +1,13 @@
+PALETA DA INTERFACE
+Referência: https://app-maintenance.replit.app/coord
+A rota exige autenticação; paleta extraída da tela pública de login e dos estilos compartilhados.
+Fundo: #020617
+Painéis: #0F172A
+Controles: #1E293B
+Bordas: #334155
+Texto: #F8FAFC
+Texto secundário: #94A3B8
+Ações: #0369A1
+Destaques: #38BDF8
+Área do modelo: #E2E8F0
+A cor das ações usa uma tonalidade mais escura de azul para legibilidade do texto branco.
