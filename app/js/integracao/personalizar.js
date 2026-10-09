@@ -8,12 +8,14 @@ document.title = customConfig.nome + ' · MundiData';
 const productTitle = document.querySelector('.productTitle');
 if (productTitle) {
   productTitle.replaceChildren();
+  // O primeiro "3D" do nome recebe o destaque azul (ex.: "Simulador 3D - Conatus Core").
   const name = customConfig.nome;
-  if (name.endsWith(' 3D')) {
-    productTitle.append(document.createTextNode(name.slice(0, -3) + ' '));
-    const suffix = document.createElement('span');
-    suffix.textContent = '3D';
-    productTitle.append(suffix);
+  const match = /(^|\s)3D(?=\s|$)/.exec(name);
+  if (match) {
+    const start = match.index + match[1].length;
+    const highlight = document.createElement('span');
+    highlight.textContent = '3D';
+    productTitle.append(name.slice(0, start), highlight, name.slice(start + 2));
   } else productTitle.textContent = name;
 }
 // Contagens exibidas na interface, calculadas a partir dos dados (marcadas com data-contagem no index.html).
