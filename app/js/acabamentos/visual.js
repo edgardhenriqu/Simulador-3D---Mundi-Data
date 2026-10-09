@@ -394,11 +394,30 @@ window.visualDebug = {
 
 // Preferência do fundo, independente dos materiais e da iluminação da planta.
 const surroundStorageKey = 'mundidata-viewport-theme';
+// Fundo escuro em degradê diagonal (cantos escuros, faixa azul-marinho ao centro), também usado na tela de carregamento.
+const darkGradientStops = window.CONFIGURACAO_3D.fundoEscuroGradiente;
+let darkGradient = null;
+if (Array.isArray(darkGradientStops) && darkGradientStops.length > 1) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d'),
+    gradient = g.createLinearGradient(0, 0, c.width, c.height);
+  darkGradientStops.forEach((color, i) => gradient.addColorStop(i / (darkGradientStops.length - 1), color));
+  g.fillStyle = gradient;
+  g.fillRect(0, 0, c.width, c.height);
+  darkGradient = new THREE.CanvasTexture(c);
+  darkGradient.colorSpace = THREE.SRGBColorSpace;
+  document.documentElement.style.setProperty(
+    '--dark-stage-gradient',
+    `linear-gradient(to bottom right, ${darkGradientStops.join(', ')})`
+  );
+}
 function applySurroundings(dark) {
   document.body.classList.toggle('dark-surroundings', dark);
   $('darkSurroundings').checked = dark;
   renderer.setClearColor(dark ? window.CONFIGURACAO_3D.fundoEscuro : window.CONFIGURACAO_3D.fundoClaro);
-  renderer.toneMappingExposure = dark ? 0.86 : 0.96;
+  scene.background = dark ? darkGradient : null;
+  renderer.toneMappingExposure = dark ? 0.94 : 0.96;
 }
 let storedSurroundings = false;
 try {

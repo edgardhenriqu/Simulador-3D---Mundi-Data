@@ -6,7 +6,8 @@ window.CONFIGURACAO_3D = {
   escalaHorizontal: 1.0,       // Multiplicador da escala da planta; 0.25 a 2.
   animacoes: true,
   fundoClaro: "#e2e8f0",
-  fundoEscuro: "#020617",
+  fundoEscuro: "#161f3d",
+  fundoEscuroGradiente: ["#111a2d", "#192452", "#111a2d"], // Diagonal: canto superior esquerdo, faixa central, canto inferior direito.
   interface: {
     "--ui-bg": "#020617",
     "--ui-panel": "#0f172a",
