@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mundidata",
+      "runtimeExecutable": "runtime/node.exe",
+      "runtimeArgs": ["server.cjs", "--no-open"],
+      "port": 18743,
+      "url": "http://127.0.0.1:18743"
+    }
+  ]
+}
