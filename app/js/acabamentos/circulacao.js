@@ -1,6 +1,6 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
 // Usa de modelo.js: $, mat, baseScale, center, P, factor, height, current, mode, eye, yaw (altera), pitch (altera),
-//     floors, wallMeshes, materials, box, frameCamera, setFloor, setMode
+//     floors, wallMeshes, materials, box, frameCamera, setFloor, setMode, objectMeta, docById, renderer
 // Usa de visual.js: surface, grain, addMesh
 // Usa de subestacao.js: mtBlack, solidTile, substationPatch, substationDecor, ceilingSteel, lightMat, redConduit, inspectSwitchroom
 // ----
@@ -169,35 +169,66 @@ for (const [x1, z1, x2, z2] of [
   yard.rotation.x = -Math.PI / 2;
   yard.receiveShadow = true;
 }
+// Quadro com o diagrama unifilar geral (D12) na parede leste da subestação, junto ao vidro da circulação.
+// Usa a prévia do documento quando ela existe no computador; na versão web fica um desenho neutro no lugar.
 const boardTexture = surface(
   (g, w, h) => {
-    g.fillStyle = '#e4e9e2';
+    g.fillStyle = '#f1f3f1';
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#acb6b0';
-    g.strokeRect(3, 3, w - 6, h - 6);
-    g.fillStyle = '#697b75';
-    g.font = '17px Arial';
-    g.fillText('SUBESTAÇÃO · REFERÊNCIA VISUAL', 25, 34);
-    g.strokeStyle = '#b2bdb6';
-    for (let n = 0; n < 8; n++) {
-      g.beginPath();
-      g.moveTo(25, 65 + n * 23);
-      g.lineTo(w - 25, 65 + n * 23);
-      g.stroke();
+    g.strokeStyle = '#8f9a9f';
+    g.lineWidth = 2;
+    g.strokeRect(8, 8, w - 16, h - 16);
+    g.strokeStyle = '#5b6fb8';
+    for (let n = 0; n < 6; n++) {
+      g.strokeRect(30 + (n % 3) * 160, 40 + Math.floor(n / 3) * 150, 130, 90);
+      for (let k = 0; k < 10; k++) {
+        g.beginPath();
+        g.moveTo(40 + (n % 3) * 160 + k * 12, 100 + Math.floor(n / 3) * 150);
+        g.lineTo(40 + (n % 3) * 160 + k * 12, 122 + Math.floor(n / 3) * 150);
+        g.stroke();
+      }
     }
   },
   512,
-  300
+  362
 );
-const board = entranceBox(
-  1263,
-  996,
-  49,
-  1,
-  1,
-  new THREE.MeshStandardMaterial({map: boardTexture, roughness: 0.4}),
-  0.85
+const boardWidth = 1.2,
+  boardHeight = boardWidth / (1300 / 920),
+  boardPoint = P(1311.8, 927);
+const boardGroup = new THREE.Group();
+boardGroup.position.set(boardPoint[0], 1.5, boardPoint[1]);
+boardGroup.rotation.y = -Math.PI / 2;
+entranceDetails.add(boardGroup);
+const boardMaterial = new THREE.MeshStandardMaterial({map: boardTexture, roughness: 0.55});
+const boardSheet = addMesh(boardGroup, new THREE.BoxGeometry(boardWidth, boardHeight, 0.012), boardMaterial, 0, 0, 0.006);
+objectMeta(
+  boardSheet,
+  entranceFloor,
+  'Diagrama unifilar geral',
+  'Quadro com o diagrama unifilar geral (A0) fixado na parede da subestação, conforme fotografia. Clique para abrir o documento.',
+  ['D12']
 );
+addMesh(
+  boardGroup,
+  new THREE.PlaneGeometry(boardWidth, boardHeight),
+  new THREE.MeshPhysicalMaterial({color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.05, depthWrite: false}),
+  0,
+  0,
+  0.016
+);
+const boardFrame = new THREE.MeshStandardMaterial({color: 0xb8bdbe, roughness: 0.35, metalness: 0.7});
+for (const y of [-1, 1])
+  addMesh(boardGroup, new THREE.BoxGeometry(boardWidth + 0.05, 0.025, 0.025), boardFrame, 0, (y * (boardHeight + 0.025)) / 2, 0.012);
+for (const x of [-1, 1])
+  addMesh(boardGroup, new THREE.BoxGeometry(0.025, boardHeight, 0.025), boardFrame, (x * (boardWidth + 0.025)) / 2, 0, 0.012);
+const boardPreview = docById.D12?.preview;
+if (boardPreview)
+  new THREE.TextureLoader().load(boardPreview, texture => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    boardMaterial.map = texture;
+    boardMaterial.needsUpdate = true;
+  });
 // Caixa de controle e conduíte na coluna junto aos painéis.
 entranceBox(1181, 1008, 9, 4, 0.3, ceilingSteel, 1.3);
 entranceBox(1181, 1005.7, 5, 0.5, 0.12, mtBlack, 1.39);
@@ -968,3 +999,25 @@ for (const [x1, z1, x2, z2] of [
   patch.rotation.x = -Math.PI / 2;
   patch.receiveShadow = true;
 }
+// Laje aparente sobre o canto leste da subestação (parede do unifilar), completando a laje da entrada e o forro
+// da subestação, com a luminária tubular junto à parede da fotografia.
+for (const [x1, z1, x2, z2] of [
+  [1180, 912.5, 1318.8, 1002.2],
+  [1300, 852.3, 1318.8, 912.5]
+]) {
+  const q = P((x1 + x2) / 2, (z1 + z2) / 2);
+  const slab = addMesh(
+    entranceCeiling,
+    new THREE.PlaneGeometry((x2 - x1) * baseScale, (z2 - z1) * baseScale),
+    concreteEntry,
+    q[0],
+    0,
+    q[1]
+  );
+  slab.rotation.x = Math.PI / 2;
+}
+const boardLight = P(1300, 927);
+addMesh(entranceCeiling, new THREE.BoxGeometry(0.11, 0.08, 1.55), readerShell, boardLight[0], -0.2, boardLight[1]);
+addMesh(entranceCeiling, new THREE.BoxGeometry(0.07, 0.012, 1.45), lightMat, boardLight[0], -0.246, boardLight[1]);
+for (const dz of [-0.6, 0.6])
+  addMesh(entranceCeiling, new THREE.CylinderGeometry(0.006, 0.006, 0.16, 6), ceilingSteel, boardLight[0], -0.08, boardLight[1] + dz);
