@@ -147,7 +147,7 @@ function addLabel(f, text, x, z, isFloor = false) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tx, depthTest: false}));
   const p = P(x, z);
   sp.position.set(p[0], 3.3, p[1]);
-  sp.userData = {ratio: c.width / 62, floorLabel: isFloor};
+  sp.userData = {ratio: c.width / 62, floorLabel: isFloor, floor: f.id};
   sp.renderOrder = 20;
   f.labelGroup.add(sp);
   labelSprites.push(sp);
@@ -198,6 +198,7 @@ for (let index = 0; index < DATA.floors.length; index++) {
       obstacles: []
     };
   floors[f.id] = f;
+  f.root.userData.floorId = f.id;
   f.root.add(f.wallGroup, f.equipGroup, f.labelGroup, f.civilGroup, f.climateGroup, f.floorSensors, f.ceilingSensors);
   building.add(f.root);
   const shape = new THREE.Shape();
@@ -378,6 +379,7 @@ function layers() {
   $('layerNote').textContent =
     'Traçados do PDF alinhados em planta. Alturas e diâmetros de tubulação não foram modelados.';
 }
+const touchUI = matchMedia('(pointer: coarse)');
 function status() {
   const f = floors[current];
   $('status').textContent =
@@ -389,10 +391,31 @@ function status() {
         ' · Pé-direito ' +
         height.toFixed(2).replace('.', ',') +
         ' m';
-  $('tip').textContent =
-    mode === 'walk'
-      ? 'W/A/S/D ou setas para caminhar · Arraste para olhar · Shift acelera · Esc volta à visão geral'
-      : 'Arraste para girar · Rolagem para aproximar · Botão direito para deslocar · Clique nos equipamentos';
+  const touch = touchUI.matches,
+    tip =
+      mode === 'walk'
+        ? touch
+          ? 'Arraste o controle para andar e virar · Arraste a tela para olhar · Use as escadas para trocar de pavimento'
+          : 'W/A/S/D ou setas para caminhar · Arraste para olhar · Shift acelera · Use as escadas para trocar de pavimento · Esc volta à visão geral'
+        : current === 'all'
+          ? touch
+            ? 'Toque no nome de um pavimento para entrar · Arraste para girar · Pinça para aproximar'
+            : 'Clique no nome de um pavimento para entrar · Arraste para girar · Rolagem para aproximar · Botão direito para deslocar'
+          : (mode === 'top'
+              ? touch
+                ? 'Arraste para deslocar · Pinça para aproximar'
+                : 'Arraste para deslocar · Rolagem para aproximar'
+              : touch
+                ? 'Arraste para girar · Pinça para aproximar · Dois dedos para deslocar'
+                : 'Arraste para girar · Rolagem para aproximar · Botão direito para deslocar') +
+            (touch
+              ? ' · Toque nos equipamentos · Toque duas vezes no piso para caminhar ali'
+              : ' · Clique nos equipamentos · Duplo clique no piso para caminhar ali');
+  // No celular a dica some no primeiro toque e volta quando o modo de navegação muda.
+  if ($('tip').textContent !== tip) {
+    $('tip').textContent = tip;
+    document.body.classList.remove('tipSeen');
+  }
   $('orbitBtn').classList.toggle('active', mode === 'orbit');
   $('walkBtn').classList.toggle('active', mode === 'walk');
   $('topBtn').classList.toggle('active', mode === 'top');
@@ -451,6 +474,7 @@ function setMode(m) {
   layers();
   status();
   frameCamera();
+  document.body.classList.remove('menu');
 }
 $('floorSelect').onchange = e => setFloor(e.target.value);
 $('orbitBtn').onclick = () => setMode('orbit');
@@ -533,16 +557,53 @@ let dragging = false,
   button = 0,
   moved = 0;
 cv.oncontextmenu = e => e.preventDefault();
+// Toque: um dedo gira a vista (ou olha, ao caminhar); dois dedos aproximam em pinça e deslocam juntos.
+const touches = new Map();
+let pinch = null,
+  lastTap = null;
+function pinchState() {
+  const [a, b] = [...touches.values()];
+  return {d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+}
+function panBy(dx, dy) {
+  const k = dist * 0.0012;
+  target.x -= dx * Math.cos(theta) * k + dy * Math.sin(theta) * k;
+  target.z += dx * Math.sin(theta) * k - dy * Math.cos(theta) * k;
+}
+function releasePointer(e) {
+  touches.delete(e.pointerId);
+  if (touches.size < 2) pinch = null;
+}
 cv.onpointerdown = e => {
   cv.focus();
+  if (e.isPrimary) touches.clear();
+  touches.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  cv.setPointerCapture(e.pointerId);
+  document.body.classList.add('tipSeen');
+  if (touches.size > 1) {
+    pinch = touches.size === 2 ? pinchState() : null;
+    dragging = false;
+    return;
+  }
   dragging = true;
   lx = e.clientX;
   ly = e.clientY;
   moved = 0;
   button = e.button;
-  cv.setPointerCapture(e.pointerId);
 };
 cv.onpointermove = e => {
+  const t = touches.get(e.pointerId);
+  if (t) Object.assign(t, {x: e.clientX, y: e.clientY});
+  if (pinch) {
+    const p = pinchState();
+    if (mode !== 'walk') {
+      dist = THREE.MathUtils.clamp((dist * pinch.d) / p.d, 4, 320);
+      panBy(p.x - pinch.x, p.y - pinch.y);
+      frameCamera();
+    }
+    pinch = p;
+    return;
+  }
   if (!dragging) return;
   let dx = e.clientX - lx,
     dy = e.clientY - ly;
@@ -552,21 +613,31 @@ cv.onpointermove = e => {
   if (mode === 'walk') {
     yaw -= dx * 0.004;
     pitch = THREE.MathUtils.clamp(pitch - dy * 0.003, -1.25, 1.25);
-  } else if (button === 2 || e.shiftKey || mode === 'top') {
-    const k = dist * 0.0012;
-    target.x -= dx * Math.cos(theta) * k + dy * Math.sin(theta) * k;
-    target.z += dx * Math.sin(theta) * k - dy * Math.cos(theta) * k;
-  } else {
+  } else if (button === 2 || e.shiftKey || mode === 'top') panBy(dx, dy);
+  else {
     theta -= dx * 0.005;
     phi = THREE.MathUtils.clamp(phi + dy * 0.004, 0.07, 1.5);
   }
   frameCamera();
 };
 cv.onpointerup = e => {
+  releasePointer(e);
+  if (!dragging) return;
   dragging = false;
-  if (moved < 5 && button === 0) pick(e);
+  if (moved < 5 && button === 0) tap(e);
 };
-cv.onpointercancel = () => (dragging = false);
+cv.onpointercancel = e => {
+  releasePointer(e);
+  dragging = false;
+};
+// Toque (ou clique) seleciona; dois seguidos no piso entram no modo Caminhar naquele ponto.
+function tap(e) {
+  const now = performance.now(),
+    double = lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
+  lastTap = double ? null : {t: now, x: e.clientX, y: e.clientY};
+  if (double && mode !== 'walk') walkTo(e);
+  else pick(e);
+}
 cv.addEventListener(
   'wheel',
   e => {
@@ -586,10 +657,47 @@ function visible(o) {
   return true;
 }
 const ray = new THREE.Raycaster();
+function aim(e) {
+  const b = cv.getBoundingClientRect();
+  ray.setFromCamera(
+    new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, (-(e.clientY - b.top) / b.height) * 2 + 1),
+    camera
+  );
+}
+function floorOf(o) {
+  while (o && !o.userData.floorId) o = o.parent;
+  return o?.userData.floorId;
+}
+function walkTo(e) {
+  aim(e);
+  const hit = ray
+    .intersectObjects(current === 'all' ? building.children : [floors[current].root], true)
+    .find(h => h.object.isMesh && !h.object.material.transparent && visible(h.object));
+  // Na vista dos 4 pavimentos, o toque duplo só abre o pavimento tocado.
+  if (current === 'all') {
+    if (hit) setFloor(floorOf(hit.object));
+    return;
+  }
+  if (!hit || !free(hit.point.x, hit.point.z) || stairAt(hit.point.x, hit.point.z)) {
+    $('status').textContent = (touchUI.matches ? 'Toque duas vezes' : 'Dê um duplo clique') + ' em um ponto livre do piso para caminhar ali.';
+    return;
+  }
+  const look = theta;
+  setMode('walk');
+  eye.set(hit.point.x, 1.65, hit.point.z);
+  yaw = look;
+  pitch = 0;
+  frameCamera();
+}
 function pick(e) {
-  const b = cv.getBoundingClientRect(),
-    pt = new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, (-(e.clientY - b.top) / b.height) * 2 + 1);
-  ray.setFromCamera(pt, camera);
+  aim(e);
+  if (current === 'all') {
+    const label = ray.intersectObjects(labelSprites, false).find(h => h.object.userData.floorLabel && visible(h.object));
+    if (label) {
+      lastTap = null;
+      return setFloor(label.object.userData.floor);
+    }
+  }
   const hit = ray.intersectObjects(pickables, false).find(h => visible(h.object));
   clearSelection();
   if (!hit) return;
@@ -636,12 +744,50 @@ window.addEventListener('keydown', e => {
 });
 window.onkeyup = e => (keys[e.key.toLowerCase()] = false);
 window.onblur = () => Object.keys(keys).forEach(k => (keys[k] = false));
-document.querySelectorAll('[data-move]').forEach(b => {
-  b.onpointerdown = e => {
-    keys[b.dataset.move] = true;
-    b.setPointerCapture(e.pointerId);
-  };
-  b.onpointerup = b.onpointercancel = () => (keys[b.dataset.move] = false);
+// Controle de caminhada na tela: para frente/trás anda, para os lados vira (com zona morta no centro).
+const joy = {x: 0, y: 0},
+  stick = $('joystick');
+function moveStick(e) {
+  const b = stick.getBoundingClientRect(),
+    r = b.width / 2,
+    dead = v => (Math.abs(v) < 0.18 ? 0 : (v - Math.sign(v) * 0.18) / 0.82);
+  let x = (e.clientX - b.left - r) / r,
+    y = (e.clientY - b.top - r) / r;
+  const m = Math.hypot(x, y);
+  if (m > 1) {
+    x /= m;
+    y /= m;
+  }
+  joy.x = dead(x);
+  joy.y = dead(y);
+  stick.firstElementChild.style.transform = `translate(${x * r * 0.62}px, ${y * r * 0.62}px)`;
+}
+function releaseStick() {
+  joy.x = joy.y = 0;
+  stick.classList.remove('held');
+  stick.firstElementChild.style.transform = '';
+}
+stick.onpointerdown = e => {
+  stick.setPointerCapture(e.pointerId);
+  stick.classList.add('held');
+  moveStick(e);
+};
+stick.onpointermove = e => {
+  if (stick.hasPointerCapture(e.pointerId)) moveStick(e);
+};
+stick.onpointerup = stick.onpointercancel = releaseStick;
+// Celular: pavimento, ambiente e modos de navegação ficam numa barra sobre a vista (os mesmos controles do menu).
+const phone = matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)'),
+  docked = [$('floorSelect'), $('roomSelect'), $('navButtons')].map(el => ({el, parent: el.parentNode, next: el.nextSibling}));
+function placeControls() {
+  for (const d of docked) phone.matches ? $('mobileDock').append(d.el) : d.parent.insertBefore(d.el, d.next);
+  status();
+}
+phone.addEventListener('change', placeControls);
+placeControls();
+touchUI.addEventListener('change', status);
+document.querySelector('.layout').addEventListener('click', e => {
+  if (e.target === e.currentTarget) document.body.classList.remove('menu');
 });
 function inside(x, z, f) {
   const pts = f.footprint.map(v => P(...v));
@@ -670,6 +816,50 @@ function free(x, z, id = current) {
     if (Math.abs(u) < b.w / 2 + margin && Math.abs(v) < b.d / 2 + margin) return false;
   }
   return true;
+}
+// Escadas no modo Caminhar (medidas em f.stair, definidas em circulacao.js). A altura dos olhos acompanha os degraus.
+// Cada pavimento mostra o lance que sobe (leste) e o que desce (oeste); ao passar do 6º degrau subindo, ou do 10º
+// descendo, a vista passa ao pavimento vizinho e continua no lance dele, como na volta do patamar de uma escada em U.
+const stairSwitch = 5,
+  stairFade = document.createElement('div');
+stairFade.id = 'stairFade';
+stage.append(stairFade);
+function stairAt(x, z) {
+  const s = floors[current]?.stair;
+  if (!s) return null;
+  const mx = x / factor / baseScale + center[0],
+    mz = z / factor / baseScale + center[1];
+  if (s.up && mx > s.split && mx < s.x2 && mz < s.upStart && mz > s.upStart - s.risers * s.tread)
+    return {s, flight: 'up', mx, d: s.upStart - mz, y: (Math.floor((s.upStart - mz) / s.tread) + 1) * s.rise};
+  if (s.down && mx > s.x1 && mx < s.split && mz < s.downStart && mz > s.north)
+    return {s, flight: 'down', mx, d: s.downStart - mz, y: -Math.min(Math.floor((s.downStart - mz) / s.tread) + 1, s.risers) * s.rise};
+  return null;
+}
+function groundAt(x, z) {
+  return stairAt(x, z)?.y || 0;
+}
+function stairFloor(st) {
+  const dir = st.flight === 'up' ? 1 : -1,
+    s = st.s,
+    next = Object.values(floors).find(g => g.index === floors[current].index + dir),
+    t = next?.stair;
+  if (!t || !(dir > 0 ? t.down : t.up)) return;
+  // Mesmo ponto da subida no lance do outro pavimento, espelhado em relação ao eixo entre os lances.
+  const d = Math.min((s.risers - 1) * s.tread - st.d, (dir > 0 ? s.risers - 1 - stairSwitch : stairSwitch) * s.tread - 0.01),
+    mx = dir > 0 ? THREE.MathUtils.clamp(t.split - (st.mx - s.split), t.x1 + 6, t.split - 6) : THREE.MathUtils.clamp(t.split + (s.split - st.mx), t.split + 6, t.x2 - 6),
+    mz = (dir > 0 ? t.downStart : t.upStart) - d,
+    to = new THREE.Vector3((mx - center[0]) * baseScale * factor, eye.y - dir * s.risers * s.rise, (mz - center[1]) * baseScale * factor),
+    look = [yaw + Math.PI, pitch];
+  setFloor(next.id);
+  mode = 'walk';
+  eye.copy(to);
+  [yaw, pitch] = look;
+  layers();
+  status();
+  frameCamera();
+  stairFade.classList.add('show');
+  void stairFade.offsetWidth;
+  stairFade.classList.remove('show');
 }
 const mini = $('minimap'),
   mg = mini.getContext('2d'),
@@ -731,7 +921,7 @@ mini.onclick = e => {
     z = ((((e.clientY - b.top) / b.height) * 380 - 12) / 340) * 1640 + 20,
     p = P(x, z);
   if (mode === 'walk') {
-    if (free(p[0] * factor, p[1] * factor)) {
+    if (free(p[0] * factor, p[1] * factor) && !stairAt(p[0] * factor, p[1] * factor)) {
       eye.set(p[0] * factor, 1.65, p[1] * factor);
       status();
     } else $('status').textContent = 'Escolha um corredor livre no minimapa.';
@@ -823,6 +1013,10 @@ for (const id of ['search', 'docCategory', 'docFloor'])
 $('aboutBtn').onclick = $('aboutSide').onclick = () => $('aboutDialog').showModal();
 document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => $(b.dataset.close).close()));
 $('mobileBtn').onclick = () => document.body.classList.toggle('menu');
+new MutationObserver(() => $('mobileBtn').setAttribute('aria-expanded', document.body.classList.contains('menu'))).observe(
+  document.body,
+  {attributeFilter: ['class']}
+);
 $('fullBtn').onclick = async () => {
   try {
     document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen();
@@ -847,7 +1041,8 @@ function labelSizes() {
     let depth = -p.applyMatrix4(camera.matrixWorldInverse).z;
     const h =
       ((Math.abs(depth) * 2 * Math.tan((camera.fov * Math.PI) / 360)) / stage.clientHeight) *
-      (s.userData.floorLabel ? 31 : 25);
+      (s.userData.floorLabel ? 31 : 25) *
+      (stage.clientWidth < 600 ? 0.8 : 1);
     s.scale.set((h * s.userData.ratio) / factor, h, 1);
   }
 }
@@ -858,13 +1053,21 @@ function animate(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   if (mode === 'walk' && !document.querySelector('dialog[open]')) {
-    let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0),
+    let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) - joy.y,
       r = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0),
-      speed = ((keys.shift ? 5 : 2.2) * dt) / (Math.hypot(f, r) || 1);
+      m = Math.hypot(f, r),
+      speed = ((keys.shift ? 5 : 2.2) * dt * Math.min(1, m)) / (m || 1);
+    yaw -= joy.x * 1.8 * dt;
     let dx = (-Math.sin(yaw) * f + Math.cos(yaw) * r) * speed,
       dz = (-Math.cos(yaw) * f - Math.sin(yaw) * r) * speed;
-    if (free(eye.x + dx, eye.z)) eye.x += dx;
-    if (free(eye.x, eye.z + dz)) eye.z += dz;
+    // Só passa para onde o piso muda no máximo um degrau (não cai no vão nem sobe pela lateral do lance).
+    const step = (x, z) => free(x, z) && Math.abs(groundAt(x, z) - groundAt(eye.x, eye.z)) < 0.3;
+    if (step(eye.x + dx, eye.z)) eye.x += dx;
+    if (step(eye.x, eye.z + dz)) eye.z += dz;
+    const st = stairAt(eye.x, eye.z);
+    if (st && (st.flight === 'up' ? st.d > stairSwitch * st.s.tread : st.d >= (st.s.risers - 1 - stairSwitch) * st.s.tread))
+      stairFloor(st);
+    eye.y += (groundAt(eye.x, eye.z) + 1.65 - eye.y) * Math.min(1, dt * 12);
     frameCamera();
   }
   labelSizes();

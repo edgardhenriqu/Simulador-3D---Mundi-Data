@@ -16,7 +16,7 @@
       <div class="productTitle" role="heading" aria-level="1">Simulador <span>3D</span> - Conatus Core</div>
       <div class="headerActions">
         <button class="desktop" id="aboutBtn">Sobre</button><button class="desktop" id="fullBtn">Tela cheia</button
-        ><button id="mobileBtn">Menu</button>
+        ><button id="mobileBtn" aria-expanded="false">Menu</button>
       </div>
     </header>
     <div class="layout">
@@ -44,19 +44,19 @@
           /></label>
           <p class="small" id="darkSurroundingsHelp">Escurece o fundo ao redor das plantas.</p>
         </section>
+        <section id="navSection">
+          <h2>Navegação</h2>
+          <div class="buttons" id="navButtons">
+            <button id="orbitBtn" class="active">Visão geral</button><button id="walkBtn">Caminhar</button
+            ><button id="topBtn">Vista superior</button><button id="resetBtn">Enquadrar</button>
+          </div>
+        </section>
         <section>
           <h2>Ferramentas do projeto</h2>
           <button class="wide" id="assetsBtn">Buscar equipamento</button
           ><button class="wide" id="viewsBtn">Vistas salvas e backup</button
           ><button class="wide" id="resumeBtn">Retomar última sessão</button>
           <p class="small" id="saveNotice" role="status">Seus favoritos ficam neste computador.</p>
-        </section>
-        <section>
-          <h2>Navegação</h2>
-          <div class="buttons">
-            <button id="orbitBtn" class="active">Visão geral</button><button id="walkBtn">Caminhar</button
-            ><button id="topBtn">Vista superior</button><button id="resetBtn">Enquadrar</button>
-          </div>
         </section>
         <section>
           <h2>Camadas</h2>
@@ -146,11 +146,11 @@
         <div id="overviewHint" class="overviewHint">
           Pavimentos separados para inspeção.<br /><strong>Selecione um andar para caminhar.</strong>
         </div>
-        <div id="pad">
-          <span></span><button data-move="w" aria-label="Avançar">↑</button><span></span
-          ><button data-move="a" aria-label="Esquerda">←</button><button data-move="s" aria-label="Recuar">↓</button
-          ><button data-move="d" aria-label="Direita">→</button>
+        <div id="joystick" aria-label="Controle de caminhada: arraste para frente ou para trás para andar e para os lados para virar">
+          <span></span>
         </div>
+        <!-- No celular, pavimento, ambiente e modos de navegação são movidos para cá (modelo.js). -->
+        <div id="mobileDock"></div>
         <div id="crosshair">+</div>
         <div id="tip">
           Arraste para girar · Rolagem para aproximar · Botão direito para deslocar · Selecione um pavimento para entrar

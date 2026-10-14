@@ -364,6 +364,11 @@ function buildStair(f, {x1, x2, north, up, down}) {
     const g = child.geometry?.parameters;
     if (child.material === materials.column && g && Math.abs(g.depth - 9 * baseScale) < 1e-6) f.root.remove(child);
   }
+  // Medidas lidas pelo modo Caminhar (modelo.js) para andar nos degraus; o bloqueio do núcleo inteiro sai.
+  f.stair = {x1, x2, north, up, down, split: stairSplit, upStart, downStart, tread: stairTread, risers: stairRisers, rise: stairRise};
+  const core = P(1117, 666),
+    coreObstacle = f.obstacles.findIndex(b => b.x === core[0] && b.z === core[1]);
+  if (coreObstacle >= 0) f.obstacles.splice(coreObstacle, 1);
   const rails = new THREE.Group();
   f.wallGroup.add(rails);
   const rail = (a, b) => stairRail(a, b, rails);
@@ -431,6 +436,8 @@ function buildStair(f, {x1, x2, north, up, down}) {
     guardEnd = up ? upStart - guardSteps * stairTread : north;
   const guardY = i => (up ? (i + 1) * stairRise : 0);
   const guardAt = (i, dy) => stairPoint(guardX, up ? upStart - i * stairTread : guardEnd, guardY(i) + dy);
+  const guardMid = P(guardX, (downStart + 4 + guardEnd) / 2);
+  f.obstacles.push({x: guardMid[0], z: guardMid[1], w: 0.05, d: (downStart + 4 - guardEnd) * baseScale, a: 0});
   rail(stairPoint(guardX, downStart + 4, 1.0), guardAt(0, 1.0));
   if (up) rail(guardAt(0, 1.0), guardAt(guardSteps, 1.0));
   rail(stairPoint(guardX, downStart + 4, 0.5), guardAt(guardSteps, 0.5));
