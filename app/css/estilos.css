@@ -631,11 +631,6 @@ body > header {
   .headerActions {
     gap: 4px;
   }
-  .headerActions #libraryBtn {
-    max-width: 88px;
-    font-size: 11px;
-    padding: 6px;
-  }
   .headerActions #mobileBtn {
     padding: 6px;
   }
@@ -938,6 +933,12 @@ body.expanded-view #viewToolbar,
 body.four-floors #viewToolbar {
   display: flex;
 }
+body.expanded-view.native-fullscreen #viewToolbar {
+  display: none;
+}
+body.expanded-view.native-fullscreen #floorTiles {
+  inset: 10px;
+}
 #floorTiles {
   display: none;
   position: absolute;
@@ -980,7 +981,7 @@ body.four-floors #status,
 body.four-floors #selection {
   display: none !important;
 }
-body.expanded-view:not(.four-floors) #status {
+body.expanded-view:not(.four-floors):not(.native-fullscreen) #status {
   top: 70px;
 }
 @media (max-width: 600px) {

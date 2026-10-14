@@ -426,7 +426,6 @@ function setFloor(id) {
   $('floorSummary').textContent = f
     ? f.equipment.length + ' equipamentos representados · ' + f.sensors.length + ' símbolos de detecção'
     : '2º SS, 1º SS, térreo e cobertura. Selecione um pavimento para explorar.';
-  $('gasBtn').disabled = !(f && f.gas);
   $('topBtn').disabled = !f;
   clearSelection();
   layers();
@@ -819,16 +818,8 @@ $('locateDoc').onclick = () => {
   $('library').close();
   setFloor(activeDoc.floor);
 };
-$('libraryBtn').onclick = () => library();
-$('floorDocs').onclick = () => library(current);
 for (const id of ['search', 'docCategory', 'docFloor'])
   $(id).addEventListener(id === 'search' ? 'input' : 'change', renderLibrary);
-$('gasBtn').onclick = () => {
-  const id = floors[current]?.gas;
-  if (id) openDoc(id);
-};
-$('electricBtn').onclick = () => openDoc('D12');
-$('dieselBtn').onclick = () => openDoc('D13');
 $('aboutBtn').onclick = $('aboutSide').onclick = () => $('aboutDialog').showModal();
 document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => $(b.dataset.close).close()));
 $('mobileBtn').onclick = () => document.body.classList.toggle('menu');

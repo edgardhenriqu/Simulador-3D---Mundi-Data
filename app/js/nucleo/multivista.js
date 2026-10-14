@@ -109,6 +109,8 @@ async function toggleExpanded() {
 }
 $('fullBtn').onclick = $('expandViewBtn').onclick = $('exitExpanded').onclick = toggleExpanded;
 document.addEventListener('fullscreenchange', () => {
+  // Na tela cheia do navegador a barra superior some (sai-se com Esc); sem a API ela continua visível.
+  document.body.classList.toggle('native-fullscreen', !!document.fullscreenElement);
   if (!document.fullscreenElement && expandedView) setExpanded(false);
   else requestAnimationFrame(resize);
 });
@@ -161,8 +163,9 @@ window.renderModel = () => {
   }
   const w = stage.clientWidth,
     h = stage.clientHeight,
+    top = tiles.offsetTop,
     tileW = (w - 28) / 2,
-    tileH = (h - 82) / 2;
+    tileH = (h - top - 18) / 2;
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, w, h);
   renderer.clear();
@@ -181,7 +184,7 @@ window.renderModel = () => {
       f.labelGroup.visible = false;
     }
     const x = 10 + (i % 2) * (tileW + 8),
-      y = h - 64 - (Math.floor(i / 2) + 1) * tileH - Math.floor(i / 2) * 8;
+      y = h - top - (Math.floor(i / 2) + 1) * tileH - Math.floor(i / 2) * 8;
     renderer.setViewport(x, y, tileW, tileH);
     renderer.setScissor(x, y, tileW, tileH);
     cameraForFloor(tileCameras[i], id, tileW / tileH);

@@ -5,5 +5,3 @@ node_modules/
 package-lock.json
 # Versão web gerada por ferramentas/gerar-web.cjs (recriada a cada geração).
 web/
-# Documentos confidenciais (PDFs, prévias e inventário): ficam só no computador, nunca no git.
-app/MundiData-arquivos/
