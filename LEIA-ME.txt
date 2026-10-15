@@ -11,7 +11,7 @@ Escolha um dos quatro pavimentos e clique em Caminhar.
 Use W/A/S/D ou as setas; arraste para olhar. Shift acelera. Esc volta à visão geral.
 Na visão geral, arraste para girar, role para aproximar e use o botão direito para deslocar.
 O seletor de ambientes e o minimapa ajudam a chegar aos corredores.
-Buscar equipamento localiza os 201 volumes representados no modelo.
+Buscar equipamento localiza os 200 volumes representados no modelo.
 Os documentos de projeto (PDFs) não são exibidos no visualizador.
 
 GUARDAR E COMPARTILHAR

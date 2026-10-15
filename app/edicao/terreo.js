@@ -365,10 +365,34 @@ window.PAVIMENTOS_EDITAVEIS.ter = {
     [
       713.228,
       531.524,
+      471.5,
+      531.474,
+      5,
+      2.5
+    ],
+    [
+      408.5,
+      531.46,
       344.525,
       531.447,
       5,
-      1.2
+      2.5
+    ],
+    [
+      372,
+      531.5,
+      372,
+      631,
+      5,
+      2.5
+    ],
+    [
+      514,
+      531.5,
+      514,
+      631,
+      5,
+      2.5
     ],
     [
       742.205,
@@ -635,22 +659,6 @@ window.PAVIMENTOS_EDITAVEIS.ter = {
       "docs": [
         "D04",
         "D34",
-        "D12"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "QDS-A/B-TR",
-      "x": 938,
-      "z": 779.339,
-      "w": 46.958145579846594,
-      "d": 11.989313765067216,
-      "h": 2,
-      "kind": "panel",
-      "a": 0,
-      "docs": [
-        "D04",
-        "D41",
         "D12"
       ],
       "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
