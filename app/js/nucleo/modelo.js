@@ -710,16 +710,6 @@ function showObject(d) {
   $('selection').style.display = 'block';
   $('objectName').textContent = d.name;
   $('objectDetail').textContent = floors[d.floor].name + ' · ' + d.detail;
-  $('objectDocs').replaceChildren();
-  for (const id of d.docs) {
-    const doc = docById[id];
-    if (!doc) continue;
-    const b = document.createElement('button');
-    b.className = 'doc';
-    b.textContent = shortTitle(doc) + (doc.status === 'Sem desenho visível' ? ' · sem desenho visível' : '');
-    b.onclick = () => openDoc(id);
-    $('objectDocs').append(b);
-  }
 }
 $('clearSelection').onclick = clearSelection;
 const keys = {};
@@ -928,88 +918,12 @@ mini.onclick = e => {
   } else target.set(p[0] * factor, 0, p[1] * factor);
   frameCamera();
 };
-function shortTitle(d) {
-  return d.name
-    .replace('ON-', '')
-    .replace('TOTV020A02-', '')
-    .replace('-PRI-', ' · ')
-    .replace('-F01-R00-', ' · ')
-    .replace('-F01-R02-', ' · ')
-    .replace('.pdf', '');
-}
 function normalized(v) {
   return v
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 }
-function renderLibrary() {
-  const q = normalized($('search').value),
-    cat = $('docCategory').value,
-    fl = $('docFloor').value;
-  const docs = DATA.catalog.filter(
-    d =>
-      (cat === 'all' || d.category === cat) &&
-      (fl === 'all' || d.floor === fl || (d.floor === 'geral' && fl !== 'geral')) &&
-      normalized(d.name + ' ' + d.category + ' ' + d.status + ' ' + d.note).includes(q)
-  );
-  $('docList').replaceChildren();
-  for (const d of docs) {
-    const b = document.createElement('button');
-    b.className = 'docCard';
-    const t = document.createElement('strong');
-    t.textContent = shortTitle(d);
-    const meta = document.createElement('small');
-    meta.textContent =
-      d.category + ' · ' + (floors[d.floor]?.name || 'Geral') + ' · ' + d.pages + ' página' + (d.pages > 1 ? 's' : '');
-    const st = document.createElement('small');
-    st.textContent = d.status;
-    if (d.status === 'Sem desenho visível') st.className = 'warn';
-    b.append(t, meta, st);
-    b.onclick = () => openDoc(d.id);
-    $('docList').append(b);
-  }
-  $('libraryCount').textContent =
-    docs.length + ' de 50 documentos · 155 páginas no conjunto · 11 arquivos sem desenho visível';
-}
-function library(f = 'all') {
-  $('docFloor').value = f;
-  $('search').value = '';
-  $('docCategory').value = 'all';
-  renderLibrary();
-  $('library').showModal();
-}
-let activeDoc = null;
-function openDoc(id) {
-  const d = docById[id];
-  if (!d) return;
-  activeDoc = d;
-  $('docTitle').textContent = d.name;
-  // Na versão web os documentos confidenciais não são publicados: sem url/preview, só os dados descritivos aparecem.
-  $('docPreview').hidden = !d.preview;
-  if (d.preview) $('docPreview').src = d.preview;
-  else $('docPreview').removeAttribute('src');
-  $('pdfLink').hidden = !d.url;
-  if (d.url) {
-    $('pdfLink').href = d.url + '#page=' + d.page;
-    $('pdfLink').textContent = 'Abrir PDF completo · ' + d.pages + ' páginas';
-  }
-  $('docNote').textContent =
-    d.status +
-    ' · ' +
-    d.note +
-    (d.preview ? ' Prévia: página ' + d.page + '.' : ' Documento disponível somente no aplicativo instalado.');
-  $('locateDoc').disabled = !floors[d.floor];
-  if (!$('documentDialog').open) $('documentDialog').showModal();
-}
-$('locateDoc').onclick = () => {
-  if (!activeDoc || !floors[activeDoc.floor]) return;
-  $('documentDialog').close();
-  $('library').close();
-  setFloor(activeDoc.floor);
-};
-for (const id of ['search', 'docCategory', 'docFloor'])
-  $(id).addEventListener(id === 'search' ? 'input' : 'change', renderLibrary);
 $('aboutBtn').onclick = $('aboutSide').onclick = () => $('aboutDialog').showModal();
 document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => $(b.dataset.close).close()));
 $('mobileBtn').onclick = () => document.body.classList.toggle('menu');
@@ -1088,7 +1002,6 @@ window.modelDebug = {
   free,
   setFloor,
   setMode,
-  openDoc,
   showObject,
   frameCamera,
   getCurrent: () => current,

@@ -135,7 +135,6 @@
           <button class="close" id="clearSelection" aria-label="Fechar seleção">×</button>
           <h3 id="objectName"></h3>
           <p class="small" id="objectDetail"></p>
-          <div id="objectDocs"></div>
         </div>
         <canvas
           id="minimap"
@@ -157,49 +156,6 @@
         </div>
       </div>
     </div>
-    <dialog id="library">
-      <header>
-        <h2>Plantas e diagramas</h2>
-        <button data-close="library">Fechar</button>
-      </header>
-      <div id="filters">
-        <input
-          id="search"
-          type="search"
-          placeholder="Buscar nome, painel ou disciplina…"
-          aria-label="Buscar documentos"
-        /><select id="docCategory" aria-label="Disciplina">
-          <option value="all">Todas as disciplinas</option>
-          <option>Civil</option>
-          <option>Climatização</option>
-          <option>Detecção</option>
-          <option>Gás</option>
-          <option>Elétrica</option>
-          <option>Óleo diesel</option></select
-        ><select id="docFloor" aria-label="Pavimento dos documentos">
-          <option value="all">Todos os pavimentos</option>
-          <option value="s2">2º subsolo</option>
-          <option value="s1">1º subsolo</option>
-          <option value="ter">Térreo</option>
-          <option value="cob">Cobertura</option>
-          <option value="geral">Geral</option>
-        </select>
-      </div>
-      <div class="libraryCount" id="libraryCount"></div>
-      <div id="docList"></div>
-    </dialog>
-    <dialog id="documentDialog">
-      <header>
-        <h2 id="docTitle"></h2>
-        <button data-close="documentDialog">Fechar</button>
-      </header>
-      <img id="docPreview" alt="Prévia do documento selecionado" />
-      <div id="docTools">
-        <a id="pdfLink" class="action" target="_blank" rel="noopener">Abrir PDF completo</a
-        ><button id="locateDoc">Ver pavimento</button>
-      </div>
-      <p id="docNote"></p>
-    </dialog>
     <dialog id="aboutDialog">
       <header>
         <h2>Integração e premissas</h2>
@@ -226,8 +182,8 @@
           traçados completos.
         </li>
         <li>
-          <strong>Gás, unifilar, óleo diesel e painéis:</strong> documentação completa vinculada, com busca e acesso aos
-          PDFs. Isométricos sem escala e conexões de diagramas não foram convertidos em percursos físicos presumidos.
+          <strong>Gás, unifilar, óleo diesel e painéis:</strong> documentos usados como referência, sem exibição no
+          visualizador. Isométricos sem escala e conexões de diagramas não foram convertidos em percursos físicos presumidos.
         </li>
         <li>
           <strong>11 arquivos sem desenho visível:</strong> o CLIMA-Layout2 e os cadernos QDAR-A/B-CT,

@@ -229,9 +229,120 @@ if (boardPreview)
     boardMaterial.map = texture;
     boardMaterial.needsUpdate = true;
   });
-// Caixa de controle e conduíte na coluna junto aos painéis.
-entranceBox(1181, 1008, 9, 4, 0.3, ceilingSteel, 1.3);
-entranceBox(1181, 1005.7, 5, 0.5, 0.12, mtBlack, 1.39);
+// Face norte da coluna junto aos painéis (foto): caixa de controle com visor, caixa escura, placa,
+// eletrodutos vermelhos do forro ao piso (um faz a volta até a parede) e eletroduto cinza com prensa-cabo.
+function entrancePipe(a, b, material = redConduit, r = 0.018) {
+  const dir = new THREE.Vector3().subVectors(b, a);
+  const m = addMesh(entranceDetails, new THREE.CylinderGeometry(r, r, dir.length(), 10), material, ...a.clone().lerp(b, 0.5).toArray());
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  return m;
+}
+const greyConduit = new THREE.MeshStandardMaterial({color: 0xaab0ae, metalness: 0.45, roughness: 0.45}),
+  colFace = P(0, 989.5)[1],
+  colX = x => P(x, 0)[0],
+  // Pontos diante da face norte da coluna (out em metros à frente da face, x em unidades da planta).
+  onColumn = (out, y, x) => new THREE.Vector3(colX(x), y, colFace - out);
+function columnPlane(w, h, material, x, y, z) {
+  const m = addMesh(entranceDetails, new THREE.PlaneGeometry(w, h), material, colX(x), y, z);
+  m.rotation.y = Math.PI;
+  return m;
+}
+// Caixa de controle na face oeste da coluna (voltada aos QDNB), com visor e botão.
+const westFace = colX(1177.5),
+  onWest = (out, y, z) => new THREE.Vector3(westFace - out, y, P(0, z)[1]);
+entranceBox(1177.5 - 2.3, 1006, 4.6, 10, 0.37, ceilingSteel, 1.21);
+const controlFace = addMesh(
+  entranceDetails,
+  new THREE.PlaneGeometry(10 * baseScale - 0.02, 0.35),
+  new THREE.MeshStandardMaterial({
+    map: surface(
+      (g, w, h) => {
+        g.fillStyle = '#b9bfbd';
+        g.fillRect(0, 0, w, h);
+        g.fillStyle = '#1c2224';
+        g.fillRect(w * 0.18, h * 0.1, w * 0.64, h * 0.3);
+        g.fillStyle = '#5fd18a';
+        for (let i = 0; i < 4; i++) g.fillRect(w * 0.26 + i * w * 0.13, h * 0.2, w * 0.06, h * 0.05);
+        g.fillStyle = '#8e2b2f';
+        g.fillRect(w * 0.42, h * 0.72, w * 0.16, h * 0.12);
+      },
+      128,
+      176
+    ),
+    roughness: 0.5
+  }),
+  westFace - 4.6 * baseScale - 0.002,
+  1.395,
+  P(0, 1006)[1]
+);
+controlFace.rotation.y = -Math.PI / 2;
+// Caixa escura estreita à esquerda e placa no alto.
+entranceBox(1196.4, 989.5 - 1, 4.5, 2, 0.3, mtBlack, 1.18);
+columnPlane(
+  0.16,
+  0.25,
+  new THREE.MeshStandardMaterial({
+    map: surface((g, w, h) => {
+      g.fillStyle = '#f2f3f1';
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#4a6fa5';
+      g.lineWidth = 8;
+      g.strokeRect(20, 20, w - 40, h - 40);
+      g.beginPath();
+      g.arc(w / 2, h * 0.45, w * 0.2, 0, Math.PI * 2);
+      g.stroke();
+    }),
+    roughness: 0.6
+  }),
+  1196,
+  1.75,
+  colFace - 0.003
+);
+// Eletrodutos vermelhos: um em cada lado da face norte; o da caixa desce, faz a volta e sobe na face oeste.
+entrancePipe(onColumn(0.03, 0, 1199.5), onColumn(0.03, height, 1199.5));
+entrancePipe(onColumn(0.03, 0, 1183.5), onColumn(0.03, height, 1183.5));
+// Na face oeste: um eletroduto passa por trás da caixa do forro ao piso, com derivação logo abaixo dela;
+// outro sai da caixa, desce, faz a volta até a parede branca ao lado da coluna e sobe ao forro (foto).
+// A volta segue rente à face oeste até passar a quina sul da coluna e só então entra até a parede.
+const wallStrip = new THREE.Vector3(P(1183, 0)[0] - 0.03, 0.71, P(0, 1014.2)[1]);
+entrancePipe(onWest(0.03, 0, 1003.3), onWest(0.03, height, 1003.3));
+entrancePipe(onWest(0.03, 1.1, 1003.3), onWest(0.06, 1.1, 1006.5));
+entrancePipe(onWest(0.06, 1.21, 1006.5), onWest(0.06, 0.71, 1006.5));
+entrancePipe(onWest(0.06, 0.71, 1006.5), onWest(0.06, 0.71, 1014.2));
+entrancePipe(onWest(0.06, 0.71, 1014.2), wallStrip);
+entrancePipe(wallStrip, new THREE.Vector3(wallStrip.x, height, wallStrip.z));
+// Eletroduto cinza pela face norte, contornando a quina até a lateral da caixa, com prensa-cabo.
+entrancePipe(onColumn(0.05, 1.5, 1200.5), new THREE.Vector3(westFace - 0.05, 1.5, colFace - 0.05), greyConduit, 0.013);
+entrancePipe(new THREE.Vector3(westFace - 0.05, 1.5, colFace - 0.05), onWest(0.05, 1.5, 1000.2), greyConduit, 0.013);
+entrancePipe(onWest(0.05, 1.5, 999.8), onWest(0.05, 1.5, 1001.1), greyConduit, 0.022);
+// Placas na parede norte da subestação, à esquerda da coluna, e eletroduto cinza vertical na mesma parede.
+const sideWallFace = P(0, 1002 - 7)[1];
+for (const [x, y, w, h] of [
+  [1275.4, 1.59, 0.38, 0.46],
+  [1257.4, 1.56, 0.25, 0.34]
+])
+  columnPlane(
+    w,
+    h,
+    new THREE.MeshStandardMaterial({
+      map: surface((g, cw, ch) => {
+        g.fillStyle = '#c9cdcf';
+        g.fillRect(0, 0, cw, ch);
+        g.fillStyle = '#eef0f0';
+        g.fillRect(24, 24, cw - 48, ch - 48);
+        g.strokeStyle = '#4a6fa5';
+        g.lineWidth = 6;
+        g.strokeRect(70, 90, cw - 140, ch * 0.35);
+      }),
+      roughness: 0.5,
+      metalness: 0.2
+    }),
+    x,
+    y,
+    sideWallFace - 0.003
+  );
+entrancePipe(new THREE.Vector3(colX(1286), 0.15, sideWallFace - 0.03), new THREE.Vector3(colX(1286), height, sideWallFace - 0.03), greyConduit, 0.013);
+entrancePipe(new THREE.Vector3(colX(1286), 0.11, sideWallFace - 0.03), new THREE.Vector3(colX(1286), 0.17, sideWallFace - 0.03), greyConduit, 0.02);
 const entranceCeiling = new THREE.Group();
 entranceFloor.root.add(entranceCeiling);
 const concreteEntry = new THREE.MeshStandardMaterial({
@@ -264,15 +375,6 @@ for (const x of [1000, 1110, 1230]) {
   addMesh(entranceCeiling, new THREE.BoxGeometry(1.2, 0.055, 0.17), ceilingSteel, q[0], -0.29, q[1]);
   addMesh(entranceCeiling, new THREE.BoxGeometry(1.1, 0.012, 0.11), lightMat, q[0], -0.325, q[1]);
 }
-const eConduitPoint = P(1181, 1006);
-const ePipe = addMesh(
-  entranceDetails,
-  new THREE.CylinderGeometry(0.022, 0.022, 2.5, 10),
-  redConduit,
-  eConduitPoint[0],
-  1.25,
-  eConduitPoint[1]
-);
 const entryButton = document.createElement('button');
 entryButton.id = 'inspectEntrance';
 entryButton.className = 'wide';

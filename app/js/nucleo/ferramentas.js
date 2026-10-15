@@ -266,8 +266,7 @@ function drawAssets() {
         selected = new THREE.BoxHelper(obj, 0x0284c7);
         scene.add(selected);
         showObject(obj.userData);
-      } else
-        showObject({name: e.name, floor: e.floor, detail: e.detail || '', docs: e.docs || [floors[e.floor].source]});
+      } else showObject({name: e.name, floor: e.floor, detail: e.detail || ''});
       $('assetDialog').close();
     };
     $('assetList').append(b);

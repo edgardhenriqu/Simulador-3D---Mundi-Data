@@ -8,7 +8,7 @@ Mantenha a pasta app/MundiData-arquivos dentro da instalação. Não é necessá
 NAVEGAÇÃO
 Selecione um pavimento. Em Visão geral, arraste para girar, role para aproximar e use o botão direito para deslocar.
 Em Caminhar, use W/A/S/D ou as setas e arraste para olhar. Shift acelera. Esc volta à visão geral.
-Clique em um equipamento para consultar as referências vinculadas. Plantas e diagramas oferece busca em todos os documentos.
+Clique em um equipamento para ver nome, pavimento e observações. Os documentos de projeto não são exibidos no visualizador.
 
 CONTEÚDO
 - Quatro pavimentos: 2º subsolo, 1º subsolo, térreo e cobertura.

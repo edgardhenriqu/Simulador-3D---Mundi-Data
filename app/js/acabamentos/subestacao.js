@@ -336,8 +336,8 @@ const synopticSurface = surface(
       g.fillStyle = '#354344';
       g.fillRect((n * w) / 4 + 14, 15, 36, 15);
     }
-    g.strokeStyle = '#81245c';
-    g.lineWidth = 5;
+    g.strokeStyle = '#b01a72';
+    g.lineWidth = 12;
     g.beginPath();
     g.moveTo(w * 0.18, h * 0.1);
     g.lineTo(w * 0.92, h * 0.1);
@@ -383,6 +383,23 @@ const synopticPlain = new THREE.MeshStandardMaterial({
   bumpMap: grain,
   bumpScale: 0.0005
 });
+const qdnbEndMat = new THREE.MeshStandardMaterial({
+  map: surface(
+    (g, w, h) => {
+      g.fillStyle = '#d9dace';
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#8f978d';
+      g.lineWidth = 3;
+      for (const x of [0, w / 2]) g.strokeRect(x + 2, 2, w / 2 - 4, h - 4);
+      g.fillStyle = '#354344';
+      g.fillRect(w * 0.08, 14, 30, 12);
+    },
+    256,
+    512
+  ),
+  roughness: 0.72,
+  metalness: 0.12
+});
 for (const name of ['QDNB-A', 'QDNB-B']) {
   const e = substationFloor.equipment.find(x => x.name === name),
     mesh = substationFloor.equipGroup.children.find(x => x.userData.name === name);
@@ -403,6 +420,19 @@ for (const name of ['QDNB-A', 'QDNB-B']) {
     front.rotation.y = (sign * Math.PI) / 2;
   }
   addMesh(mesh, new THREE.BoxGeometry(w + 0.01, 0.09, d + 0.01), ceilingSteel, 0, -e.h / 2 + 0.045, 0);
+  // Cabeceira externa: duas portas inteiras com fechos redondos junto à emenda central (foto).
+  const endSign = name === 'QDNB-A' ? -1 : 1,
+    end = new THREE.Group();
+  end.position.z = endSign * (d / 2 + 0.007);
+  end.rotation.y = endSign > 0 ? 0 : Math.PI;
+  mesh.add(end);
+  addMesh(end, new THREE.PlaneGeometry(w - 0.015, e.h - 0.1), qdnbEndMat, 0, 0.05, 0);
+  // Fechos aos pares na emenda central e na borda externa de cada porta (foto), de 0,28 m a 1,80 m do piso.
+  for (const x of [-0.06, 0.06, -(w / 2 - 0.05), w / 2 - 0.05])
+    for (const y of [-0.72, -0.15, 0.2, 0.8]) {
+      const lock = addMesh(end, new THREE.CylinderGeometry(0.013, 0.013, 0.012, 14), steel, x, y, 0.006);
+      lock.rotation.x = Math.PI / 2;
+    }
   mesh.userData.detail +=
     ' Acabamento claro e sinótico em vinho inspirados na foto. Desenho frontal apenas ilustrativo, sem função elétrica.';
 }
@@ -439,6 +469,14 @@ const c1 = P(1180, 1007),
 conduit(new THREE.Vector3(c1[0], -0.22, c1[1]), new THREE.Vector3(c2[0], -0.22, c2[1]));
 conduit(new THREE.Vector3(c2[0], -0.22, c2[1]), new THREE.Vector3(c3[0], -0.22, c3[1]));
 conduit(new THREE.Vector3(c1[0], -0.22, c1[1]), new THREE.Vector3(c1[0], -height + 0.05, c1[1]));
+const backWallZ = P(0, 1296.8)[1],
+  wallBoxX = P(1090, 0)[0];
+addMesh(substationDecor, new THREE.BoxGeometry(0.4, 0.5, 0.16), new THREE.MeshStandardMaterial({color: 0xc9cbc4, roughness: 0.55, metalness: 0.2}), wallBoxX, 1.75, backWallZ - 0.08);
+addMesh(substationDecor, new THREE.BoxGeometry(0.06, 0.012, 0.01), mtBlack, wallBoxX + 0.13, 1.93, backWallZ - 0.162);
+addMesh(substationDecor, new THREE.BoxGeometry(0.21, 0.3, 0.004), new THREE.MeshStandardMaterial({color: 0xf3f3ef, roughness: 0.8}), P(1104, 0)[0], 1.62, backWallZ - 0.002);
+conduit(new THREE.Vector3(wallBoxX, -0.22, c2[1]), new THREE.Vector3(wallBoxX, -0.22, backWallZ - 0.05));
+conduit(new THREE.Vector3(wallBoxX, -0.22, backWallZ - 0.05), new THREE.Vector3(wallBoxX, 2 - height, backWallZ - 0.05));
+conduit(new THREE.Vector3(wallBoxX, 1.5 - height, backWallZ - 0.05), new THREE.Vector3(wallBoxX, -height + 0.05, backWallZ - 0.05));
 for (let z = 1020; z < 1280; z += 65) {
   const q = P(1065, z);
   addMesh(substationOverhead, new THREE.BoxGeometry(0.2, 0.065, 1.25), ceilingSteel, q[0], -0.32, q[1]);
@@ -878,6 +916,99 @@ if (networkBEquipment && networkBMesh) {
   };
 }
 
+// Fundo do QGBT REDE B (lado oeste, voltado ao QGP-A e à coluna): portas modulares cinza-claro com porta
+// superior e inferior, fechos redondos aos pares nas emendas e grelha no alto de portas alternadas (foto).
+function cabinetDoorTexture(vent) {
+  return surface(
+    (g, cw, ch) => {
+      g.fillStyle = '#d9dbd7';
+      g.fillRect(0, 0, cw, ch);
+      g.strokeStyle = '#8f9490';
+      g.lineWidth = 4;
+      g.strokeRect(2, 2, cw - 4, ch - 4);
+      // Emenda entre porta superior e inferior a 0,75 m do piso (textura cobre 0,10 m a 2,00 m).
+      const split = ch * (1 - (0.75 - 0.1) / 1.9);
+      g.fillRect(0, split - 2, cw, 4);
+      g.strokeRect(0, split - 2, cw, 4);
+      if (!vent) return;
+      g.fillStyle = '#3a403d';
+      for (let col = 0; col < 4; col++)
+        for (let row = 0; row < 7; row++) g.fillRect(cw * 0.2 + col * cw * 0.16, ch * 0.03 + row * 16, cw * 0.12, 6);
+    },
+    256,
+    1024
+  );
+}
+if (networkBMesh) {
+  const {width: w, depth: d, height: h} = networkBMesh.geometry.parameters,
+    back = new THREE.Group(),
+    n = Math.round(d / 0.65),
+    mw = d / n,
+    doorMats = [false, true].map(
+      vent => new THREE.MeshStandardMaterial({map: cabinetDoorTexture(vent), roughness: 0.62, metalness: 0.15})
+    );
+  back.position.x = -w / 2 - 0.008;
+  back.rotation.y = -Math.PI / 2;
+  networkBMesh.add(back);
+  for (let j = 0; j < n; j++) {
+    const x = -d / 2 + (j + 0.5) * mw;
+    addMesh(back, new THREE.PlaneGeometry(mw - 0.006, h - 0.1), doorMats[j % 2], x, 0.05, 0);
+    // Fechos na borda compartilhada com o módulo vizinho, um em cada porta.
+    const edge = x + (j % 2 ? -1 : 1) * (mw / 2 - 0.045);
+    for (const y of [h / 2 - 0.15, -h / 2 + 0.95, -h / 2 + 0.6, -h / 2 + 0.2]) {
+      const lock = addMesh(back, new THREE.CylinderGeometry(0.014, 0.014, 0.012, 14), steel, edge, y, 0.006);
+      lock.rotation.x = Math.PI / 2;
+      addMesh(back, new THREE.BoxGeometry(0.004, 0.016, 0.003), mtBlack, edge, y, 0.013);
+    }
+  }
+  networkBMesh.userData.detail += ' Fundo com portas modulares claras e fechos aos pares, conforme foto.';
+}
+// Colunas de concreto aparente na subestação, sem rodapé, e leitor com eletroduto na coluna junto ao QGBT REDE B.
+const columnConcrete = new THREE.MeshStandardMaterial({
+  map: surface((g, cw, ch) => {
+    g.fillStyle = '#b3b1a9';
+    g.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 9000; i++) {
+      const v = 140 + Math.floor(randomSurface() * 70);
+      g.fillStyle = `rgba(${v},${v - 2},${v - 6},.22)`;
+      const s = 1 + randomSurface() * 5;
+      g.fillRect(randomSurface() * cw, randomSurface() * ch, s, s);
+    }
+    // Furos tênues das amarrações da fôrma.
+    g.fillStyle = 'rgba(80,80,76,.35)';
+    for (const [x, y] of [
+      [0.25, 0.2],
+      [0.75, 0.2],
+      [0.25, 0.7],
+      [0.75, 0.7]
+    ]) {
+      g.beginPath();
+      g.arc(cw * x, ch * y, 5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }),
+  roughness: 0.92,
+  bumpMap: grain,
+  bumpScale: 0.004
+});
+columnConcrete.map.repeat.set(0.25, 0.25);
+for (const [x, z, size] of substationFloor.columns) {
+  if (z < 1000 || z > 1100) continue;
+  const q = P(x, z),
+    column = substationFloor.wallGroup.children.find(
+      m => Math.abs(m.position.x - q[0]) < 0.01 && Math.abs(m.position.z - q[1]) < 0.01
+    );
+  if (!column) continue;
+  column.material = columnConcrete;
+  for (const child of [...column.children]) if (child.material === trimMat) column.remove(child);
+  if (Math.round(x) !== 750) continue;
+  const face = q[1] + (size * baseScale) / 2,
+    rx = q[0] + 0.12;
+  addMesh(substationDecor, new THREE.BoxGeometry(0.09, 0.12, 0.05), new THREE.MeshStandardMaterial({color: 0x8e9592, roughness: 0.5}), rx, 1.45, face + 0.025);
+  addMesh(substationDecor, new THREE.PlaneGeometry(0.05, 0.035), mtBlack, rx, 1.47, face + 0.051);
+  addMesh(substationDecor, new THREE.CylinderGeometry(0.012, 0.012, 1.39, 10), new THREE.MeshStandardMaterial({color: 0xc6cac7, metalness: 0.4, roughness: 0.45}), rx, 0.695, face + 0.02);
+}
+
 // USCA A/B: gabinetes e comandos inspirados na fotografia, sem telemetria.
 const uscaPaint = new THREE.MeshStandardMaterial({
   color: 0xd8d8cc,
@@ -1112,131 +1243,179 @@ const trafoPaint = new THREE.MeshStandardMaterial({
   bumpMap: grain,
   bumpScale: 0.0004
 });
+// Cantoneiras na mesma pintura clara do gabinete; emendas e parafusos discretos, sem perfis metálicos aparentes.
+const trafoTrim = new THREE.MeshStandardMaterial({color: 0xd3d5cc, roughness: 0.6, metalness: 0.2}),
+  trafoSeam = new THREE.MeshStandardMaterial({color: 0x8d928c, roughness: 0.7}),
+  trafoBolt = new THREE.MeshStandardMaterial({color: 0x8a908b, metalness: 0.6, roughness: 0.4});
+// Grelha em trama: quadrados de rasgos finos alternando horizontal e vertical, como nas chapas das fotos.
+const trafoVentCell = 0.085;
 const trafoVentTexture = surface(
   (g, w, h) => {
-    g.fillStyle = '#dedfd5';
+    g.fillStyle = '#d8d9d1';
     g.fillRect(0, 0, w, h);
-    const cell = 64;
-    g.fillStyle = '#323c38';
-    for (let row = 0; row < h / cell; row++)
-      for (let col = 0; col < w / cell; col++) {
-        for (let k = 0; k < 7; k++) {
-          if ((row + col) % 2) g.fillRect(col * cell + 7 + k * 7, row * cell + 5, 3, 53);
-          else g.fillRect(col * cell + 5, row * cell + 7 + k * 7, 53, 3);
+    const cell = w / 2;
+    for (let row = 0; row < 2; row++)
+      for (let col = 0; col < 2; col++)
+        for (let k = 0; k < 6; k++) {
+          const a = 12 + k * 19,
+            x = col * cell,
+            y = row * cell;
+          if ((row + col) % 2) {
+            g.fillStyle = '#2c3230';
+            g.fillRect(x + a, y + 12, 9, 104);
+            g.fillStyle = '#f1f1eb';
+            g.fillRect(x + a + 9, y + 12, 2, 104);
+          } else {
+            g.fillStyle = '#2c3230';
+            g.fillRect(x + 12, y + a, 104, 9);
+            g.fillStyle = '#f1f1eb';
+            g.fillRect(x + 12, y + a + 9, 104, 2);
+          }
         }
-      }
   },
-  512,
+  256,
   256
 );
 const trafoVentMat = new THREE.MeshStandardMaterial({map: trafoVentTexture, roughness: 0.7, metalness: 0.2});
-const trafoControlTexture = surface(
-  (g, w, h) => {
-    g.fillStyle = '#242f32';
-    g.fillRect(0, 0, w, h);
-    g.fillStyle = '#161f22';
-    g.fillRect(12, 12, w - 24, h * 0.35);
-    g.fillStyle = '#e1336e';
-    g.font = 'bold 37px monospace';
-    g.textAlign = 'center';
-    g.fillText('---', w / 2, 55);
-    for (let row = 0; row < 3; row++)
-      for (let col = 0; col < 3; col++) {
-        g.fillStyle = '#46606b';
-        g.fillRect(19 + col * 36, 90 + row * 23, 22, 15);
+// Campo de grelha com células quadradas de trafoVentCell (a textura tem 2 × 2 células).
+function trafoVent(parent, cols, rows, x, y) {
+  const geo = new THREE.PlaneGeometry(cols * trafoVentCell, rows * trafoVentCell),
+    uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * cols) / 2, (uv.getY(i) * rows) / 2);
+  return addMesh(parent, geo, trafoVentMat, x, y, 0.012);
+}
+const trafoDisplayMat = new THREE.MeshBasicMaterial({
+  map: surface(
+    (g, w, h) => {
+      g.fillStyle = '#1a1f21';
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = '#2a0d10';
+      g.fillRect(8, 8, w - 16, h - 16);
+      g.fillStyle = '#ff3b3b';
+      g.font = 'bold 40px monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('---', w / 2, h / 2 + 2);
+    },
+    128,
+    64
+  )
+});
+// Etiqueta da proteção frontal: símbolo de transformador (dois enrolamentos) e identificação.
+function trafoLabel(name) {
+  return surface(
+    (g, w, h) => {
+      g.fillStyle = '#f4f6f7';
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#3f6fa8';
+      g.lineWidth = 4;
+      g.strokeRect(4, 4, w - 8, h - 8);
+      g.beginPath();
+      g.moveTo(27, h / 2);
+      g.lineTo(58, h / 2);
+      g.moveTo(106, h / 2);
+      g.lineTo(137, h / 2);
+      g.stroke();
+      for (const [cx, r] of [
+        [72, 14],
+        [92, 14],
+        [22, 5],
+        [142, 5]
+      ]) {
+        g.beginPath();
+        g.arc(cx, h / 2, r, 0, Math.PI * 2);
+        g.stroke();
       }
-  },
-  144,
-  172
-);
+      g.fillStyle = '#3f6fa8';
+      g.font = 'bold 30px Arial';
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(name, 158, h / 2 + 1);
+    },
+    320,
+    72
+  );
+}
 const trafoMeshes = [];
 for (const name of ['TRAFO 1', 'TRAFO 2']) {
   const mesh = substationFloor.equipGroup.children.find(m => m.userData.name === name);
   if (!mesh) continue;
-  const {width: w, depth: d, height: h} = mesh.geometry.parameters;
+  const {width: w, depth: d, height: h} = mesh.geometry.parameters,
+    floorY = -h / 2,
+    side = name === 'TRAFO 1' ? 1 : -1,
+    // Caixa de controle lateral: no TRAFO 1 voltada para o corredor entre os dois (foto); no TRAFO 2, na lateral externa.
+    controlSide = name === 'TRAFO 1' ? 1 : -1,
+    coverW = w * 0.56,
+    ventY = floorY + 1.13 + 3.5 * trafoVentCell;
   mesh.clear();
   mesh.material = trafoPaint;
-  function face(width, rotation, x, z, controls = false) {
+  function face(width, rotation, x, z) {
     const group = new THREE.Group();
     group.position.set(x, 0, z);
     group.rotation.y = rotation;
     mesh.add(group);
-    for (const xx of [-width / 2 + 0.035, width / 2 - 0.035])
-      addMesh(group, new THREE.BoxGeometry(0.025, h, 0.018), steel, xx, 0, 0.007);
-    for (const y of [-h / 2 + 0.025, -h * 0.22, h * 0.12, h / 2 - 0.025])
-      addMesh(group, new THREE.BoxGeometry(width - 0.05, 0.014, 0.009), steel, 0, y, 0.009);
-    addMesh(group, new THREE.PlaneGeometry(width - 0.2, h * 0.28), trafoVentMat, 0, h * 0.29, 0.017);
-    addMesh(group, new THREE.PlaneGeometry(width - 0.2, h * 0.11), trafoVentMat, 0, -h * 0.41, 0.017);
+    for (const xx of [-width / 2 + 0.02, width / 2 - 0.02])
+      addMesh(group, new THREE.BoxGeometry(0.04, h, 0.02), trafoTrim, xx, 0, 0.004);
+    // Faixa superior e emendas das chapas a 1,10 m e 0,65 m do piso.
+    for (const y of [h / 2 - 0.1, floorY + 1.1, floorY + 0.65])
+      addMesh(group, new THREE.BoxGeometry(width - 0.08, 0.008, 0.004), trafoSeam, 0, y, 0.004);
     for (const xx of [-width / 2 + 0.07, width / 2 - 0.07])
-      for (const y of [-h * 0.45, -h * 0.2, h * 0.14, h * 0.46]) {
-        const bolt = addMesh(group, new THREE.CylinderGeometry(0.009, 0.009, 0.007, 10), steel, xx, y, 0.021);
+      for (const y of [floorY + 0.06, floorY + 0.6, floorY + 1.05, h / 2 - 0.05]) {
+        const bolt = addMesh(group, new THREE.CylinderGeometry(0.008, 0.008, 0.006, 10), trafoBolt, xx, y, 0.006);
         bolt.rotation.x = Math.PI / 2;
       }
-    if (controls) {
-      addMesh(group, new THREE.BoxGeometry(0.42, 0.64, 0.13), trafoPaint, 0, -0.12, 0.08);
-      addMesh(
-        group,
-        new THREE.PlaneGeometry(0.115, 0.15),
-        new THREE.MeshStandardMaterial({map: trafoControlTexture, roughness: 0.45}),
-        0.09,
-        0.075,
-        0.148
-      );
-      for (const [xx, color] of [
-        [-0.14, 0xd9b72e],
-        [-0.055, 0xc53136]
-      ]) {
-        const button = addMesh(
-          group,
-          new THREE.CylinderGeometry(0.018, 0.018, 0.017, 12),
-          new THREE.MeshStandardMaterial({color}),
-          xx,
-          0.09,
-          0.153
-        );
-        button.rotation.x = Math.PI / 2;
-      }
-      addMesh(group, new THREE.BoxGeometry(0.029, 0.068, 0.027), mtBlack, 0.13, -0.34, 0.157);
-      for (const xx of [-0.09, 0.09])
-        addMesh(
-          group,
-          new THREE.CylinderGeometry(0.011, 0.011, h / 2 - 0.45, 10),
-          steel,
-          xx,
-          -(h / 2 + 0.45) / 2,
-          0.045
-        );
-      for (const yy of [-0.42, 0.18]) addMesh(group, new THREE.BoxGeometry(0.45, 0.018, 0.01), steel, 0, yy, 0.146);
-    }
     return group;
   }
-  face(w, Math.PI, 0, -d / 2 - 0.005);
-  const side = name === 'TRAFO 1' ? 1 : -1;
-  face(d, (side * Math.PI) / 2, side * (w / 2 + 0.005), 0, true);
-  face(d, (-side * Math.PI) / 2, -side * (w / 2 + 0.005), 0);
-  // Proteção frontal da ligação: chapa fechada, sem bobinas expostas.
-  const cover = face(w * 0.45, Math.PI, 0, -d / 2 - 0.18);
-  cover.clear();
-  addMesh(cover, new THREE.BoxGeometry(w * 0.45, h * 0.7, 0.17), trafoPaint, 0, -h * 0.15, 0);
-  addMesh(cover, new THREE.BoxGeometry(w * 0.52, 0.42, 0.23), trafoPaint, 0, h * 0.18, 0.02);
-  const tag = surface(
-    (g, cw, ch) => {
-      g.fillStyle = '#e7e9e6';
-      g.fillRect(0, 0, cw, ch);
-      g.strokeStyle = '#87959c';
-      g.strokeRect(2, 2, cw - 4, ch - 4);
-      g.fillStyle = '#3d6282';
-      g.font = 'bold 31px Arial';
-      g.textAlign = 'center';
-      g.fillText(name, cw / 2, 43);
-    },
-    256,
-    64
+  // Frente: colunas estreitas de grelha nos dois lados da proteção frontal.
+  const front = face(w, Math.PI, 0, -d / 2 - 0.005);
+  for (const s of [-1, 1]) trafoVent(front, 3, 7, s * w * 0.39, ventY);
+  // Laterais: grelha alta em quase toda a largura e faixa baixa junto ao piso.
+  const cols = Math.floor((d - 0.2) / trafoVentCell);
+  for (const s of [1, -1]) {
+    const sideFace = face(d, (s * side * Math.PI) / 2, s * side * (w / 2 + 0.005), 0);
+    trafoVent(sideFace, cols, 7, 0, ventY);
+    trafoVent(sideFace, cols, 3, 0, floorY + 0.08 + 1.5 * trafoVentCell);
+    if (s !== controlSide) continue;
+    // Caixa de controle saliente: visor vermelho, chave e eletroduto único até o piso.
+    const bx = s * side * d * 0.2,
+      by = floorY + 0.84,
+      boxFront = 0.215;
+    addMesh(sideFace, new THREE.BoxGeometry(0.36, 0.62, 0.22), trafoPaint, bx, by, boxFront - 0.11);
+    addMesh(sideFace, new THREE.PlaneGeometry(0.33, 0.59), trafoSeam, bx, by, boxFront + 0.001);
+    addMesh(sideFace, new THREE.PlaneGeometry(0.322, 0.582), trafoPaint, bx, by, boxFront + 0.002);
+    addMesh(sideFace, new THREE.PlaneGeometry(0.12, 0.06), trafoDisplayMat, bx, by + 0.2, boxFront + 0.003);
+    const knob = addMesh(sideFace, new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), mtBlack, bx - 0.05, by - 0.16, boxFront + 0.01);
+    knob.rotation.x = Math.PI / 2;
+    addMesh(sideFace, new THREE.BoxGeometry(0.008, 0.032, 0.01), trafoTrim, bx - 0.05, by - 0.16, boxFront + 0.022);
+    const pipe = by - 0.31 - floorY;
+    addMesh(sideFace, new THREE.CylinderGeometry(0.016, 0.016, pipe, 12), steel, bx, floorY + pipe / 2, 0.1);
+    addMesh(sideFace, new THREE.CylinderGeometry(0.024, 0.024, 0.05, 12), steel, bx, by - 0.335, 0.1);
+  }
+  // Proteção frontal da ligação: caixa superior saliente com etiqueta e fechamento inferior até o piso.
+  const cover = new THREE.Group();
+  cover.position.set(0, 0, -d / 2);
+  cover.rotation.y = Math.PI;
+  mesh.add(cover);
+  addMesh(cover, new THREE.BoxGeometry(w * 0.5, 1.08, 0.26), trafoPaint, 0, floorY + 0.54, 0.13);
+  addMesh(cover, new THREE.BoxGeometry(coverW, 0.6, 0.4), trafoPaint, 0, floorY + 1.38, 0.2);
+  // Sombra sob a caixa saliente, marcando o degrau em relação ao fechamento inferior.
+  addMesh(cover, new THREE.BoxGeometry(w * 0.5, 0.014, 0.002), trafoSeam, 0, floorY + 1.072, 0.261);
+  addMesh(
+    cover,
+    new THREE.PlaneGeometry(0.4, 0.09),
+    new THREE.MeshStandardMaterial({map: trafoLabel(name), roughness: 0.5}),
+    coverW / 2 - 0.3,
+    floorY + 1.46,
+    0.402
   );
-  addMesh(cover, new THREE.PlaneGeometry(0.32, 0.08), new THREE.MeshStandardMaterial({map: tag}), 0, h * 0.18, 0.14);
-  for (const xx of [-w * 0.24, w * 0.24])
-    for (const yy of [h * 0.18 - 0.18, h * 0.18 + 0.18]) {
-      const bolt = addMesh(cover, new THREE.CylinderGeometry(0.009, 0.009, 0.006, 10), steel, xx, yy, 0.14);
+  for (let i = 0; i < 5; i++)
+    for (const yy of [floorY + 1.11, floorY + 1.65]) {
+      const bolt = addMesh(cover, new THREE.CylinderGeometry(0.009, 0.009, 0.006, 10), trafoBolt, -coverW / 2 + 0.05 + (i * (coverW - 0.1)) / 4, yy, 0.402);
+      bolt.rotation.x = Math.PI / 2;
+    }
+  for (const xx of [-w * 0.25 + 0.05, w * 0.25 - 0.05])
+    for (const yy of [floorY + 0.06, floorY + 1.02]) {
+      const bolt = addMesh(cover, new THREE.CylinderGeometry(0.009, 0.009, 0.006, 10), trafoBolt, xx, yy, 0.262);
       bolt.rotation.x = Math.PI / 2;
     }
   addMesh(mesh, new THREE.BoxGeometry(w, 0.06, d), ceilingSteel, 0, -h / 2 + 0.03, 0);
@@ -1244,12 +1423,90 @@ for (const name of ['TRAFO 1', 'TRAFO 2']) {
     substationFloor.equipment.find(e => e.name === name).x,
     substationFloor.equipment.find(e => e.name === name).z
   );
-  substationFloor.obstacles.push({x: q[0], z: q[1] - d / 2 - 0.18, w: w * 0.52, d: 0.23, a: 0});
-  substationFloor.obstacles.push({x: q[0] + side * (w / 2 + 0.08), z: q[1], w: 0.15, d: 0.42, a: 0});
+  substationFloor.obstacles.push({x: q[0], z: q[1] - d / 2 - 0.2, w: coverW, d: 0.4, a: 0});
+  substationFloor.obstacles.push({x: q[0] + controlSide * side * (w / 2 + 0.11), z: q[1] - d * 0.2, w: 0.22, d: 0.36, a: 0});
   mesh.userData.detail +=
-    ' Gabinete claro fechado, ventilação em grelhas alternadas, controle lateral e proteção frontal inspirados nas fotografias; sem leituras reais.';
+    ' Gabinete claro fechado, ventilação em grelhas de trama, proteção frontal com etiqueta e caixa de controle lateral' +
+    ' inspirados nas fotografias; sem leituras reais.';
   trafoMeshes.push(mesh);
 }
+// Quadro de comando na parede do fundo, entre os transformadores, com dois eletrodutos até o piso (conforme foto).
+const trafoPanelMat = new THREE.MeshStandardMaterial({color: 0xcfcdbf, roughness: 0.6, metalness: 0.15}),
+  trafoPanelFace = surface(
+    (g, w, h) => {
+      // 800 px/m: centro do quadro em (176, 192).
+      g.fillStyle = '#cfcdbf';
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#a9a798';
+      g.lineWidth = 3;
+      g.strokeRect(6, 6, w - 12, h - 12);
+      g.fillStyle = '#1d1f1f';
+      g.fillRect(24, 22, 64, 20);
+      g.fillStyle = '#f1f1ec';
+      g.fillRect(272, 22, 56, 16);
+      for (const [y, n] of [
+        [82, 5],
+        [130, 4]
+      ])
+        for (let i = 0; i < n; i++) g.fillRect(176 + (i - (n - 1) / 2) * 48 - 12, y, 24, 6);
+      g.fillStyle = '#16191a';
+      g.fillRect(120, 176, 112, 64);
+      g.fillStyle = '#ff4a3d';
+      g.font = 'bold 34px monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('---', 176, 210);
+    },
+    352,
+    384
+  ),
+  trafoPanel = new THREE.Group(),
+  trafoPanelAt = P(662, 1296.8);
+trafoPanel.position.set(trafoPanelAt[0], 0, trafoPanelAt[1]);
+// Frente voltada para os transformadores (-z); a face da parede fica em z = 0 local.
+trafoPanel.rotation.y = Math.PI;
+substationDecor.add(trafoPanel);
+addMesh(trafoPanel, new THREE.BoxGeometry(0.44, 0.48, 0.2), trafoPanelMat, 0, 1.6, 0.1);
+addMesh(
+  trafoPanel,
+  new THREE.PlaneGeometry(0.44, 0.48),
+  new THREE.MeshStandardMaterial({map: trafoPanelFace, roughness: 0.55, metalness: 0.1}),
+  0,
+  1.6,
+  0.201
+);
+const lamps = [
+  [0.15, [0x3fc46a, 0xf1f1ea, 0xd8433b, 0xe3c33f, 0x3fc46a]],
+  [0.09, [0x3fc46a, 0xd8433b, 0x3fc46a, 0xf1f1ea]],
+  [-0.15, [0x3fc46a, 0xd8433b, 0x202424]]
+];
+for (const [y, colors] of lamps)
+  colors.forEach((color, i) => {
+    const lamp = addMesh(
+      trafoPanel,
+      new THREE.CylinderGeometry(0.013, 0.013, 0.018, 14),
+      new THREE.MeshStandardMaterial({color, emissive: color === 0x202424 ? 0 : color, emissiveIntensity: 0.45}),
+      (i - (colors.length - 1) / 2) * 0.06,
+      1.6 + y,
+      0.209
+    );
+    lamp.rotation.x = Math.PI / 2;
+  });
+addMesh(trafoPanel, new THREE.BoxGeometry(0.014, 0.06, 0.02), mtBlack, 0.19, 1.6, 0.21);
+for (const x of [-0.05, 0.05]) {
+  addMesh(trafoPanel, new THREE.CylinderGeometry(0.014, 0.014, 1.36, 12), steel, x, 0.68, 0.06);
+  addMesh(trafoPanel, new THREE.CylinderGeometry(0.021, 0.021, 0.04, 12), steel, x, 1.34, 0.06);
+}
+for (const y of [0.45, 0.95]) addMesh(trafoPanel, new THREE.BoxGeometry(0.16, 0.02, 0.06), steel, 0, y, 0.03);
+// Caixa branca de parede à direita do quadro.
+addMesh(
+  trafoPanel,
+  new THREE.BoxGeometry(0.2, 0.26, 0.04),
+  new THREE.MeshStandardMaterial({color: 0xf2f2ee, roughness: 0.5}),
+  0.37,
+  1.38,
+  0.02
+);
 window.trafoDebug = {meshes: trafoMeshes};
 const inspectTrafos = document.createElement('button');
 inspectTrafos.id = 'inspectTrafos';
