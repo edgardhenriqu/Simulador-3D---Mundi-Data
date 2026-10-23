@@ -1391,7 +1391,7 @@ function updateSwingDoors(time) {
   }
   for (const leaf of swingDoors) {
     leaf.set.group.getWorldPosition(doorCenter);
-    const near = current === 'ter' && mode === 'walk' && Math.hypot(eye.x - doorCenter.x, eye.z - doorCenter.z) < 2.5 * factor;
+    const near = current === (leaf.set.floorId || 'ter') && mode === 'walk' && Math.hypot(eye.x - doorCenter.x, eye.z - doorCenter.z) < 2.5 * factor;
     leaf.open = THREE.MathUtils.clamp(leaf.open + (near ? 1 : -1) * dt * 1.4, 0, 1);
     // swing 1 abre para dentro (z local negativo); -1 para fora, conforme a planta.
     leaf.pivot.rotation.y = leaf.swing * leaf.dir * leaf.open * 1.55;
@@ -2583,34 +2583,109 @@ cob.obstacles.push({x: bagC.x, z: (bagC.z + bagD.z) / 2, w: 0.45, d: bagD.z - ba
   cob.obstacles.push({x: (a.x + b.x) / 2, z: a.z, w: b.x - a.x, d: 0.45, a: 0});
   cob.obstacles.push({x: c.x, z: (c.z + d.z) / 2, w: 0.45, d: d.z - c.z, a: 0});
 }
-// Atenuadores de ruído CH1 e CH2 (planta civil): ocupam o vão da parede leste da CAG em toda a altura, com
-// lâminas horizontais inclinadas nas duas faces e moldura metálica.
-const attenuatorFrame = new THREE.MeshStandardMaterial({color: 0x8e9799, roughness: 0.45, metalness: 0.55}),
-  attenuatorBlade = new THREE.MeshStandardMaterial({color: 0xb9c1c3, roughness: 0.4, metalness: 0.5}),
-  attenuatorBack = new THREE.MeshStandardMaterial({color: 0x2c3436, roughness: 0.8});
+// Atenuadores da cobertura: moldura clara e aletas verticais profundas, conforme referência fotográfica.
+// Cotas explícitas da D03 prevalecem sobre a escala aproximada da imagem registrada.
+// Mantém o eixo de cada abertura; a caixa avança para o exterior da CAG.
+const attenuatorOpenings = {
+  'Atenuador frontal': {x: 800, z: 1164.57, span: 410, alongX: true, size: '6,47 × 2,30 × 1,20 m'},
+  'Atenuador lateral': {x: 529.65, z: 975, span: 366, alongX: false, size: '8,70 × 1,00 × 1,00 m'},
+  'Atenuador CH1': {x: 1061.3, z: 868, span: 68, alongX: false, size: '1,43 × 2,40 × 1,50 m'},
+  'Atenuador CH2': {x: 1061.3, z: 1043, span: 108, alongX: false, size: '2,30 × 2,40 × 1,50 m'}
+};
+const attenuatorFrame = new THREE.MeshStandardMaterial({color: 0xd5d8d5, roughness: 0.75, metalness: 0.15}),
+  attenuatorBlade = new THREE.MeshStandardMaterial({color: 0xc8cecb, roughness: 0.72, metalness: 0.15}),
+  attenuatorBack = new THREE.MeshStandardMaterial({color: 0x252d30, roughness: 0.95});
 for (const mesh of cob.equipGroup.children) {
   if (!/^Atenuador /.test(mesh.userData.name || '')) continue;
   const p = mesh.geometry.parameters,
     h = p.height,
-    // Lâminas nas faces maiores: para o frontal (comprido em x) gira-se o conjunto em 90°.
-    alongX = p.width > p.depth,
+    // Normaliza os painéis para distribuir as aletas ao longo do eixo local z.
+    alongX = attenuatorOpenings[mesh.userData.name]?.alongX ?? (p.width > p.depth),
     w = alongX ? p.depth : p.width,
     d = alongX ? p.width : p.depth;
   mesh.clear();
   mesh.material = attenuatorBack;
+  // Fundo recuado: as aletas e o caixilho ocupam a profundidade cotada, sem aumentá-la.
+  mesh.geometry = new THREE.BoxGeometry(alongX ? d : 0.025, h - 0.24, alongX ? 0.025 : d);
   const holder = new THREE.Group();
   if (alongX) holder.rotation.y = Math.PI / 2;
   mesh.add(holder);
-  for (const s of [-1, 1]) {
-    for (let y = -h / 2 + 0.08; y < h / 2 - 0.05; y += 0.12) {
-      const blade = addMesh(holder, new THREE.BoxGeometry(0.06, 0.012, d - 0.06), attenuatorBlade, s * (w / 2 + 0.01), y, 0);
-      blade.rotation.z = s * 0.6;
+  const rim = Math.min(0.12, d * 0.08, h * 0.08),
+    clearWidth = d - 2 * rim,
+    bladeCount = Math.max(2, Math.round(clearWidth / 0.32)),
+    pitch = clearWidth / bladeCount,
+    bladeThickness = Math.min(0.12, pitch * 0.38),
+    projection = w;
+  const bladeGeometry = new THREE.BoxGeometry(projection, h - 2 * rim, bladeThickness);
+  {
+    const faceX = 0;
+    for (let i = 0; i < bladeCount; i++) {
+      addMesh(holder, bladeGeometry, attenuatorBlade, faceX, 0, -clearWidth / 2 + (i + 0.5) * pitch);
     }
-    for (const z of [-d / 2 + 0.02, d / 2 - 0.02]) addMesh(holder, new THREE.BoxGeometry(0.06, h, 0.04), attenuatorFrame, s * (w / 2 - 0.01), 0, z);
-    for (const y of [-h / 2 + 0.02, h / 2 - 0.02]) addMesh(holder, new THREE.BoxGeometry(0.06, 0.04, d), attenuatorFrame, s * (w / 2 - 0.01), y, 0);
+    for (const z of [-d / 2 + rim / 2, d / 2 - rim / 2])
+      addMesh(holder, new THREE.BoxGeometry(projection, h, rim), attenuatorFrame, faceX, 0, z);
+    for (const y of [-h / 2 + rim / 2, h / 2 - rim / 2])
+      addMesh(holder, new THREE.BoxGeometry(projection, rim, clearWidth), attenuatorFrame, faceX, y, 0);
   }
-  mesh.userData.detail = 'Atenuador de ruído no vão da parede da CAG, conforme planta civil. Lâminas ilustrativas.';
+  const opening = attenuatorOpenings[mesh.userData.name];
+  if (opening) {
+    const spanUnits = d / baseScale,
+      remaining = (opening.span - spanUnits) / 2;
+    // Fecha as sobras do antigo vão superdimensionado, mantendo os encontros com as paredes existentes.
+    for (const sign of [-1, 1]) {
+      const offset = sign * (spanUnits + remaining) / 2;
+      box(cob, opening.x + (alongX ? offset : 0), opening.z + (alongX ? 0 : offset),
+        alongX ? remaining : 8, alongX ? 8 : remaining, height, materials.wall, cob.wallGroup, 0, 0, true);
+    }
+    if (height > h)
+      box(cob, opening.x, opening.z, alongX ? spanUnits : 8, alongX ? 8 : spanUnits,
+        height - h, materials.wall, cob.wallGroup, 0, h, true);
+    mesh.userData.detail = `Atenuador ${opening.size} (largura × altura × profundidade), conforme cota da planta D03. Eixo da abertura preservado. Moldura e aletas inspiradas na foto; espaçamento das aletas ilustrativo.`;
+  }
 }
+// Portas da cobertura nos vãos da D03: dupla entre CH1/CH2 e simples na saída da escada.
+// As folhas abrem para o pátio, como os arcos de abertura desenhados na planta.
+function roofDoorSet(name, x, z, span, alongX, double) {
+  const group = new THREE.Group(),
+    at = P(x, z),
+    width = span * baseScale,
+    depth = (alongX ? 14 : 8) * baseScale,
+    frameHeight = doorLeafH + 0.07;
+  group.position.set(at[0], 0, at[1]);
+  group.rotation.y = alongX ? 0 : -Math.PI / 2;
+  cob.wallGroup.add(group);
+  const set = {group, at, width, half: width / 2, depth, face: depth / 2, floorId: 'cob'};
+  for (const side of [-1, 1])
+    addMesh(group, new THREE.BoxGeometry(0.06, frameHeight, depth + 0.02), doorWhiteFrame,
+      side * (width / 2 - 0.03), frameHeight / 2, 0);
+  addMesh(group, new THREE.BoxGeometry(width, 0.06, depth + 0.02), doorWhiteFrame, 0, frameHeight, 0);
+  const headerHeight = Math.max(0, height - frameHeight - 0.03);
+  if (headerHeight > 0)
+    addMesh(group, new THREE.BoxGeometry(width, headerHeight, depth), materials.wall,
+      0, frameHeight + 0.03 + headerHeight / 2, 0);
+  const intervals = double ? [[-set.half + 0.06, 0, true], [0, set.half - 0.06, false]]
+    : [[-set.half + 0.06, set.half - 0.06, true]];
+  for (const [start, end, hingeAtStart] of intervals) {
+    const leaf = doorLeaf(set, start, end, hingeAtStart);
+    leaf.swing = -1;
+    doorHandle(leaf, leaf.w - 0.12, hingeAtStart ? 1 : -1);
+    for (const y of [0.25, 1.05, 1.85])
+      addMesh(leaf.pivot, new THREE.CylinderGeometry(0.018, 0.018, 0.11, 10), entranceMetal, 0, y, 0);
+    const mid = (start + end) / 2;
+    leaf.obstacle = {
+      x: at[0] + (alongX ? mid : 0), z: at[1] + (alongX ? 0 : mid),
+      w: alongX ? end - start : depth, d: alongX ? depth : end - start,
+      a: 0, closedW: alongX ? end - start : depth
+    };
+    cob.obstacles.push(leaf.obstacle);
+    objectMeta(leaf.pivot.children[0], cob, name,
+      'Porta posicionada no vão da planta D03. Abre automaticamente ao se aproximar no modo Caminhar. Altura e acabamento ilustrativos.', ['D03']);
+  }
+  return set;
+}
+const roofCagDoors = roofDoorSet('Porta dupla da CAG', 1061.29, (902 + 989) / 2, 989 - 902, false, true),
+  roofStairDoor = roofDoorSet('Porta de acesso à escada', (1061.273 + 1124.471) / 2, 777.425,
+    1124.471 - 1061.273, true, false);
 // Na vista com os pavimentos empilhados, um andar projetava sombra sobre o de baixo: as sombras do sol só ficam
 // ligadas quando um único pavimento está selecionado.
 function updateFloorShadows() {

@@ -232,10 +232,11 @@ for (let index = 0; index < DATA.floors.length; index++) {
     m.userData.fullHeight = !h;
     wallMeshes.push(m);
   }
-  for (const [x, z, w] of f.columns) {
-    let m = box(f, x, z, w, w, height, materials.column, f.wallGroup, 0, 0, true);
-    m.userData.wallBase = height;
-    m.userData.fullHeight = true;
+  for (const [x, z, w, fixedHeight] of f.columns) {
+    const columnHeight = fixedHeight ?? height;
+    let m = box(f, x, z, w, w, columnHeight, materials.column, f.wallGroup, 0, 0, true);
+    m.userData.wallBase = columnHeight;
+    m.userData.fullHeight = fixedHeight == null;
     wallMeshes.push(m);
   }
   for (const e of f.equipment) {

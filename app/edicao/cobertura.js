@@ -5,6 +5,12 @@
 // walls: [x1, z1, x2, z2, espessura, alturaEmMetrosOuNull]. Null usa o pé-direito inicial.
 // equipment: equipamentos. rooms: destinos de navegação. labels: nomes visíveis.
 // Os nomes dos equipamentos também vinculam acabamentos específicos: consulte o guia antes de renomear.
+// Atenuadores: cotas explícitas da D03 (L × A × P em metros): frontal 6,47 × 2,30 × 1,20;
+// lateral 8,70 × 1,00 × 1,00; CH1 1,43 × 2,40 × 1,50; CH2 2,30 × 2,40 × 1,50.
+// w/d incluem 0,8 ponto para compensar o desconto de equipamento em modelo.js.
+// O centro da caixa avança para fora; o eixo do vão e a face interna da parede são preservados.
+// Pátio leste: passagem aberta junto à CAG e três muretas de 1,10 m, conforme revisão visual.
+// Colunas podem informar uma quarta coordenada: altura fixa em metros.
 window.PAVIMENTOS_EDITAVEIS = window.PAVIMENTOS_EDITAVEIS || {};
 window.PAVIMENTOS_EDITAVEIS.cob = {
   "id": "cob",
@@ -315,12 +321,12 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
       null
     ],
     [
-      1061.293,
-      1003.104,
+      1189.408,
+      1003.11327,
       1310.06,
       1003.122,
       8,
-      null
+      1.1
     ],
     [
       1310.06,
@@ -328,7 +334,7 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
       1310.037,
       699.202,
       8,
-      null
+      1.1
     ],
     [
       1310.037,
@@ -336,7 +342,7 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
       1185.653,
       699.193,
       8,
-      null
+      1.1
     ],
     [
       379.213,
@@ -391,7 +397,8 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     [
       1189.408,
       1001.268,
-      23.4
+      23.4,
+      1.1
     ],
     [
       1190.784,
@@ -411,12 +418,14 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     [
       1313.841,
       999.442,
-      23.4
+      23.4,
+      1.1
     ],
     [
       1309.906,
       698.951,
-      23.4
+      23.4,
+      1.1
     ]
   ],
   "equipment": [
@@ -798,11 +807,11 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     },
     {
       "name": "Atenuador lateral",
-      "x": 529.65,
+      "x": 519.4767716535433,
       "z": 975,
-      "w": 8.8,
-      "d": 366,
-      "h": 2.7,
+      "w": 29.14645669291339,
+      "d": 247.41417322834647,
+      "h": 1.0,
       "kind": "louver",
       "a": 0,
       "docs": [
@@ -813,10 +822,10 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     {
       "name": "Atenuador frontal",
       "x": 800,
-      "z": 1164.57,
-      "w": 410,
-      "d": 8.8,
-      "h": 2.7,
+      "z": 1177.577874015748,
+      "w": 184.2015748031496,
+      "d": 34.815748031496064,
+      "h": 2.3,
       "kind": "louver",
       "a": 0,
       "docs": [
@@ -826,11 +835,11 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     },
     {
       "name": "Atenuador CH1",
-      "x": 1061.3,
+      "x": 1078.559842519685,
       "z": 868,
-      "w": 8.8,
-      "d": 68,
-      "h": 2.7,
+      "w": 43.31968503937008,
+      "d": 41.33543307086614,
+      "h": 2.4,
       "kind": "louver",
       "a": 0,
       "docs": [
@@ -840,11 +849,11 @@ window.PAVIMENTOS_EDITAVEIS.cob = {
     },
     {
       "name": "Atenuador CH2",
-      "x": 1061.3,
+      "x": 1078.559842519685,
       "z": 1043,
-      "w": 8.8,
-      "d": 108,
-      "h": 2.7,
+      "w": 43.31968503937008,
+      "d": 65.99685039370078,
+      "h": 2.4,
       "kind": "louver",
       "a": 0,
       "docs": [

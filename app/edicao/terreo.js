@@ -725,36 +725,6 @@ window.PAVIMENTOS_EDITAVEIS.ter = {
       "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
     },
     {
-      "name": "Central de alarme",
-      "x": 1244.808,
-      "z": 684.485,
-      "w": 51.953692981957936,
-      "d": 15.985751686756288,
-      "h": 1.8,
-      "kind": "panel",
-      "a": 0,
-      "docs": [
-        "D04",
-        "D12"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Fonte auxiliar",
-      "x": 1291.77,
-      "z": 684.495,
-      "w": 27.975065451823504,
-      "d": 15.985751686756288,
-      "h": 1.8,
-      "kind": "panel",
-      "a": 0,
-      "docs": [
-        "D04",
-        "D12"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
       "name": "TRAFO 1",
       "x": 596.359,
       "z": 1219.827,
