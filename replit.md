@@ -13,7 +13,9 @@ installation, database, API keys, or external services are required: Three.js
 is already included in `app/vendor/`.
 
 Web mode accepts Replit's proxied host, allows the preview iframe, does not
-launch Microsoft Edge, and stays running when no browser is open. The original
+launch Microsoft Edge, and stays running when no browser is open. Web mode
+also refuses every request under `app/MundiData-arquivos/` (confidential PDFs,
+previews and inventory) with 404, even if that folder is present on the server. The original
 Windows mode (`node server.cjs`, port 18743) keeps its local-only restrictions,
 Edge launcher, and three-minute idle shutdown.
 
@@ -42,8 +44,10 @@ checked through Replit. The automated screenshot browser could not create a
 WebGL context, so the rendered 3D scene was not verified. The viewer requires a
 WebGL-capable browser with graphics acceleration.
 
-`app/MundiData-arquivos/` is intentionally excluded from Git as confidential.
-Its PDFs and document previews are absent from this import; library links
-cannot work until authorized copies are supplied. The model's embedded floor
-images are included. Do not publish or upload confidential documents without
-the owner's approval: this server serves files without authentication.
+`app/MundiData-arquivos/` is confidential. It is versioned in the private
+repository on purpose, but web mode never serves it. Access to these documents is
+planned for logged-in users only; replace the web-mode block in `server.cjs` with
+an authentication check when login exists.
+Until then, library links to PDFs and previews return 404 in web mode. The
+model's embedded floor images are included. Do not remove the block or upload
+these documents elsewhere without the owner's approval.

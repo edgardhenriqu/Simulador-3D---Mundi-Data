@@ -1,8 +1,8 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
 // Usa de modelo.js: $, baseScale, P, factor, height, current, mode, theta (altera), phi (altera), dist (altera),
 //     target, eye, yaw (altera), pitch (altera), floors, frameCamera, setFloor, setMode, button, showObject
-// Usa de visual.js: surface, randomSurface, grain, steel, addMesh, controls
-// Usado por: circulacao.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usa de visual.js: surface, randomSurface, grain, steel, trimMat, addMesh
+// Usado por: circulacao.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 // Acabamento visual da subestação inspirado na foto fornecida, sem alterar a planta.

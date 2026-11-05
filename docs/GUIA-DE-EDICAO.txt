@@ -44,7 +44,16 @@ Todos os arquivos JavaScript estão abertos para edição. Nem tudo é controlad
 app/js/acabamentos/visual.js — materiais, texturas desenhadas por código, detalhes dos equipamentos e animações.
 app/js/acabamentos/exaustores.js — exaustores do térreo.
 app/js/acabamentos/subestacao.js — painéis, piso, teto e detalhes da subestação baseados nas fotografias.
-app/js/acabamentos/circulacao.js — vidros, portas, ferragens, corrimãos, saída e forro da circulação.
+Acabamentos da circulação e arredores, carregados nesta ordem (antes um único circulacao.js):
+app/js/acabamentos/circulacao.js — entrada, porta da Sala UPS, pisos, quadro do unifilar, coluna e placas da subestação.
+app/js/acabamentos/escada.js — escadas de todos os pavimentos, placa de orientação e divisória.
+app/js/acabamentos/corredor-e-portas.js — corredor de vidro, portas, saída, hall, eclusa e abertura automática das portas.
+app/js/acabamentos/sala-ups.js — Sala UPS: combate a incêndio, quadros, climatizadores FC-11/FC-12 e extintor.
+app/js/acabamentos/areas-externas.js — entrada dos geradores, pátio leste com cabine de medição e fachada.
+app/js/acabamentos/subsolo2-acabamento.js — piso, pilares, laje aparente e tubulações do 2º subsolo.
+app/js/acabamentos/cobertura-cag.js — bombas e tubulações de água gelada, atenuadores e portas da cobertura.
+app/js/acabamentos/sombras-e-rampa.js — sombras por pavimento e rampa externa da saída junto à escada.
+app/js/acabamentos/patio-diesel.js — acabamento do pátio técnico do térreo, baseado em fotografia.
 app/js/nucleo/modelo.js — construção geral, câmera, caminhada, colisões e alturas dos pavimentos na vista conjunta.
 app/js/nucleo/multivista.js — quatro telas e ajustes independentes de câmera.
 app/js/nucleo/ferramentas.js — busca, documentos, vistas salvas e exportação.
@@ -52,6 +61,8 @@ app/index.html — interface, botões e textos.
 app/css/estilos.css — estilos CSS da interface, separados por blocos comentados.
 app/dados/model-data.js — base gerada: imagens das plantas, camadas de climatização e registro entre pavimentos. Paredes, pilares, equipamentos, ambientes e o catálogo de documentos existem somente em app/edicao (fonte única).
 app/js/integracao/aplicar.js, personalizar.js e avisos.js — integração dos dados, configurações e aviso de erros; normalmente não precisam de alteração.
+app/js/integracao/layout.js — organiza o menu lateral em grupos recolhíveis.
+app/js/integracao/carregar-three.js — carrega o Three.js e depois executa, em ordem, os scripts que dependem dele.
 
 ESTRUTURA DE PASTAS
 MundiData3D.exe ............ iniciador (abre server.cjs com runtime/node.exe e o Edge).
@@ -64,19 +75,33 @@ app/js/nucleo/ ............. motor 3D, ferramentas e multivista.
 app/js/acabamentos/ ........ detalhes visuais baseados em fotos.
 app/js/integracao/ ......... junta os dados editáveis ao modelo.
 app/dados/ ................. base gerada do modelo (não editar à mão).
-app/vendor/ ................ biblioteca Three.js (não editar).
+app/vendor/ ................ biblioteca Three.js r187, em módulo ES: three.module.js e three.core.js (não editar).
 app/img/ ................... logo.
 app/MundiData-arquivos/ .... PDFs (plantas), prévias JPG e inventário.
 runtime/ ................... Node.js portátil.
 fontes/ .................... código do iniciador e compilar-iniciador.cmd para gerar o .exe.
 ferramentas/ ............... iniciador alternativo (Abrir-MundiData.cmd/.vbs), caso o .exe seja bloqueado,
-                             e atualizar-dependencias.cjs (gera o cabeçalho de dependências dos scripts).
+                             atualizar-dependencias.cjs (gera o cabeçalho de dependências dos scripts),
+                             gerar-web.cjs (versão web), testar.cjs (teste rápido) e verificar-atenuadores.cjs.
 docs/ ...................... guias, referências, paleta e relatórios de verificação.
+docs/referencias/ .......... recortes de planta usados como referência na modelagem.
 licencas/ .................. licenças do Three.js e do Node.js.
 A ordem dos scripts em app/index.html importa: os arquivos compartilham variáveis globais.
 O início de cada arquivo em app/js lista as variáveis que ele usa de outros arquivos e quem depende dele.
 Ao adicionar um arquivo JavaScript, inclua a tag script na posição correta.
+Se o arquivo usar o Three.js (THREE), escreva a tag como os demais scripts de app/js:
+  <script type="text/x-depois-do-three" src="js/pasta/arquivo.js"></script>
+Essa marcação faz carregar-three.js executá-lo depois que a biblioteca estiver pronta, na ordem do index.html.
+A ferramenta atualizar-dependencias.cjs lê essa mesma ordem do index.html; não é preciso alterá-la.
+Ao dividir um arquivo, mantenha a ordem dos trechos e a linha 'use strict'; no início de cada parte.
 Ao adicionar um novo tipo de arquivo servido, inclua a extensão na lista mime de server.cjs.
+
+TESTE RÁPIDO (recomendado depois de cada alteração)
+Na pasta MundiData3D, execute:  runtime\node.exe ferramentas\testar.cjs
+O teste sobe o servidor em modo web na porta 5000, abre o simulador no Edge sem janela e confere: carregamento sem
+erros, Three.js, busca de equipamentos, caminhada nos 4 pavimentos, vista de 4 pavimentos, bloqueio dos documentos
+confidenciais e as geometrias dos atenuadores. Leva menos de um minuto e não precisa de internet.
+Cada linha mostra "ok" ou "FALHA"; no fim, aparece o total. Corrija qualquer FALHA antes de publicar ou fazer commit.
 
 MANUTENÇÃO DO CÓDIGO (opcional, requer Node.js e npm instalados)
 Formatação padrão: na pasta MundiData3D, execute  npx prettier --write app/js app/css app/index.html server.cjs
@@ -89,7 +114,7 @@ As contagens de pavimentos, documentos e páginas no cabeçalho e em Sobre são 
 Controle de versões: a pasta é um repositório Git. Antes de alterar, use  git status ; depois,  git add -A  e  git commit -m "descrição" .
 
 ATENÇÃO AO ALTERAR A GEOMETRIA
-Os detalhes fotográficos de circulacao.js e subestacao.js têm coordenadas próprias. Se mover as paredes, equipamentos ou portas desses locais, ajuste também esses detalhes e suas colisões nesses arquivos.
+Os detalhes fotográficos dos arquivos de app/js/acabamentos (circulação, escada, corredor, Sala UPS, áreas externas, subestação etc.) têm coordenadas próprias. Se mover as paredes, equipamentos ou portas desses locais, ajuste também esses detalhes e suas colisões nesses arquivos.
 Os nomes "Cubículos de MT" e dos painéis QDNB identificam tratamentos específicos. Renomeá-los exige ajustar as referências correspondentes.
 Alterar a geometria 3D não altera a imagem da planta PDF colocada sobre o piso.
 As cotas entre pavimentos na vista conjunta são apenas de apresentação.
@@ -106,4 +131,7 @@ Para hospedar o simulador na internet, gere a pasta "web" e publique somente ela
 A geração não copia app/MundiData-arquivos (PDFs, prévias e inventário) e retira os links do catálogo.
 Na web, a biblioteca mostra apenas nome, disciplina e observações de cada documento.
 A pasta "web" é recriada a cada geração; gere de novo depois de editar arquivos em app/.
-Nunca publique a pasta "app": ela contém os documentos confidenciais.
+Nunca publique a pasta "app" como arquivos estáticos: ela contém os documentos confidenciais.
+Exceção: no Replit, o comando  node server.cjs --web  serve a pasta "app", mas recusa qualquer pedido
+a app/MundiData-arquivos. Os documentos ficam no repositório privado de propósito; o acesso futuro
+será liberado apenas para usuários com login, substituindo esse bloqueio por uma checagem de autenticação.

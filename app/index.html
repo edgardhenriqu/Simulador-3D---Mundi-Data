@@ -205,7 +205,6 @@
       </p>
     </dialog>
     <script src="js/integracao/avisos.js"></script>
-    <script src="vendor/three.min.js"></script>
     <dialog id="assetDialog">
       <header>
         <h2>Buscar equipamento</h2>
@@ -266,15 +265,24 @@
     <script src="edicao/cobertura.js"></script>
     <script src="edicao/documentos.js"></script>
     <script src="js/integracao/aplicar.js"></script>
-    <script src="js/nucleo/modelo.js"></script>
-    <script src="js/nucleo/ferramentas.js"></script>
-    <script src="js/acabamentos/visual.js"></script>
-    <script src="js/acabamentos/exaustores.js"></script>
-    <script src="js/nucleo/multivista.js"></script>
-    <script src="js/acabamentos/subestacao.js"></script>
-    <script src="js/acabamentos/circulacao.js"></script>
-    <script src="js/acabamentos/patio-diesel.js"></script>
-    <script src="js/integracao/personalizar.js"></script>
-    <script src="js/integracao/layout.js"></script>
+    <!-- Os scripts abaixo usam o Three.js. carregar-three.js importa a biblioteca e executa cada um, nesta ordem. -->
+    <script type="module" src="js/integracao/carregar-three.js"></script>
+    <script type="text/x-depois-do-three" src="js/nucleo/modelo.js"></script>
+    <script type="text/x-depois-do-three" src="js/nucleo/ferramentas.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/visual.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/exaustores.js"></script>
+    <script type="text/x-depois-do-three" src="js/nucleo/multivista.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/subestacao.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/circulacao.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/escada.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/corredor-e-portas.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/sala-ups.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/areas-externas.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/subsolo2-acabamento.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/cobertura-cag.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/sombras-e-rampa.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/patio-diesel.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/personalizar.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/layout.js"></script>
   </body>
 </html>

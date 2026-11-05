@@ -1,7 +1,7 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
 // Usa de modelo.js: $, renderer, scene, sun, materials, baseScale, floors, wallMeshes, rackTex, rackFace, visible
 // Usa de ferramentas.js: notice
-// Usado por: exaustores.js, subestacao.js, circulacao.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: exaustores.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 // Acabamentos e movimentos ilustrativos, sem conexão com telemetria.

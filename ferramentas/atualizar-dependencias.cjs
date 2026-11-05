@@ -1,21 +1,16 @@
 // Gera o cabeçalho "Dependências" no início de cada script de app/js.
 // Uso (na pasta MundiData3D): npm i acorn acorn-walk  e  node ferramentas/atualizar-dependencias.cjs app
-// Ao incluir um novo script em app/index.html, acrescente-o também à lista "order" abaixo, na mesma ordem.
+// A lista de scripts e sua ordem vêm do app/index.html; não é preciso alterar este arquivo ao incluir um script.
 const fs = require('fs'),
   path = require('path'),
   acorn = require('acorn'),
   walk = require('acorn-walk');
 const base = process.argv[2];
+// Ordem lida do index.html: os scripts marcados com type="text/x-depois-do-three", na ordem em que aparecem.
 const order = [
-  'js/nucleo/modelo.js',
-  'js/nucleo/ferramentas.js',
-  'js/acabamentos/visual.js',
-  'js/acabamentos/exaustores.js',
-  'js/nucleo/multivista.js',
-  'js/acabamentos/subestacao.js',
-  'js/acabamentos/circulacao.js',
-  'js/integracao/personalizar.js'
-];
+  ...fs.readFileSync(path.join(base, 'index.html'), 'utf8').matchAll(/type="text\/x-depois-do-three" src="([^"]+)"/g)
+].map(m => m[1]);
+if (!order.length) throw new Error('Nenhum script encontrado em ' + path.join(base, 'index.html'));
 const decl = {},
   uses = {},
   assigns = {},
@@ -88,7 +83,9 @@ for (const f of order) {
   if (head.length === 1) head.push('// Não usa variáveis globais de outros scripts do projeto.');
   head.push('// ----');
   let s = src[f];
-  s = s.replace(/^\/\/ ---- Dependências[\s\S]*?\n\/\/ ----\n/, '');
-  fs.writeFileSync(path.join(base, f), head.join('\n') + '\n' + s);
+  // Preserva a quebra de linha do arquivo (CRLF no Windows) e aceita cabeçalhos antigos em LF ou CRLF.
+  const eol = s.includes('\r\n') ? '\r\n' : '\n';
+  s = s.replace(/^\/\/ ---- Dependências[\s\S]*?\r?\n\/\/ ----\r?\n/, '');
+  fs.writeFileSync(path.join(base, f), head.join('\n').replace(/\n/g, eol) + eol + s);
 }
 console.log('ok');

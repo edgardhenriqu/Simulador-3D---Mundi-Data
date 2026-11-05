@@ -1,3 +1,6 @@
+// ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
+// Não usa variáveis globais de outros scripts do projeto.
+// ----
 // Organiza os controles existentes sem duplicar IDs ou seus eventos.
 (() => {
   const sidebar = document.querySelector('.layout > aside');

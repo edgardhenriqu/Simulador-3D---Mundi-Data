@@ -12,6 +12,8 @@ const PORT = WEB ? 5000 : 18743,
   HOST = WEB ? '0.0.0.0' : '127.0.0.1',
   ORIGIN = `http://${HOST}:${PORT}`,
   ROOT = path.join(__dirname, 'app');
+// Pasta com PDFs, prévias e inventário confidenciais: nunca é servida no modo --web (publicação).
+const PRIVATE_DIR = 'mundidata-arquivos';
 const profile = path.join(process.env.LOCALAPPDATA || __dirname, 'MundiData3D', 'perfil');
 const logDir = path.join(process.env.LOCALAPPDATA || __dirname, 'MundiData3D');
 fs.mkdirSync(logDir, {recursive: true});
@@ -102,6 +104,11 @@ const server = http.createServer((req, res) => {
   ) {
     res.writeHead(403);
     res.end();
+    return;
+  }
+  if (WEB && pathname.split('/').some(x => x.toLowerCase() === PRIVATE_DIR)) {
+    res.writeHead(404);
+    res.end('Arquivo não encontrado');
     return;
   }
   const file = path.resolve(ROOT, '.' + (pathname === '/' ? '/index.html' : pathname));

@@ -1,3 +1,7 @@
+// ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
+// Usa de modelo.js: materials, baseScale, center, P, height, floors, wallMeshes, wallsHeight, button
+// Usa de visual.js: surface, grain, cabinet, addMesh
+// ----
 // Pátio técnico do térreo: acabamento fotográfico, mantendo as posições da D04.
 // Alturas, ferragens e trajetos aparentes são ilustrativos, sem cotas na fotografia.
 (() => {

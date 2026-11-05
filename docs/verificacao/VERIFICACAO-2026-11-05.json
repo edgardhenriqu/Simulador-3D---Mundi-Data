@@ -1,0 +1,25 @@
+{
+  "data": "2026-11-05",
+  "threeRevision": 187,
+  "passed": true,
+  "errors": [],
+  "assets": 198,
+  "documents": 50,
+  "navegador": "Microsoft Edge headless, WebGL por SwiftShader, 1400x900",
+  "checks": [
+    "carregamento sem erros de JavaScript nem avisos do Three.js",
+    "busca: 198 de 198 equipamentos",
+    "caminhada nos 4 pavimentos",
+    "corredor da subestação",
+    "4 pavimentos na mesma tela e modo escuro",
+    "capturas comparadas com a versão r160: sem diferença visível além da suavidade das sombras",
+    "modo --web: app/MundiData-arquivos responde 404 (PDF, prévia e inventário)",
+    "modo local: PDFs continuam acessíveis",
+    "pasta web gerada sem documentos confidenciais",
+    "verificar-atenuadores.cjs aprovado com o novo Three.js"
+  ],
+  "observacoes": [
+    "No modo --web, o quadro do unifilar (prévia D12) na circulação fica sem imagem, pois a prévia é confidencial.",
+    "Os relatórios VERIFICACAO*.json sem data são de 2026-10-09 e registram 201 equipamentos naquela versão."
+  ]
+}

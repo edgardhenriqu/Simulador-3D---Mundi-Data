@@ -1,5 +1,5 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
-// Usado por: ferramentas.js, visual.js, exaustores.js, multivista.js, subestacao.js, circulacao.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: ferramentas.js, visual.js, exaustores.js, multivista.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 const DATA = window.PROJECT_DATA;
@@ -21,7 +21,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0xe2e8f0);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// PCFSoftShadowMap foi removido do Three.js; PCFShadowMap é o substituto que a própria biblioteca adota.
+renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(),
   camera = new THREE.PerspectiveCamera(48, 1, 0.04, 600);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x6b8494, 2.5));
