@@ -6,9 +6,16 @@ O programa abre uma janela própria do Microsoft Edge. Não precisa de internet.
 Windows 10/11 de 64 bits, Microsoft Edge e aceleração gráfica são necessários.
 O runtime Node.js está incluído; não é necessário instalar ferramentas de programação.
 
+LAYOUT
+Cabeçalho com busca de equipamentos e alertas; menu lateral com Cenários, Explorar e controles, Equipamentos,
+Histórico e vistas e Sobre o modelo; barra da vista com pavimento, Navegar, Camadas, Medir e Expandir.
+Abaixo da vista, o cenário em execução; à direita, objetivos do treinamento e o Conatus Copilot.
+O cenário, os objetivos, os alertas e o assistente são DEMONSTRATIVOS: não há ligação com sensores ou sistemas reais.
+Medir: clique em dois pontos do pavimento; a distância usa a escala nominal da planta e é aproximada.
+
 EXPLORAR
 Escolha um dos quatro pavimentos e clique em Caminhar.
-Use W/A/S/D ou as setas; arraste para olhar. Shift acelera. Esc volta à visão geral.
+Use W/A/S/D ou as setas; arraste para olhar. No celular aparece um joystick na tela. Shift acelera. Esc volta à visão geral.
 Na visão geral, arraste para girar, role para aproximar e use o botão direito para deslocar.
 O seletor de ambientes e o minimapa ajudam a chegar aos corredores.
 Buscar equipamento localiza todos os volumes representados no modelo; a contagem atual aparece na própria busca.
@@ -107,3 +114,10 @@ Dispositivos e indicadores não representam telemetria ou sistemas funcionais.
 SAÍDA JUNTO À ESCADA
 O botão Ver saída junto à escada mostra a porta dupla escura, barras de saída, tapete azul e acabamento do patamar.
 A porta está representada fechada; o exterior não faz parte da navegação. Ferragens e acabamentos são aproximações visuais das fotos.
+
+QDAC DO 1º SUBSOLO
+Gabinetes creme com portas duplas lisas, puxadores, plaqueta preta e rodapé cinza, conforme foto.
+Altura de 2,10 m estimada pela foto; posição em planta conforme layout civil.
+Na Área IBM, os racks IBM e a fileira de racks 098 a 103 foram retirados por não existirem no local. Os ATS de climatização
+aparecem como caixas cinza na parede, com eletrodutos ao piso e ao forro, conforme foto.
+Os quadros QCTE e as caixas ATS-08 e ATS-09 seguem as marcações da planta civil; são ilustrativos e não entram na busca.

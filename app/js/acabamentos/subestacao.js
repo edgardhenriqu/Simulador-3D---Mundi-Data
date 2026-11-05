@@ -2,7 +2,7 @@
 // Usa de modelo.js: $, baseScale, P, factor, height, current, mode, theta (altera), phi (altera), dist (altera),
 //     target, eye, yaw (altera), pitch (altera), floors, frameCamera, setFloor, setMode, button, showObject
 // Usa de visual.js: surface, randomSurface, grain, steel, trimMat, addMesh
-// Usado por: circulacao.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: circulacao.js, corredor-e-portas.js, sala-ups.js, qdac-subsolo1.js, areas-externas.js, subsolo2-acabamento.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 // Acabamento visual da subestação inspirado na foto fornecida, sem alterar a planta.
@@ -197,7 +197,7 @@ if (mtMesh && mtEquipment) {
       }
     }
   }
-  addMesh(mtMesh, new THREE.BoxGeometry(w, 0.075, d), mtBlack, 0, -h / 2 + 0.037, 0);
+  addMesh(mtMesh, new THREE.BoxGeometry(w + 0.01, 0.075, d + 0.01), mtBlack, 0, -h / 2 + 0.037, 0);
   mtMesh.userData.detail =
     'Conjunto de quatro cubículos de média tensão. Acabamento claro, painéis frontais e indicadores inspirados na fotografia; geometria simplificada. Luzes ilustrativas, sem telemetria.';
   substationCabinets++;
@@ -224,7 +224,7 @@ const perfTile = surface(
     g.strokeStyle = '#727d74';
     g.lineWidth = 3;
     g.strokeRect(2, 2, w - 4, h - 4);
-    g.fillStyle = '#343e36';
+    g.fillStyle = '#5b655d';
     for (let y = 12; y < h - 10; y += 9)
       for (let x = 12; x < w - 10; x += 9) {
         g.beginPath();
@@ -235,7 +235,8 @@ const perfTile = surface(
   256,
   256
 );
-function substationPatch(x, z, w, d, texture) {
+// y: altura da placa; as faixas perfuradas ficam acima do piso liso para não disputarem o mesmo plano.
+function substationPatch(x, z, w, d, texture, y = 0.001) {
   const tx = texture.clone();
   tx.needsUpdate = true;
   tx.repeat.set((w * baseScale) / 0.6, (d * baseScale) / 0.6);
@@ -244,14 +245,14 @@ function substationPatch(x, z, w, d, texture) {
     substationDecor,
     new THREE.PlaneGeometry(w * baseScale, d * baseScale),
     material,
-    ...[P(x, z)[0], 0.001, P(x, z)[1]]
+    ...[P(x, z)[0], y, P(x, z)[1]]
   );
   mesh.rotation.x = -Math.PI / 2;
   mesh.receiveShadow = true;
   return mesh;
 }
 substationPatch(860, 1077, 640, 438, solidTile);
-for (const x of [730, 852]) substationPatch(x, 1003, 43, 284, perfTile);
+for (const x of [730, 852]) substationPatch(x, 1003, 43, 284, perfTile, 0.006);
 const ceilingSteel = new THREE.MeshStandardMaterial({color: 0x747d77, metalness: 0.55, roughness: 0.55}),
   lightMat = new THREE.MeshStandardMaterial({color: 0xf7fff1, emissive: 0xe9ffdd, emissiveIntensity: 2.2});
 for (const x of [730, 852]) {
@@ -730,13 +731,18 @@ if (networkBEquipment && networkBMesh) {
         g.strokeStyle = '#8d9288';
         g.lineWidth = 2;
         g.strokeRect(j * unit + 2, 2, unit - 4, ch - 4);
-        if (j === 2 || j === 3) continue;
         g.strokeStyle = j === 1 ? '#a73347' : '#252e36';
         g.lineWidth = 11;
         g.beginPath();
         g.moveTo(x, ch * 0.13);
         if (controlIndices.includes(j)) {
           g.lineTo(x, ch * 0.96);
+        } else if (j === 2 || j === 3) {
+          // Painéis logo após os de comando (foto): linha desce, desvia e segue até a base.
+          const turn = j === 2 ? 0.46 : 0.62;
+          g.lineTo(x, ch * turn);
+          g.lineTo(x + unit * 0.22, ch * turn);
+          g.lineTo(x + unit * 0.22, ch * 0.97);
         } else if (j >= 8) {
           g.lineTo(x, ch * 0.88);
           for (let k = 0; k < 3; k++) {
@@ -750,7 +756,10 @@ if (networkBEquipment && networkBMesh) {
           g.lineTo(x + unit * 0.25, ch * 0.9);
         }
         g.stroke();
-        if (!controlIndices.includes(j)) {
+        if (j === 2 || j === 3) {
+          breaker(x, ch * (j === 2 ? 0.3 : 0.4));
+          breaker(x + unit * 0.22, ch * (j === 2 ? 0.7 : 0.8));
+        } else if (!controlIndices.includes(j)) {
           breaker(x, ch * 0.34);
           breaker(x + unit * 0.25, ch * 0.74);
         }
@@ -784,14 +793,6 @@ if (networkBEquipment && networkBMesh) {
   );
   for (let j = 0; j < n; j++) {
     const x = -d / 2 + (j + 1) * mw - 0.075;
-    if (j === 2 || j === 3) {
-      for (const y of [-h * 0.35, 0, h * 0.35]) {
-        const lock = addMesh(front, new THREE.CylinderGeometry(0.024, 0.024, 0.011, 16), steel, x, y, 0.022);
-        lock.rotation.x = Math.PI / 2;
-        addMesh(front, new THREE.BoxGeometry(0.004, 0.018, 0.004), mtBlack, x, y, 0.03);
-      }
-      continue;
-    }
     addMesh(front, new THREE.BoxGeometry(0.018, 0.26, 0.025), synopticPlain, x, -h * 0.16, 0.041);
     for (const y of [-h * 0.16 - 0.11, -h * 0.16 + 0.11])
       addMesh(front, new THREE.BoxGeometry(0.025, 0.025, 0.035), synopticPlain, x, y, 0.024);
@@ -896,7 +897,7 @@ if (networkBEquipment && networkBMesh) {
   }
   addMesh(mesh, new THREE.BoxGeometry(w + 0.012, 0.09, d + 0.012), ceilingSteel, 0, -h / 2 + 0.045, 0);
   mesh.userData.detail =
-    'Quadro geral de baixa tensão — Rede B. Portas claras, sinótico preto e vermelho, dois medidores e sinalizadores inspirados na fotografia. Diagrama e indicadores ilustrativos; consultar os PDFs vinculados para informações elétricas.';
+    'Quadro geral de baixa tensão — Rede B. Portas claras, sinótico preto e vermelho em todos os módulos, dois medidores e sinalizadores inspirados na fotografia. Diagrama e indicadores ilustrativos; consultar os PDFs vinculados para informações elétricas.';
   window.networkBDebug = {mesh, front, modules: n, controls: controlIndices.length};
   const button = document.createElement('button');
   button.id = 'inspectNetworkB';
@@ -1011,7 +1012,7 @@ for (const [x, z, size] of substationFloor.columns) {
 
 // USCA A/B: gabinetes e comandos inspirados na fotografia, sem telemetria.
 const uscaPaint = new THREE.MeshStandardMaterial({
-  color: 0xd8d8cc,
+  color: 0xe7e8e2,
   metalness: 0.18,
   roughness: 0.62,
   bumpMap: grain,
@@ -1069,6 +1070,26 @@ const uscaAnnunciator = surface(
   224,
   200
 );
+// Laterais das USCAs (foto): rodapé cinza-azulado, juntas das portas e etiqueta com faixas coloridas.
+const uscaPlinth = new THREE.MeshStandardMaterial({color: 0x5d6d76, roughness: 0.6, metalness: 0.25}),
+  uscaColumnSeam = new THREE.MeshStandardMaterial({color: 0x8f958f, roughness: 0.8}),
+  uscaDoorSeam = new THREE.MeshStandardMaterial({color: 0xa9aea8, roughness: 0.8}),
+  uscaBrandMat = new THREE.MeshStandardMaterial({
+    map: surface(
+      (g, w, h) => {
+        g.fillStyle = '#f4f5f1';
+        g.fillRect(0, 0, w, h);
+        const colors = ['#2f9e5b', '#2f9e5b', '#c8383c', '#2f9e5b', '#c8383c', '#2f9e5b'];
+        colors.forEach((c, i) => {
+          g.fillStyle = c;
+          g.fillRect(8 + i * ((w - 16) / colors.length), 8, (w - 16) / colors.length - 3, h - 16);
+        });
+      },
+      128,
+      32
+    ),
+    roughness: 0.6
+  });
 const uscaMeshes = [];
 for (const name of ['USCA A', 'USCA B']) {
   const mesh = substationFloor.equipGroup.children.find(m => m.userData.name === name);
@@ -1157,10 +1178,44 @@ for (const name of ['USCA A', 'USCA B']) {
     const ring = addMesh(mesh, new THREE.TorusGeometry(0.028, 0.007, 6, 16), steel, 0, h / 2 + 0.027, z);
     ring.rotation.y = Math.PI / 2;
   }
-  addMesh(mesh, new THREE.BoxGeometry(w + 0.012, 0.075, d + 0.012), ceilingSteel, 0, -h / 2 + 0.037, 0);
+  addMesh(mesh, new THREE.BoxGeometry(w + 0.012, 0.075, d + 0.012), uscaPlinth, 0, -h / 2 + 0.037, 0);
+  // Laterais (faces norte e sul, as mais largas) conforme a foto: duas colunas de portas duplas, juntas, fechos
+  // cilíndricos aos pares junto à emenda central de cada coluna e etiqueta colorida no alto da coluna da direita.
+  const doorBottom = -h / 2 + 0.075,
+    doorTop = h / 2 - 0.03,
+    doorHeight = doorTop - doorBottom,
+    doorCenter = (doorTop + doorBottom) / 2;
+  for (const sign of [-1, 1]) {
+    const side = new THREE.Group();
+    side.position.z = sign * (d / 2 + 0.004);
+    side.rotation.y = sign > 0 ? 0 : Math.PI;
+    mesh.add(side);
+    for (let k = 0; k <= 4; k++) {
+      const column = k % 2 === 0;
+      addMesh(
+        side,
+        new THREE.BoxGeometry(column ? 0.012 : 0.006, doorHeight, 0.004),
+        column ? uscaColumnSeam : uscaDoorSeam,
+        -w / 2 + (k * w) / 4 + (k === 0 ? 0.006 : k === 4 ? -0.006 : 0),
+        doorCenter,
+        0.002
+      );
+    }
+    for (const y of [doorBottom + 0.003, doorTop - 0.003])
+      addMesh(side, new THREE.BoxGeometry(w - 0.01, 0.006, 0.004), uscaColumnSeam, 0, y, 0.002);
+    for (const columnX of [-w / 4, w / 4]) {
+      for (const x of [columnX - 0.035, columnX + 0.035])
+        for (const y of [doorCenter + doorHeight * 0.26, doorCenter - doorHeight * 0.16]) {
+          const lock = addMesh(side, new THREE.CylinderGeometry(0.013, 0.013, 0.014, 14), steel, x, y, 0.007);
+          lock.rotation.x = Math.PI / 2;
+          addMesh(side, new THREE.BoxGeometry(0.003, 0.014, 0.003), mtBlack, x, y, 0.015);
+        }
+    }
+    addMesh(side, new THREE.PlaneGeometry(0.13, 0.034), uscaBrandMat, w / 4, doorTop - 0.11, 0.005);
+  }
   mesh.userData.detail =
     name +
-    ' — gabinete claro, três controladores, anunciador, botões e seletor inspirados na fotografia. Instrumentos ilustrativos, sem leitura operacional real. Dimensões e posição em planta preservadas.';
+    ' — gabinete branco com portas duplas e fechos cilíndricos nas laterais, etiqueta no alto e rodapé cinza-azulado, conforme fotografia; na frente, três controladores, anunciador, botões e seletor. Instrumentos ilustrativos, sem leitura operacional real. Dimensões e posição em planta preservadas.';
   uscaMeshes.push(mesh);
 }
 window.uscaDebug = {meshes: uscaMeshes};
@@ -1418,7 +1473,7 @@ for (const name of ['TRAFO 1', 'TRAFO 2']) {
       const bolt = addMesh(cover, new THREE.CylinderGeometry(0.009, 0.009, 0.006, 10), trafoBolt, xx, yy, 0.262);
       bolt.rotation.x = Math.PI / 2;
     }
-  addMesh(mesh, new THREE.BoxGeometry(w, 0.06, d), ceilingSteel, 0, -h / 2 + 0.03, 0);
+  addMesh(mesh, new THREE.BoxGeometry(w + 0.01, 0.06, d + 0.01), ceilingSteel, 0, -h / 2 + 0.03, 0);
   const q = P(
     substationFloor.equipment.find(e => e.name === name).x,
     substationFloor.equipment.find(e => e.name === name).z

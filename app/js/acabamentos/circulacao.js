@@ -1,6 +1,6 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
-// Usa de modelo.js: $, docById, renderer, mat, baseScale, center, P, factor, height, current, mode, eye,
-//     yaw (altera), pitch (altera), floors, wallMeshes, objectMeta, box, frameCamera, fit, setFloor, setMode
+// Usa de modelo.js: $, renderer, mat, baseScale, center, P, factor, height, current, mode, eye, yaw (altera),
+//     pitch (altera), floors, wallMeshes, objectMeta, box, frameCamera, setFloor, setMode
 // Usa de visual.js: surface, grain, addMesh
 // Usa de subestacao.js: substationDecor, mtBlack, solidTile, substationPatch, ceilingSteel, lightMat, redConduit,
 //     inspectSwitchroom
@@ -176,7 +176,7 @@ for (const [x1, z1, x2, z2] of [
   yard.receiveShadow = true;
 }
 // Quadro com o diagrama unifilar geral (D12) na parede leste da subestação, junto ao vidro da circulação.
-// Usa a prévia do documento quando ela existe no computador; na versão web fica um desenho neutro no lugar.
+// A imagem do quadro (img/quadro-unifilar.png) aparece também na versão web; enquanto carrega, fica um desenho neutro.
 const boardTexture = surface(
   (g, w, h) => {
     g.fillStyle = '#f1f3f1';
@@ -227,54 +227,15 @@ for (const y of [-1, 1])
   addMesh(boardGroup, new THREE.BoxGeometry(boardWidth + 0.05, 0.025, 0.025), boardFrame, 0, (y * (boardHeight + 0.025)) / 2, 0.012);
 for (const x of [-1, 1])
   addMesh(boardGroup, new THREE.BoxGeometry(0.025, boardHeight, 0.025), boardFrame, (x * (boardWidth + 0.025)) / 2, 0, 0.012);
-const boardPreview = docById.D12?.preview;
-// Carimbo do quadro, conforme a fotografia do quadro instalado: a célula de logos (TOTVS e green4T) passa a ter só
-// o logotipo circular da Mundi Data, o primeiro campo mostra "MUNDIDATA" e a célula de código, no canto superior
-// direito, fica vazia. Só a textura do quadro 3D muda; a prévia e o PDF do documento continuam como foram recebidos.
-// Coordenadas em pixels da prévia de 1300×920. O logotipo circular foi recortado da fotografia do quadro.
-const boardStamp = {
-  logoCell: {x: 1099, y: 855, w: 58, h: 46},
-  firstField: {x: 1165, y: 856, w: 85, h: 8},
-  codeCell: {x: 1254, y: 856, w: 27, h: 7},
-  name: {text: 'MUNDIDATA', x: 1172, y: 860.5, font: '400 6.5px Arial', color: '#5a5f63'}
-};
-function loadBoardImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = src;
-  });
-}
-if (boardPreview)
-  Promise.all([loadBoardImage(boardPreview), loadBoardImage('img/mundidata-logo-circular.png')])
-    .then(([sheet, logo]) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = sheet.naturalWidth;
-      canvas.height = sheet.naturalHeight;
-      const g = canvas.getContext('2d');
-      g.drawImage(sheet, 0, 0);
-      g.scale(canvas.width / 1300, canvas.height / 920);
-      g.fillStyle = '#ffffff';
-      for (const r of [boardStamp.logoCell, boardStamp.firstField, boardStamp.codeCell]) g.fillRect(r.x, r.y, r.w, r.h);
-      const cell = boardStamp.logoCell,
-        fit = Math.min(cell.w / logo.naturalWidth, cell.h / logo.naturalHeight),
-        w = logo.naturalWidth * fit,
-        h = logo.naturalHeight * fit;
-      g.imageSmoothingQuality = 'high';
-      g.drawImage(logo, cell.x + (cell.w - w) / 2, cell.y + (cell.h - h) / 2, w, h);
-      const name = boardStamp.name;
-      g.fillStyle = name.color;
-      g.font = name.font;
-      g.textBaseline = 'middle';
-      g.fillText(name.text, name.x, name.y);
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      boardMaterial.map = texture;
-      boardMaterial.needsUpdate = true;
-    })
-    .catch(() => {}); // Sem a prévia (versão web), o quadro fica liso, como antes.
+// img/quadro-unifilar.png: prévia do D12 (1300×920) com o carimbo conforme a fotografia do quadro instalado — só o
+// logotipo circular da Mundi Data na célula de logos (sem TOTVS e green4T), "MUNDIDATA" no primeiro campo e a célula
+// de código vazia. Fica em img/ para aparecer também na versão web; a prévia e o PDF originais continuam protegidos.
+new THREE.TextureLoader().load('img/quadro-unifilar.png', texture => {
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  boardMaterial.map = texture;
+  boardMaterial.needsUpdate = true;
+});
 // Face norte da coluna junto aos painéis (foto): caixa de controle com visor, caixa escura, placa,
 // eletrodutos vermelhos do forro ao piso (um faz a volta até a parede) e eletroduto cinza com prensa-cabo.
 function entrancePipe(a, b, material = redConduit, r = 0.018) {

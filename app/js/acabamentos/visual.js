@@ -1,7 +1,7 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
 // Usa de modelo.js: $, renderer, scene, sun, materials, baseScale, floors, wallMeshes, rackTex, rackFace, visible
 // Usa de ferramentas.js: notice
-// Usado por: exaustores.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: exaustores.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, qdac-subsolo1.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 // Acabamentos e movimentos ilustrativos, sem conexão com telemetria.
@@ -252,7 +252,10 @@ for (const f of Object.values(floors)) {
     if (['rack', 'ups', 'battery'].includes(e.kind)) {
       for (let j = 0; j < 12; j++) led(mesh, w / 2 + 0.006, -h * 0.39 + j * h * 0.069, d * 0.31, (j + phase) % 6, true);
     }
-    if (['panel', 'cool', 'generator', 'pump', 'chiller', 'ups'].includes(e.kind)) {
+    // USCAs (subestacao.js), QDAC e ATS do 1º subsolo (qdac-subsolo1.js) têm acabamento próprio conforme fotografia,
+    // sem as três luzes genéricas.
+    const ownFinish = ['USCA A', 'USCA B'].includes(e.name) || /^(QDAC-|ATS · climatização)/.test(e.name);
+    if (['panel', 'cool', 'generator', 'pump', 'chiller', 'ups'].includes(e.kind) && !ownFinish) {
       for (let j = 0; j < 3; j++) led(mesh, -w * 0.28 + j * 0.045, h * 0.3, d / 2 + 0.012, j + phase);
     }
     if (['chiller', 'fan'].includes(e.kind)) {
@@ -419,9 +422,11 @@ function applySurroundings(dark) {
   scene.background = dark ? darkGradient : null;
   renderer.toneMappingExposure = dark ? 0.94 : 0.96;
 }
-let storedSurroundings = false;
+// Sem preferência salva, vale modoEscuroPadrao de edicao/configuracoes.js.
+let storedSurroundings = !!window.CONFIGURACAO_3D.modoEscuroPadrao;
 try {
-  storedSurroundings = localStorage.getItem(surroundStorageKey) === 'dark';
+  const saved = localStorage.getItem(surroundStorageKey);
+  if (saved) storedSurroundings = saved === 'dark';
 } catch (e) {}
 applySurroundings(storedSurroundings);
 $('darkSurroundings').addEventListener('change', e => {
