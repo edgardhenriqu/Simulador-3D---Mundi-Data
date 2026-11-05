@@ -3,7 +3,7 @@
 //     mode, theta (altera), phi (altera), dist (altera), target, eye, yaw (altera), pitch (altera), floors,
 //     pickables, selected (altera), frameCamera, layers, status, clearSelection, setFloor, setMode, wallsHeight,
 //     showObject, free, normalized
-// Usado por: visual.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: visual.js, interface.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 const STORE = 'mundidata-v1',

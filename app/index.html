@@ -3,23 +3,85 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Virtual Simulator - Conatus Core · MundiData</title>
+    <title>Simulador 3D do Data Center · MundiData</title>
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
-    <header>
-      <div>
-        <h1 class="brandLogo"><img src="img/mundidata-logo.png" alt="Mundi Data — Infraestrutura crítica" /></h1>
-        <div class="sub">Visualizador local · <span data-contagem="pavimentos">4</span> pavimentos · <span data-contagem="documentos">50</span> documentos</div>
-      </div>
-      <!-- O título é definido por "nome" em edicao/configuracoes.js (substitui este texto ao carregar). -->
-      <div class="productTitle" role="heading" aria-level="1">Virtual Simulator - Conatus Core</div>
+    <!-- Ícones da interface (layout Conatus Core), usados com <svg><use href="#i-nome"/></svg>. -->
+    <svg class="iconSprite" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
+      <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+      <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></symbol>
+      <symbol id="i-scenario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    </svg>
+    <header class="coreHeader">
+      <div class="coreBrand"><span class="coreMark" aria-hidden="true"></span><strong id="coreBrandName">Conatus Core</strong></div>
+      <div class="coreSite" title="Unidade"><svg><use href="#i-building" /></svg><span id="coreSiteName">São Paulo • DC01</span></div>
+      <label class="coreSearch"
+        ><svg><use href="#i-search" /></svg
+        ><input id="coreSearch" type="search" placeholder="Buscar equipamentos e ambientes…" aria-label="Buscar equipamentos"
+      /></label>
       <div class="headerActions">
-        <button class="desktop" id="aboutBtn">Sobre</button><button class="desktop" id="fullBtn">Tela cheia</button
+        <div class="toolWrap">
+          <button id="alertsBtn" class="iconBtn" aria-label="Alertas da simulação" aria-haspopup="true" aria-expanded="false"
+            ><svg><use href="#i-bell" /></svg><span id="alertsCount" class="badge" hidden>0</span></button
+          >
+          <div id="alertsMenu" class="corePopover alignRight" hidden>
+            <strong>Alertas da simulação</strong>
+            <ul id="alertsList"></ul>
+            <p class="small">Dados demonstrativos, sem ligação com sistemas reais.</p>
+          </div>
+        </div>
+        <div class="coreUser">
+          <span class="avatar" id="coreUserInitials">OP</span>
+          <span><strong id="coreUserName">Operador</strong><small id="coreUserRole">Simulação</small></span>
+        </div>
+        <!-- Botões usados pelos scripts (Sobre e Tela cheia); no layout Conatus Core ficam no menu lateral e na barra da vista. -->
+        <button class="desktop legacyHeaderBtn" id="aboutBtn">Sobre</button
+        ><button class="desktop legacyHeaderBtn" id="fullBtn">Tela cheia</button
         ><button id="mobileBtn" aria-expanded="false">Menu</button>
       </div>
     </header>
     <div class="layout">
+      <nav class="coreNav" aria-label="Simulador">
+        <a id="backToCore" class="coreBack" hidden><svg><use href="#i-back" /></svg>Voltar ao Core</a>
+        <!-- O título é definido por "nome" em edicao/configuracoes.js (substitui este texto ao carregar). -->
+        <div class="productTitle" role="heading" aria-level="1">Simulador 3D do Data Center</div>
+        <p class="apiStatus" id="apiStatus"><i></i><span>Verificando conexão…</span></p>
+        <div class="coreMenu">
+          <button data-nav="cenarios" class="active"><svg><use href="#i-scenario" /></svg>Cenários</button>
+          <button data-nav="explorar"><svg><use href="#i-compass" /></svg>Explorar e controles</button>
+          <button data-nav="equipamentos"><svg><use href="#i-box" /></svg>Equipamentos</button>
+          <button data-nav="historico"><svg><use href="#i-history" /></svg>Histórico e vistas</button>
+          <button data-nav="sobre"><svg><use href="#i-info" /></svg>Sobre o modelo</button>
+        </div>
+        <div class="coreCard">
+          <div class="coreSnapshot"><img id="coreSnapshot" alt="" hidden /></div>
+          <strong>Ambiente imersivo para treinamento operacional</strong>
+          <p>Explore os pavimentos, pratique procedimentos e fortaleça a resposta da sua equipe.</p>
+        </div>
+        <p class="coreCounts"><span data-contagem="pavimentos">4</span> pavimentos · <span data-contagem="documentos">50</span> documentos</p>
+      </nav>
       <aside>
         <section>
           <h2>Pavimento</h2>
@@ -119,12 +181,47 @@
           ><span><i style="background: #a69577"></i>Diesel</span>
         </div>
       </aside>
+      <main class="coreMain">
       <div id="stage">
         <canvas
           id="view"
           tabindex="0"
           aria-label="Modelo navegável de quatro pavimentos. Use o seletor de pavimento e os controles de navegação."
         ></canvas>
+        <!-- Barra da vista (layout Conatus Core): os controles repetem os do menu Explorar (js/integracao/interface.js). -->
+        <div class="stageBar">
+          <span class="simBadge"><svg><use href="#i-flask" /></svg>Ambiente de simulação</span>
+          <div class="siteChip">
+            <svg><use href="#i-building" /></svg>
+            <div>
+              <strong id="stageSiteName">São Paulo • DC01</strong>
+              <select id="coreFloor" aria-label="Pavimento"></select>
+            </div>
+          </div>
+          <div class="stageTools">
+            <div class="toolWrap">
+              <button id="navTool" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-move" /></svg>Navegar</button>
+              <div id="navPopover" class="corePopover alignRight" hidden>
+                <strong>Navegação</strong>
+                <div class="popButtons">
+                  <button data-proxy="orbitBtn">Visão geral</button><button data-proxy="walkBtn">Caminhar</button
+                  ><button data-proxy="topBtn">Vista superior</button><button data-proxy="resetBtn">Enquadrar</button>
+                </div>
+                <label class="popLabel" for="coreRoom">Ir para ambiente</label>
+                <select id="coreRoom"></select>
+              </div>
+            </div>
+            <div class="toolWrap">
+              <button id="layersTool" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-layers" /></svg>Camadas</button>
+              <div id="layersPopover" class="corePopover alignRight" hidden><strong>Camadas</strong></div>
+            </div>
+            <button id="measureTool" aria-pressed="false"><svg><use href="#i-ruler" /></svg>Medir</button>
+            <button id="expandTool" class="iconBtn" aria-label="Expandir visualização" title="Expandir visualização"
+              ><svg><use href="#i-expand" /></svg></button
+            >
+          </div>
+        </div>
+        <div id="measureReadout" role="status" hidden></div>
         <div id="loading">
           <strong>Montando os pavimentos…</strong>
           <p>Modelo e camadas incorporados ao arquivo.</p>
@@ -154,6 +251,61 @@
         <div id="tip">
           Arraste para girar · Rolagem para aproximar · Botão direito para deslocar · Selecione um pavimento para entrar
         </div>
+      </div>
+      <!-- Cenário em execução: dados DEMONSTRATIVOS de edicao/cenarios.js (js/integracao/cenario.js). -->
+      <section class="scenarioBar" id="scenarioBar" aria-label="Cenário em execução">
+        <div class="scnInfo">
+          <span class="scnIcon"><svg><use href="#i-file" /></svg></span>
+          <div>
+            <small>Cenário em execução</small>
+            <strong id="scnName">—</strong>
+            <p id="scnDesc"></p>
+          </div>
+        </div>
+        <div class="scnTime">
+          <small>Tempo da simulação</small>
+          <div><strong id="scnElapsed">00:00:00</strong> <span id="scnTotal">/ 00:00:00</span></div>
+          <div class="coreBar"><i id="scnProgress"></i></div>
+        </div>
+        <div class="scnStatus">
+          <small>Status</small>
+          <strong id="scnState" class="ready"><i></i><span>Pronto</span></strong>
+          <p id="scnStateDetail">Pressione iniciar para começar.</p>
+        </div>
+        <div class="scnTimeline">
+          <button id="scnPlay" class="playBtn" aria-label="Iniciar simulação"><svg><use href="#i-play" /></svg></button>
+          <div class="scnTrack">
+            <div class="scnRail"><i id="scnRailFill"></i></div>
+            <ol id="scnEvents"></ol>
+          </div>
+          <button id="scnRestart" class="iconBtn" aria-label="Reiniciar cenário" title="Reiniciar cenário"
+            ><svg><use href="#i-restart" /></svg></button
+          >
+        </div>
+      </section>
+      </main>
+      <!-- Painel direito: objetivos e assistente, ambos DEMONSTRATIVOS (sem ligação com sistemas reais). -->
+      <div class="corePanel" aria-label="Treinamento e assistente">
+        <div class="panelCard">
+          <div class="panelHead"><span class="panelIcon"><svg><use href="#i-target" /></svg></span><h2>Objetivos do treinamento</h2></div>
+          <div class="objProgress">
+            <div class="coreBar"><i id="objBar"></i></div>
+            <span id="objCount">0 de 0 concluídos</span>
+          </div>
+          <ul id="objList" class="objList"></ul>
+        </div>
+        <div class="panelCard copilot">
+          <div class="panelHead">
+            <span class="panelIcon"><svg><use href="#i-sparkles" /></svg></span>
+            <div><h2>Conatus Copilot</h2><small class="liveDot"><i></i>Assistente demonstrativo</small></div>
+          </div>
+          <div class="copilotMsg" id="copilotMsg">Inicie o cenário para acompanhar os eventos.</div>
+          <h3><svg><use href="#i-bulb" /></svg>Insights</h3>
+          <ul id="copilotInsights" class="insightList"><li class="empty">Nenhum insight até o momento.</li></ul>
+          <h3><svg><use href="#i-zap" /></svg>Ações sugeridas <small>(requer aprovação)</small></h3>
+          <div id="copilotActions" class="actionList"><p class="empty">Nenhuma ação sugerida até o momento.</p></div>
+        </div>
+        <p class="demoNote">Conceito de interface • Dados demonstrativos</p>
       </div>
     </div>
     <dialog id="aboutDialog">
@@ -264,6 +416,7 @@
     <script src="edicao/terreo.js"></script>
     <script src="edicao/cobertura.js"></script>
     <script src="edicao/documentos.js"></script>
+    <script src="edicao/cenarios.js"></script>
     <script src="js/integracao/aplicar.js"></script>
     <!-- Os scripts abaixo usam o Three.js. carregar-three.js importa a biblioteca e executa cada um, nesta ordem. -->
     <script type="module" src="js/integracao/carregar-three.js"></script>
@@ -277,6 +430,7 @@
     <script type="text/x-depois-do-three" src="js/acabamentos/escada.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/corredor-e-portas.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/sala-ups.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/qdac-subsolo1.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/areas-externas.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/subsolo2-acabamento.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/cobertura-cag.js"></script>
@@ -284,5 +438,7 @@
     <script type="text/x-depois-do-three" src="js/acabamentos/patio-diesel.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/personalizar.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/layout.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/interface.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/cenario.js"></script>
   </body>
 </html>

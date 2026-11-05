@@ -1863,90 +1863,6 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
     },
     {
-      "name": "Rack 098 · Servidores",
-      "x": 1433.0,
-      "z": 771.5,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Rack 099 · Servidores",
-      "x": 1464.05,
-      "z": 782.35,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Rack 100 · Servidores",
-      "x": 1495.1,
-      "z": 793.2,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Rack 101 · Servidores",
-      "x": 1526.15,
-      "z": 804.05,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Rack 102 · Servidores",
-      "x": 1557.2,
-      "z": 814.9,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "Rack 103 · Servidores",
-      "x": 1588.25,
-      "z": 825.75,
-      "w": 32.9,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19.25,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
       "name": "FC-01",
       "x": 755.0,
       "z": 1573.0,
@@ -2107,34 +2023,6 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
     },
     {
-      "name": "IBM",
-      "x": 1448.0,
-      "z": 596.0,
-      "w": 176.0,
-      "d": 56.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
-      "name": "IBM",
-      "x": 1604.0,
-      "z": 650.0,
-      "w": 37.0,
-      "d": 57.0,
-      "h": 2,
-      "kind": "rack",
-      "a": 19,
-      "docs": [
-        "D01"
-      ],
-      "detail": "Posição em planta conforme layout civil. Altura e acabamento ilustrativos."
-    },
-    {
       "name": "Transformador",
       "x": 1022.0,
       "z": 548.0,
@@ -2218,7 +2106,7 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "z": 796.0,
       "w": 19.0,
       "d": 56.0,
-      "h": 1.8,
+      "h": 2.1,
       "kind": "panel",
       "a": 0,
       "docs": [
@@ -2234,7 +2122,7 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "z": 740.0,
       "w": 19.0,
       "d": 56.0,
-      "h": 1.8,
+      "h": 2.1,
       "kind": "panel",
       "a": 0,
       "docs": [
@@ -2250,7 +2138,7 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "z": 612.0,
       "w": 58.0,
       "d": 18.0,
-      "h": 1.8,
+      "h": 2.1,
       "kind": "panel",
       "a": 0,
       "docs": [
@@ -2266,7 +2154,7 @@ window.PAVIMENTOS_EDITAVEIS.s1 = {
       "z": 655.0,
       "w": 19.0,
       "d": 56.0,
-      "h": 1.8,
+      "h": 2.1,
       "kind": "panel",
       "a": 0,
       "docs": [

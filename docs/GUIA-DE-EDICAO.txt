@@ -9,7 +9,8 @@ Não é necessário compilar nem instalar bibliotecas. Mantenha o aplicativo abe
 Se houver um erro, a faixa vermelha mostra o arquivo e, quando disponível, a linha.
 
 ARQUIVOS PRINCIPAIS
-app/edicao/configuracoes.js — nome, pé-direito inicial, escala horizontal, animações e cores principais.
+app/edicao/configuracoes.js — nome, marca, unidade, link "Voltar ao Core", usuário exibido, modo escuro padrão, pé-direito inicial, escala horizontal, animações e cores principais.
+app/edicao/cenarios.js — cenário de treinamento DEMONSTRATIVO: eventos da linha do tempo, objetivos, alertas, insights e ações sugeridas.
 app/edicao/segundo-subsolo.js — paredes, pilares, equipamentos e ambientes do 2º subsolo.
 app/edicao/primeiro-subsolo.js — dados do 1º subsolo.
 app/edicao/terreo.js — dados do térreo.
@@ -49,6 +50,7 @@ app/js/acabamentos/circulacao.js — entrada, porta da Sala UPS, pisos, quadro d
 app/js/acabamentos/escada.js — escadas de todos os pavimentos, placa de orientação e divisória.
 app/js/acabamentos/corredor-e-portas.js — corredor de vidro, portas, saída, hall, eclusa e abertura automática das portas.
 app/js/acabamentos/sala-ups.js — Sala UPS: combate a incêndio, quadros, climatizadores FC-11/FC-12 e extintor.
+app/js/acabamentos/qdac-subsolo1.js — QDAC do 1º subsolo (gabinetes creme, portas duplas) e ATS da Área IBM (caixas na parede com eletrodutos), conforme fotos.
 app/js/acabamentos/areas-externas.js — entrada dos geradores, pátio leste com cabine de medição e fachada.
 app/js/acabamentos/subsolo2-acabamento.js — piso, pilares, laje aparente e tubulações do 2º subsolo.
 app/js/acabamentos/cobertura-cag.js — bombas e tubulações de água gelada, atenuadores e portas da cobertura.
@@ -63,6 +65,19 @@ app/dados/model-data.js — base gerada: imagens das plantas, camadas de climati
 app/js/integracao/aplicar.js, personalizar.js e avisos.js — integração dos dados, configurações e aviso de erros; normalmente não precisam de alteração.
 app/js/integracao/layout.js — organiza o menu lateral em grupos recolhíveis.
 app/js/integracao/carregar-three.js — carrega o Three.js e depois executa, em ordem, os scripts que dependem dele.
+app/js/integracao/interface.js — layout Conatus Core: cabeçalho, menu lateral, barra da vista (Navegar, Camadas, Medir,
+  Expandir), busca do cabeçalho, indicador de conexão e menu Explorar. Os controles originais continuam no menu
+  Explorar; a barra da vista usa cópias sincronizadas deles.
+app/js/integracao/cenario.js — relógio, linha do tempo, objetivos, alertas e assistente do cenário (dados de edicao/cenarios.js).
+
+LAYOUT CONATUS CORE
+O cabeçalho, o menu lateral, a barra do cenário e o painel direito estão em app/index.html; os estilos ficam no
+bloco "Layout Conatus Core" no fim de app/css/estilos.css.
+O cenário, os objetivos e o Conatus Copilot são DEMONSTRATIVOS: não leem sensores, supervisório nem sistemas reais.
+O botão "Aprovar" de uma ação leva a câmera até o equipamento indicado em "equipamento" (nome exato).
+Os objetivos marcados ficam guardados no navegador de cada usuário.
+Telas abaixo de 1280 px mostram o menu lateral só com ícones; abaixo de 1000 px o painel direito some; no celular
+ficam a vista e o botão Menu (sem barra de cenário).
 
 ESTRUTURA DE PASTAS
 MundiData3D.exe ............ iniciador (abre server.cjs com runtime/node.exe e o Edge).

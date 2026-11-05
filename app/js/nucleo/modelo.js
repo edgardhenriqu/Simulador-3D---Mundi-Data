@@ -1,5 +1,5 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
-// Usado por: ferramentas.js, visual.js, exaustores.js, multivista.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
+// Usado por: ferramentas.js, visual.js, exaustores.js, multivista.js, subestacao.js, circulacao.js, escada.js, corredor-e-portas.js, sala-ups.js, qdac-subsolo1.js, areas-externas.js, subsolo2-acabamento.js, cobertura-cag.js, sombras-e-rampa.js, patio-diesel.js, personalizar.js, interface.js, cenario.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
 'use strict';
 const DATA = window.PROJECT_DATA;
@@ -131,18 +131,29 @@ function addLabel(f, text, x, z, isFloor = false) {
   const c = document.createElement('canvas');
   let g = c.getContext('2d');
   g.font = '500 28px Segoe UI,Arial';
-  c.width = Math.ceil(g.measureText(text).width + 34);
+  // Ambientes: etiqueta escura com ponto verde à esquerda (layout Conatus Core); pavimentos: etiqueta escura simples.
+  const dot = isFloor ? 0 : 30;
+  c.width = Math.ceil(g.measureText(text).width + 34 + dot);
   c.height = 62;
   g = c.getContext('2d');
-  g.fillStyle = isFloor ? '#0f172a' : 'rgba(247,251,250,.96)';
+  g.fillStyle = isFloor ? '#0f172a' : 'rgba(11,18,32,.9)';
   g.beginPath();
   g.roundRect(1, 1, c.width - 2, 60, 9);
   g.fill();
-  g.fillStyle = isFloor ? '#eef9f9' : '#284755';
+  if (!isFloor) {
+    g.strokeStyle = 'rgba(148,163,184,.35)';
+    g.lineWidth = 2;
+    g.stroke();
+    g.fillStyle = '#22c55e';
+    g.beginPath();
+    g.arc(26, 31, 7, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.fillStyle = isFloor ? '#eef9f9' : '#f1f5f9';
   g.font = '500 28px Segoe UI,Arial';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(text, c.width / 2, 31);
+  g.fillText(text, (c.width + dot) / 2, 31);
   const tx = new THREE.CanvasTexture(c);
   tx.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tx, depthTest: false}));

@@ -87,12 +87,19 @@ async function openPage(edge, profile) {
       if (!/\/MundiData-arquivos\/|\/favicon\.ico$/.test(url)) problems.push('erro: ' + m.params.entry.text + ' ' + url);
     }
   };
+  // O Edge sem janela desenha por software (SwiftShader); cada quadro do modelo leva segundos e a compilação inicial
+  // dos sombreadores pode passar de 30 s. O limite é folgado e as respostas lentas aparecem como aviso.
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
-      const n = ++id;
-      pending[n] = m => (m.error ? reject(new Error(m.error.message)) : resolve(m.result));
+      const n = ++id,
+        started = Date.now();
+      pending[n] = m => {
+        const seconds = (Date.now() - started) / 1000;
+        if (seconds > 20) console.log('  aviso resposta lenta do Edge: ' + method + ' em ' + seconds.toFixed(0) + ' s');
+        m.error ? reject(new Error(m.error.message)) : resolve(m.result);
+      };
       ws.send(JSON.stringify({id: n, method, params}));
-      setTimeout(() => pending[n] && (delete pending[n], reject(new Error('sem resposta: ' + method))), 30000);
+      setTimeout(() => pending[n] && (delete pending[n], reject(new Error('sem resposta: ' + method))), 120000);
     });
   const evaluate = async expression => {
     const r = await send('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true});
@@ -182,6 +189,36 @@ async function main() {
       return new Promise(r => setTimeout(() => r(document.body.classList.contains('four-floors')), 2000));
     })()`);
     check('vista de 4 pavimentos', four);
+
+    console.log('Layout Conatus Core');
+    const core = await page.evaluate(`(() => {
+      const s = document.getElementById('floorSelect'); s.value = 'ter'; s.dispatchEvent(new Event('change'));
+      return new Promise(r => setTimeout(() => {
+        const api = document.getElementById('apiStatus').textContent.trim();
+        const floorCopy = document.getElementById('coreFloor').value;
+        document.querySelector('[data-nav=explorar]').click();
+        const panel = document.body.classList.contains('panel-open');
+        document.querySelector('.panelClose').click();
+        document.getElementById('measureTool').click();
+        const b = cv.getBoundingClientRect();
+        pick({clientX: b.left + b.width * 0.42, clientY: b.top + b.height * 0.55});
+        pick({clientX: b.left + b.width * 0.62, clientY: b.top + b.height * 0.5});
+        const measure = document.getElementById('measureReadout').textContent;
+        document.getElementById('measureTool').click();
+        document.getElementById('scnPlay').click();
+        setTimeout(() => {
+          document.getElementById('scnPlay').click();
+          r({api, floorCopy, panel, measure, elapsed: document.getElementById('scnElapsed').textContent,
+             state: document.getElementById('scnState').textContent.trim(), layers: document.querySelectorAll('#layersPopover input').length});
+        }, 2300);
+      }, 2000));
+    })()`);
+    check('indicador de conexão com o servidor', core.api === 'API conectada', core.api);
+    check('pavimento sincronizado na barra da vista', core.floorCopy === 'ter');
+    check('menu Explorar abre os controles', core.panel);
+    check('camadas no menu suspenso', core.layers >= 7, core.layers + ' opções');
+    check('ferramenta Medir', /^Distância \d/.test(core.measure), core.measure.split(' (')[0]);
+    check('cenário avança e pausa', core.elapsed !== '00:00:00' && core.state === 'Pausado', core.elapsed + ' · ' + core.state);
     await wait(500);
     check('sem exceções nem erros no console', page.problems.length === 0, page.problems.slice(0, 5).join(' | '));
   } catch (e) {
