@@ -8,7 +8,7 @@ O runtime Node.js está incluído; não é necessário instalar ferramentas de p
 
 LAYOUT
 Cabeçalho com busca de equipamentos e alertas; menu lateral com Cenários, Explorar e controles, Equipamentos,
-Histórico e vistas e Sobre o modelo; barra da vista com pavimento, Navegar, Camadas, Medir e Expandir.
+Histórico e vistas e Sobre o modelo (Treinamentos e Procedimentos aparecem desabilitados, em breve); barra da vista com pavimento, Navegar, Camadas, Medir e Expandir.
 Abaixo da vista, o cenário em execução; à direita, objetivos do treinamento e o Conatus Copilot.
 O cenário, os objetivos, os alertas e o assistente são DEMONSTRATIVOS: não há ligação com sensores ou sistemas reais.
 Medir: clique em dois pontos do pavimento; a distância usa a escala nominal da planta e é aproximada.

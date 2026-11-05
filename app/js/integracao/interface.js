@@ -75,6 +75,12 @@
     while (content.firstChild) $('layersPopover').append(content.firstChild);
     layerGroup.closest('section').remove();
   }
+  // Grupos ocultos no painel Explorar. Os botões continuam no documento porque o menu lateral (Equipamentos,
+  // Histórico) e as vistas guiadas os acionam.
+  for (const group of document.querySelectorAll('.layout > aside .controlGroup')) {
+    const title = group.querySelector('summary')?.textContent.trim() || '';
+    if (['Ferramentas do projeto', 'Subestação'].some(t => title.startsWith(t))) (group.closest('section') || group).hidden = true;
+  }
 
   // ---- Menus suspensos (Navegar, Camadas, Alertas) ----
   const popButtons = [...document.querySelectorAll('[aria-haspopup="true"]')];
