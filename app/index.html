@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Simulador 3D do Data Center · MundiData</title>
+    <title>Virtual Simulator · MundiData</title>
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
   <body>
@@ -65,9 +65,9 @@
     </header>
     <div class="layout">
       <nav class="coreNav" aria-label="Simulador">
-        <a id="backToCore" class="coreBack" hidden><svg><use href="#i-back" /></svg>Voltar ao Core</a>
+        <a id="backToCore" class="coreBack" href="#"><svg><use href="#i-back" /></svg>Voltar ao Core</a>
         <!-- O título é definido por "nome" em edicao/configuracoes.js (substitui este texto ao carregar). -->
-        <div class="productTitle" role="heading" aria-level="1">Simulador 3D do Data Center</div>
+        <div class="productTitle" role="heading" aria-level="1">Virtual Simulator</div>
         <p class="apiStatus" id="apiStatus"><i></i><span>Verificando conexão…</span></p>
         <div class="coreMenu">
           <button data-nav="cenarios" class="active"><svg><use href="#i-scenario" /></svg>Cenários</button>
@@ -439,6 +439,7 @@
     <script type="text/x-depois-do-three" src="js/acabamentos/cobertura-cag.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/sombras-e-rampa.js"></script>
     <script type="text/x-depois-do-three" src="js/acabamentos/patio-diesel.js"></script>
+    <script type="text/x-depois-do-three" src="js/acabamentos/lajes-gerais.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/personalizar.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/layout.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/interface.js"></script>

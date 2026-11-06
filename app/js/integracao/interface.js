@@ -20,10 +20,9 @@
   // Iniciais: primeira letra de cada uma das duas primeiras palavras; com uma palavra só, as duas primeiras letras.
   const words = (user.nome || 'Operador').trim().split(/\s+/);
   $('coreUserInitials').textContent = (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
-  if (config.voltarAoCore) {
-    $('backToCore').href = config.voltarAoCore;
-    $('backToCore').hidden = false;
-  }
+  // Botão sempre visível; enquanto "voltarAoCore" estiver vazio em configuracoes.js, o clique não faz nada.
+  if (config.voltarAoCore) $('backToCore').href = config.voltarAoCore;
+  else $('backToCore').addEventListener('click', e => e.preventDefault());
 
   // ---- Pavimento e ambiente na barra da vista (cópias sincronizadas dos seletores originais) ----
   function mirrorSelect(from, to) {

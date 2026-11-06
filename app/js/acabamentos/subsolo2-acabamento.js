@@ -63,6 +63,21 @@ s2.footprint.forEach((v, i) => {
   const p = P(...v);
   i ? s2SlabShape.lineTo(p[0], -p[1]) : s2SlabShape.moveTo(p[0], -p[1]);
 });
+// Vão da escada (x 1060–1186, z 560–732): fica aberto para a escada subir ao 1º subsolo.
+const s2StairHole = [1060, 560, 1186, 732];
+s2SlabShape.holes.push(
+  new THREE.Path(
+    [
+      [s2StairHole[0], s2StairHole[1]],
+      [s2StairHole[2], s2StairHole[1]],
+      [s2StairHole[2], s2StairHole[3]],
+      [s2StairHole[0], s2StairHole[3]]
+    ].map(v => {
+      const p = P(...v);
+      return new THREE.Vector2(p[0], -p[1]);
+    })
+  )
+);
 const s2Slab = new THREE.Mesh(new THREE.ShapeGeometry(s2SlabShape), new THREE.MeshStandardMaterial({color: 0xb4b7b2, roughness: 0.95, side: THREE.DoubleSide, bumpMap: grain, bumpScale: 0.002}));
 s2Slab.geometry.rotateX(-Math.PI / 2);
 s2Slab.position.y = 0.002;
@@ -73,7 +88,7 @@ const s2X1 = 400,
   s2Z2 = 1590;
 for (const z of [698, 1002, 1304]) {
   const a = P(s2X1, z),
-    b = P(s2X2, z);
+    b = P(z < s2StairHole[3] ? s2StairHole[0] : s2X2, z);
   addMesh(s2Ceiling, new THREE.BoxGeometry(b[0] - a[0], 0.4, 0.18), beamSteel, (a[0] + b[0]) / 2, -0.2, a[1]);
 }
 for (const x of [532, 750, 970]) {
@@ -82,7 +97,7 @@ for (const x of [532, 750, 970]) {
   addMesh(s2Ceiling, new THREE.BoxGeometry(0.18, 0.4, b[1] - a[1]), beamSteel, a[0], -0.2, (a[1] + b[1]) / 2);
 }
 for (let x = s2X1 + 20; x < s2X2; x += 36) {
-  const a = P(x, s2Z1),
+  const a = P(x, x > s2StairHole[0] - 5 ? s2StairHole[3] : s2Z1),
     b = P(x, s2Z2);
   addMesh(s2Ceiling, new THREE.BoxGeometry(0.07, 0.18, b[1] - a[1]), beamSteel, a[0], -0.09, (a[1] + b[1]) / 2);
 }
@@ -93,7 +108,7 @@ for (const [z, y] of [
   [1180, -0.5]
 ]) {
   const a = P(s2X1, z),
-    b = P(s2X2, z),
+    b = P(z < s2StairHole[3] ? s2StairHole[0] : s2X2, z),
     pipe = addMesh(s2Ceiling, new THREE.CylinderGeometry(0.08, 0.08, b[0] - a[0], 14), insulatedPipe, (a[0] + b[0]) / 2, y, a[1]);
   pipe.rotation.z = Math.PI / 2;
 }

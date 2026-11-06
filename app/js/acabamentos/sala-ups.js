@@ -1,8 +1,8 @@
 // ---- Dependências (gerado a partir do código; os scripts compartilham variáveis globais) ----
 // Usa de modelo.js: baseScale, P, height, floors, box
 // Usa de visual.js: surface, grain, cabinet, trimMat, addMesh
-// Usa de subestacao.js: mtBlack, solidTile, perfTile, redConduit, columnConcrete
-// Usa de circulacao.js: entranceFloor, entranceMetal, entranceDetails, entrancePipe, greyConduit
+// Usa de subestacao.js: mtBlack, solidTile, perfTile, redConduit, columnConcrete, ceilingSteel, lightMat
+// Usa de circulacao.js: entranceFloor, entranceMetal, entranceDetails, entrancePipe, greyConduit, entranceCeiling, concreteEntry
 // Usa de corredor-e-portas.js: readerShell
 // Usado por: subsolo2-acabamento.js. Renomear ou remover variáveis globais deste arquivo exige ajustar esses arquivos.
 // ----
@@ -396,4 +396,28 @@ for (const f of Object.values(floors)) {
     m.material.map.repeat.set(1 / 0.6, 1 / 0.6);
     m.material.map.offset.set(0, 0);
   });
+}
+// Laje nervurada aparente sobre a Sala UPS (mesmo acabamento da laje da entrada), com luminárias entre os ramais
+// da rede de agente limpo. Fica no grupo entranceCeiling: visível na caminhada do térreo.
+{
+  const [x1, z1, x2, z2] = [531.4, 559.6, 1053, 791.3],
+    c = P((x1 + x2) / 2, (z1 + z2) / 2),
+    w = (x2 - x1) * baseScale,
+    d = (z2 - z1) * baseScale;
+  const upsSlab = addMesh(entranceCeiling, new THREE.PlaneGeometry(w, d), concreteEntry, c[0], 0.001, c[1]);
+  upsSlab.rotation.x = Math.PI / 2;
+  for (let x = x1 + 21; x < x2; x += 42) {
+    const q = P(x, (z1 + z2) / 2);
+    addMesh(entranceCeiling, new THREE.BoxGeometry(0.13, 0.16, d), concreteEntry, q[0], -0.08, q[1]);
+  }
+  for (let z = z1 + 21; z < z2; z += 42) {
+    const q = P((x1 + x2) / 2, z);
+    addMesh(entranceCeiling, new THREE.BoxGeometry(w, 0.16, 0.13), concreteEntry, q[0], -0.08, q[1]);
+  }
+  for (const z of [680])
+    for (let x = 600; x <= 1000; x += 100) {
+      const q = P(x, z);
+      addMesh(entranceCeiling, new THREE.BoxGeometry(1.2, 0.055, 0.17), ceilingSteel, q[0], -0.29, q[1]);
+      addMesh(entranceCeiling, new THREE.BoxGeometry(1.1, 0.012, 0.11), lightMat, q[0], -0.325, q[1]);
+    }
 }

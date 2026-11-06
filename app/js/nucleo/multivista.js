@@ -17,7 +17,7 @@ const tileCameras = tileOrder.map(() => new THREE.PerspectiveCamera(48, 1, 0.04,
 const toolbar = document.createElement('div');
 toolbar.id = 'viewToolbar';
 toolbar.innerHTML =
-  '<strong>Simulador 3D</strong><button id="switchFour">4 pavimentos</button><button id="switchStack">Vista conjunta</button><button id="exitExpanded">Sair da tela cheia</button>';
+  '<strong>Virtual Simulator</strong><button id="switchFour">4 pavimentos</button><button id="switchStack">Vista conjunta</button><button id="exitExpanded">Sair da tela cheia</button>';
 stage.append(toolbar);
 const tiles = document.createElement('div');
 tiles.id = 'floorTiles';
