@@ -1,11 +1,11 @@
 // CONFIGURAÇÕES GERAIS — arquivo de entrada para personalizar o simulador.
 // Salve e use Ctrl+R no aplicativo. As preferências já salvas de fundo escuro têm prioridade.
 window.CONFIGURACAO_3D = {
-  nome: "Virtual Simulator",           // Título da janela e do menu lateral; se houver "3D" no nome, ele fica destacado.
+  nome: "Virtual Simulator", // Título da janela e do menu lateral; o primeiro "3D" fica destacado.
   marca: "Conatus Core",               // Nome no canto superior esquerdo.
   local: "São Paulo • DC01",           // Unidade exibida no cabeçalho e na barra da vista.
   localDescricao: "Data Center Principal",
-  voltarAoCore: "",                    // Endereço do Conatus Core para o botão "Voltar ao Core"; vazio: botão visível, ainda sem destino.
+  voltarAoCore: "",                    // Endereço do Conatus Core para o link "Voltar ao Core"; vazio oculta o link.
   usuario: {nome: "Operador", funcao: "Simulação"}, // Identificação exibida no cabeçalho (não há login).
   modoEscuroPadrao: true,              // Fundo escuro quando o usuário ainda não escolheu o modo.
   peDireito: 2.70,              // Metros; intervalo aceito: 2.2 a 6.
