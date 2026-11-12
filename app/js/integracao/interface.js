@@ -11,7 +11,7 @@
   const body = document.body;
 
   // ---- Textos configuráveis (edicao/configuracoes.js) ----
-  $('coreBrandName').textContent = config.marca || 'Conatus Core';
+  $('coreBrandLogo').alt = config.marca || 'Conatus Core'; // a marca aparece como logo; o nome fica no texto alternativo
   for (const id of ['coreSiteName', 'stageSiteName']) $(id).textContent = config.local || '';
   $('coreSiteName').parentElement.hidden = !config.local;
   const user = config.usuario || {};
