@@ -12,17 +12,18 @@ window.CONFIGURACAO_3D = {
   escalaHorizontal: 1.0,       // Multiplicador da escala da planta; 0.25 a 2.
   animacoes: true,
   fundoClaro: "#e2e8f0",
-  fundoEscuro: "#0b1424",
-  fundoEscuroGradiente: ["#0a1222", "#14223d", "#0a1222"], // Diagonal: canto superior esquerdo, faixa central, canto inferior direito.
+  fundoEscuro: "#020617",
+  fundoEscuroGradiente: ["#020617", "#0f172a", "#020617"], // Diagonal: canto superior esquerdo, faixa central, canto inferior direito.
+  // Paleta do Conatus Core (/coord): fundo slate-950, painéis slate-900, destaque sky-400, ícones sky-300.
   interface: {
-    "--ui-bg": "#060b16",
-    "--ui-panel": "#0b1220",
-    "--ui-raised": "#152036",
-    "--ui-border": "#1f2c44",
-    "--ui-text": "#f1f5f9",
-    "--ui-muted": "#8b9ab3",
-    "--ui-primary": "#2563eb",
-    "--ui-primary-hover": "#1d4ed8",
-    "--ui-ring": "#60a5fa"
+    "--ui-bg": "#020617",
+    "--ui-panel": "#0f172a",
+    "--ui-raised": "#1e293b",
+    "--ui-border": "rgb(255 255 255 / 10%)",
+    "--ui-text": "#ffffff",
+    "--ui-muted": "#94a3b8",
+    "--ui-primary": "#075985",
+    "--ui-primary-hover": "#0369a1",
+    "--ui-ring": "#38bdf8"
   }
 };

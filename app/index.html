@@ -287,15 +287,11 @@
         </div>
       </section>
       </main>
-      <!-- Painel direito: objetivos e assistente, ambos DEMONSTRATIVOS (sem ligação com sistemas reais). -->
-      <div class="corePanel" aria-label="Treinamento e assistente">
-        <div class="panelCard">
-          <div class="panelHead"><span class="panelIcon"><svg><use href="#i-target" /></svg></span><h2>Objetivos do treinamento</h2></div>
-          <div class="objProgress">
-            <div class="coreBar"><i id="objBar"></i></div>
-            <span id="objCount">0 de 0 concluídos</span>
-          </div>
-          <ul id="objList" class="objList"></ul>
+      <!-- Painel direito: estado dos sistemas e assistente, ambos DEMONSTRATIVOS (sem ligação com sistemas reais). -->
+      <div class="corePanel" aria-label="Estado dos sistemas e assistente">
+        <div class="panelCard" id="systemsCard" hidden>
+          <div class="panelHead"><span class="panelIcon"><svg><use href="#i-zap" /></svg></span><div><h2>Estado dos sistemas</h2><small class="liveDot simulated">Simulação — sem sensores</small></div></div>
+          <ul id="systemList" class="systemList" aria-live="polite"></ul>
         </div>
         <div class="panelCard copilot">
           <div class="panelHead">
@@ -305,7 +301,7 @@
           <div class="copilotMsg" id="copilotMsg">Inicie o cenário para acompanhar os eventos.</div>
           <h3><svg><use href="#i-bulb" /></svg>Insights</h3>
           <ul id="copilotInsights" class="insightList"><li class="empty">Nenhum insight até o momento.</li></ul>
-          <h3><svg><use href="#i-zap" /></svg>Ações sugeridas <small>(requer aprovação)</small></h3>
+          <h3><svg><use href="#i-zap" /></svg>Ações sugeridas <small>(aprovar ou recusar)</small></h3>
           <div id="copilotActions" class="actionList"><p class="empty">Nenhuma ação sugerida até o momento.</p></div>
         </div>
         <p class="demoNote">Conceito de interface • Dados demonstrativos</p>
@@ -443,6 +439,7 @@
     <script type="text/x-depois-do-three" src="js/integracao/personalizar.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/layout.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/interface.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/cenario-visual.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/cenario.js"></script>
   </body>
 </html>

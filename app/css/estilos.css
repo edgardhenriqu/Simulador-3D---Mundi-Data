@@ -1,3 +1,13 @@
+/* ===== Fonte Inter (variável, pesos 100–900, latim) — incluída no app para funcionar offline.
+   Licença SIL Open Font License 1.1: licencas/LICENCA-INTER.txt ===== */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fontes/inter-variavel.woff2') format('woff2-variations'), url('fontes/inter-variavel.woff2') format('woff2');
+}
+
 /* ===== Estilos base da interface ===== */
 :root {
   font-family: 'Segoe UI', Arial, sans-serif;
@@ -1460,12 +1470,6 @@ body.no-scenario .layout { grid-template-columns: 216px minmax(0, 1fr); }
 .panelIcon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #1e3a8a66; color: #93c5fd; flex: none; }
 .liveDot { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ui-muted); }
 .liveDot i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-.objProgress { display: grid; gap: 6px; margin-bottom: 10px; }
-.objProgress .coreBar { margin: 0; }
-#objCount { justify-self: end; font-size: 11px; color: var(--ui-muted); }
-.objList { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.objList label { display: flex; align-items: flex-start; gap: 10px; padding: 7px 4px; font-size: 12.5px; line-height: 1.4; color: #cbd5e1; cursor: pointer; }
-.objList input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: #2563eb; flex: none; }
 .copilotMsg { padding: 11px 12px; border-radius: 9px; background: var(--ui-raised); font-size: 12.5px; line-height: 1.45; }
 .copilot h3 { display: flex; align-items: center; gap: 7px; margin: 14px 0 8px; font-size: 12.5px; font-weight: 600; color: #93c5fd; }
 .copilot h3 small { color: var(--ui-muted); font-weight: 400; }
@@ -1543,3 +1547,149 @@ body.expanded-view .coreMain #stage { border: 0; border-radius: 0; }
   cursor: not-allowed;
   background: none;
 }
+
+/* ===== Paleta e tipografia do Conatus Core (/coord) =====
+   Referência: fundo #020617, painéis #0F172A, destaque #38BDF8, ícones #7DD3FC,
+   texto #FFFFFF, texto secundário #94A3B8. As variáveis --ui-* vêm de edicao/configuracoes.js.
+   Inter é carregada de css/fontes (ver @font-face no início); Segoe UI fica como reserva. */
+:root {
+  --conatus-accent: #38bdf8;
+  --conatus-icon: #7dd3fc;
+  --conatus-text-secondary: #e2e8f0;
+  --conatus-border-accent: rgb(56 189 248 / 30%);
+  --conatus-border-panel: rgb(56 189 248 / 25%);
+  --conatus-nav-text: rgb(255 255 255 / 65%);
+  --conatus-nav-active-bg: rgb(56 189 248 / 15%);
+  --conatus-nav-active-text: #e0f2fe;
+  --conatus-nav-active-outline: rgb(56 189 248 / 40%);
+  --conatus-nav-hover-bg: rgb(255 255 255 / 5%);
+  --conatus-font: Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--conatus-font);
+  line-height: 1.5;
+}
+html, body { background: var(--ui-bg); }
+
+/* Cabeçalho e menu lateral translúcidos, como no shell do Core */
+body > header.coreHeader { height: 56px; background: rgb(2 6 23 / 95%); backdrop-filter: blur(12px); }
+.layout { height: calc(100dvh - 56px); grid-template-columns: 220px minmax(0, 1fr) 304px; }
+body.no-scenario .layout { grid-template-columns: 220px minmax(0, 1fr); }
+.layout > aside { left: 220px; }
+.coreNav { padding: 20px 12px; background: rgb(2 6 23 / 80%); }
+.coreMark { border-color: var(--conatus-accent); border-right-color: transparent; box-shadow: inset 0 0 0 4px var(--ui-bg), inset 0 0 0 7px #0284c7; }
+.coreSite, .coreSearch { background: var(--ui-panel); }
+.coreBack { color: var(--conatus-icon); }
+.avatar { background: #075985; outline: 1px solid var(--conatus-icon); }
+
+/* Itens do menu */
+.coreMenu button { min-height: 44px; padding: 8px 12px; gap: 12px; border: 0; border-radius: 6px; color: var(--conatus-nav-text); font-size: 14px; font-weight: 500; line-height: 20px; }
+.coreMenu button svg { width: 16px; height: 16px; color: var(--conatus-icon); }
+.coreMenu button:hover { background: var(--conatus-nav-hover-bg); color: #fff; }
+.coreMenu button.active { background: var(--conatus-nav-active-bg); color: var(--conatus-nav-active-text); outline: 1px solid var(--conatus-nav-active-outline); }
+.coreMenu button.active svg { color: var(--conatus-icon); }
+.coreMenu button:focus-visible { outline: 2px solid var(--conatus-accent); outline-offset: 2px; }
+
+/* Painéis com borda de destaque */
+.panelCard, .scenarioBar, .coreCard { background: var(--ui-panel); border-color: var(--conatus-border-accent); }
+.coreMain #stage { border-color: var(--conatus-border-accent); }
+.corePopover, #selection, dialog { border-color: var(--conatus-border-panel); }
+.panelIcon { background: var(--conatus-nav-active-bg); color: var(--conatus-icon); }
+.panelHead h2 { color: #fff; }
+.copilot h3 { color: var(--conatus-icon); }
+.insightList li::marker { color: var(--conatus-accent); }
+.insightList, .coreSite, .siteChip, .coreMenu button.soon { color: var(--conatus-text-secondary); }
+
+/* Barra da vista */
+.simBadge { border-color: var(--conatus-border-accent); background: rgb(2 6 23 / 80%); color: var(--conatus-icon); }
+.siteChip, .stageTools > button, .stageTools .toolWrap > button { background: rgb(2 6 23 / 80%); backdrop-filter: blur(12px); }
+.stageTools button svg { color: var(--conatus-icon); }
+.stageTools button.active, .stageTools button[aria-expanded='true'] { background: var(--conatus-nav-active-bg); border-color: var(--conatus-nav-active-outline); color: var(--conatus-nav-active-text); }
+
+/* Botões de ação: sky-800 com borda sky-300 */
+button.active, .playBtn, .actionCard button.approve, #saveView, #exportViews, #pdfLink, .floorTile .tileControls button.active {
+  background: #075985; border-color: var(--conatus-icon); color: #fff;
+}
+button.active:hover, .playBtn:hover, .actionCard button.approve:hover, #saveView:hover, #exportViews:hover, #pdfLink:hover { background: #0369a1; }
+
+/* Progresso e linha do tempo do cenário */
+.coreBar i, .scnRail i { background: var(--conatus-accent); }
+#scnEvents li.done i { background: var(--conatus-accent); border-color: var(--conatus-accent); }
+#scnEvents li.current i { background: #0284c7; border-color: var(--conatus-icon); box-shadow: 0 0 0 5px rgb(56 189 248 / 30%); }
+#scnState.done { color: var(--conatus-icon); }
+#scnState.done i { background: var(--conatus-accent); }
+
+/* Estado "dados reais"/online no padrão de sucesso do Core */
+.apiStatus { color: #d1fae5; }
+.actionCard button.approved { color: #d1fae5; background: rgb(16 185 129 / 10%); border-color: rgb(52 211 153 / 20%); }
+
+@media (max-width: 1280px) {
+  .layout { grid-template-columns: 64px minmax(0, 1fr) 272px; }
+  body.no-scenario .layout { grid-template-columns: 64px minmax(0, 1fr); }
+  .layout > aside { left: 64px; }
+  .coreNav { padding: 14px 8px; }
+  .coreMenu button { width: 46px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+}
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 64px minmax(0, 1fr); }
+}
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  .layout { display: block; height: calc(100dvh - 56px); }
+  .layout > aside { left: 0; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  body > header.coreHeader { height: 46px; }
+  .layout { height: calc(100dvh - 46px); }
+}
+
+/* Respiro entre a barra da vista (chip do local tem ~53 px) e os avisos logo abaixo. */
+.coreMain #status, .coreMain #selection, #measureReadout { top: 78px; }
+.coreMain #status { padding: 8px 14px; border-radius: 9px; }
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  .coreMain #status, .coreMain #selection, #measureReadout { top: 58px; }
+}
+
+/* ===== Estado dos sistemas (cenário demonstrativo) ===== */
+.liveDot.simulated { color: var(--ui-muted); }
+.systemList { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.systemList li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ui-border); border-radius: 9px; background: var(--ui-raised); }
+.systemList li > i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #22c55e; box-shadow: 0 0 0 3px rgb(34 197 94 / 20%); }
+.systemList li > div { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.systemList strong { font-size: 12.5px; font-weight: 600; }
+.systemList small { font-size: 11px; color: var(--ui-muted); }
+.systemList li > span { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; color: #d1fae5; background: rgb(16 185 129 / 12%); border: 1px solid rgb(52 211 153 / 25%); }
+.systemList li.alerta { border-color: rgb(245 158 11 / 35%); }
+.systemList li.alerta > i { background: #f59e0b; box-shadow: 0 0 0 3px rgb(245 158 11 / 25%); }
+.systemList li.alerta > span { color: #fde68a; background: rgb(245 158 11 / 12%); border-color: rgb(245 158 11 / 35%); }
+.systemList li.falha { border-color: rgb(239 68 68 / 50%); background: rgb(127 29 29 / 22%); }
+.systemList li.falha > i { background: #ef4444; animation: systemBlink 1s steps(2, jump-none) infinite; }
+.systemList li.falha > span { color: #fecaca; background: rgb(239 68 68 / 15%); border-color: rgb(239 68 68 / 45%); }
+@keyframes systemBlink { 0% { box-shadow: 0 0 0 3px rgb(239 68 68 / 35%); opacity: 1; } 100% { box-shadow: 0 0 0 6px rgb(239 68 68 / 0%); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .systemList li.falha > i { animation: none; } }
+
+/* ===== Ações sugeridas: aprovar, recusar e desfazer ===== */
+.actionCard { flex-direction: column; align-items: stretch; gap: 9px; }
+.actionCard > div.actionButtons { display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 6px; }
+.actionCard button { min-height: 30px; padding: 0 12px; font-size: 11.5px; }
+.actionCard button.reject { background: transparent; color: #fecaca; border-color: rgb(239 68 68 / 40%); }
+.actionCard button.reject:hover { background: rgb(239 68 68 / 12%); border-color: rgb(239 68 68 / 60%); }
+.actionCard button.undo { background: transparent; border-color: transparent; color: var(--ui-muted); text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; }
+.actionCard button.undo:hover { color: #fff; background: var(--conatus-nav-hover-bg); }
+/* Ação já decidida: cartão compacto em uma linha (título, situação e Desfazer), sem riscos nem destaque forte. */
+.actionCard.aprovado, .actionCard.recusado { flex-direction: row; align-items: center; gap: 8px; padding: 8px 10px; }
+.actionCard.aprovado small, .actionCard.recusado small { display: none; }
+.actionCard.aprovado > div:first-child, .actionCard.recusado > div:first-child { flex: 1; }
+.actionCard.recusado { background: transparent; }
+.actionCard.recusado strong { color: var(--ui-muted); font-weight: 500; }
+.actionCard .decision { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.actionCard.aprovado .decision { color: #6ee7b7; }
+.actionCard.recusado .decision { color: #fca5a5; }
+.actionCard.aprovado > div.actionButtons, .actionCard.recusado > div.actionButtons { gap: 2px; }
+.actionCard button.undo { min-height: 26px; font-size: 11px; text-decoration: none; }
+
+/* Botão de alertas do cabeçalho: mesmo contorno dos demais controles, contador no canto sem cobrir o sino. */
+body > header.coreHeader #alertsBtn { width: 38px; height: 38px; border-radius: 9px; background: var(--ui-panel); border: 1px solid var(--ui-border); color: var(--conatus-icon); }
+body > header.coreHeader #alertsBtn:hover { background: var(--ui-raised); border-color: var(--conatus-border-accent); }
+body > header.coreHeader #alertsBtn[aria-expanded='true'] { background: var(--conatus-nav-active-bg); border-color: var(--conatus-nav-active-outline); }
+#alertsBtn svg { width: 18px; height: 18px; }
+#alertsBtn .badge { top: -6px; right: -6px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; text-align: center; box-shadow: 0 0 0 2px var(--ui-bg); }
+/* O desfoque do cabeçalho cria uma camada própria; sem z-index, o menu de alertas ficava por baixo da área principal. */
+body > header.coreHeader { position: relative; z-index: 40; }
