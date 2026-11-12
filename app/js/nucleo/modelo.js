@@ -127,39 +127,70 @@ function box(f, x, z, w, d, h, material, group, a = 0, y = 0, solid = false) {
   if (solid) f.obstacles.push({x: p[0], z: p[1], w: w * baseScale, d: d * baseScale, a: (a * Math.PI) / 180});
   return m;
 }
+const labelFont = '500 28px Inter, Segoe UI, Arial';
 function addLabel(f, text, x, z, isFloor = false) {
   const c = document.createElement('canvas');
   let g = c.getContext('2d');
-  g.font = '500 28px Segoe UI,Arial';
-  // Ambientes: etiqueta escura com ponto verde à esquerda (layout Conatus Core); pavimentos: etiqueta escura simples.
+  g.font = labelFont;
+  // Ambientes: etiqueta escura com ponto de estado à esquerda (layout Conatus Core); pavimentos: etiqueta escura simples.
+  // O ponto é verde por padrão; o cenário (integracao/cenario-visual.js) troca a cor com setDot.
   const dot = isFloor ? 0 : 30;
   c.width = Math.ceil(g.measureText(text).width + 34 + dot);
   c.height = 62;
-  g = c.getContext('2d');
-  g.fillStyle = isFloor ? '#0f172a' : 'rgba(11,18,32,.9)';
-  g.beginPath();
-  g.roundRect(1, 1, c.width - 2, 60, 9);
-  g.fill();
-  if (!isFloor) {
-    g.strokeStyle = 'rgba(148,163,184,.35)';
-    g.lineWidth = 2;
-    g.stroke();
-    g.fillStyle = '#22c55e';
-    g.beginPath();
-    g.arc(26, 31, 7, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.fillStyle = isFloor ? '#eef9f9' : '#f1f5f9';
-  g.font = '500 28px Segoe UI,Arial';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(text, (c.width + dot) / 2, 31);
   const tx = new THREE.CanvasTexture(c);
   tx.colorSpace = THREE.SRGBColorSpace;
+  function draw(dotColor = '#22c55e', borderColor = 'rgba(148,163,184,.35)') {
+    g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    g.fillStyle = isFloor ? '#0f172a' : 'rgba(11,18,32,.9)';
+    g.beginPath();
+    g.roundRect(1, 1, c.width - 2, 60, 9);
+    g.fill();
+    if (!isFloor) {
+      g.strokeStyle = borderColor;
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = dotColor;
+      g.beginPath();
+      g.arc(26, 31, 7, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = isFloor ? '#eef9f9' : '#f1f5f9';
+    g.font = labelFont;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(text, (c.width + dot) / 2, 31);
+    tx.needsUpdate = true;
+  }
+  draw();
+  // A fonte Inter pode terminar de carregar depois da primeira pintura.
+  document.fonts?.ready.then(() => {
+    g = c.getContext('2d');
+    g.font = labelFont;
+    const width = Math.ceil(g.measureText(text).width + 34 + dot);
+    if (width !== c.width) {
+      c.width = width;
+      c.height = 62;
+      sp.userData.ratio = width / 62;
+      tx.dispose();
+    }
+    draw(sp.userData.dotColor, sp.userData.borderColor);
+  });
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tx, depthTest: false}));
   const p = P(x, z);
   sp.position.set(p[0], 3.3, p[1]);
-  sp.userData = {ratio: c.width / 62, floorLabel: isFloor, floor: f.id};
+  sp.userData = {
+    ratio: c.width / 62,
+    floorLabel: isFloor,
+    floor: f.id,
+    text,
+    setDot(dotColor, borderColor) {
+      if (dotColor === sp.userData.dotColor && borderColor === sp.userData.borderColor) return;
+      sp.userData.dotColor = dotColor;
+      sp.userData.borderColor = borderColor;
+      draw(dotColor, borderColor);
+    }
+  };
   sp.renderOrder = 20;
   f.labelGroup.add(sp);
   labelSprites.push(sp);

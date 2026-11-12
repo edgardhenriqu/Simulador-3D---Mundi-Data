@@ -2,8 +2,8 @@
 // Usa de modelo.js: $
 // ----
 'use strict';
-// Cenário de treinamento DEMONSTRATIVO (dados em edicao/cenarios.js): relógio, linha do tempo, objetivos, alertas e
-// assistente. Nada aqui lê sensores ou sistemas reais; o tempo corre só dentro do simulador.
+// Cenário de treinamento DEMONSTRATIVO (dados em edicao/cenarios.js): relógio, linha do tempo, estado dos sistemas,
+// alertas e assistente. Nada aqui lê sensores ou sistemas reais; o tempo corre só dentro do simulador.
 (() => {
   const body = document.body;
   const scenario = Array.isArray(window.CENARIOS_EDITAVEIS) ? window.CENARIOS_EDITAVEIS[0] : null;
@@ -12,7 +12,6 @@
     return;
   }
   const events = [...scenario.eventos].sort((a, b) => a.t - b.t),
-    objectives = scenario.objetivos || [],
     insights = scenario.insights || [],
     actions = scenario.acoes || [],
     total = Math.max(scenario.duracao || 0, events[events.length - 1].t, 1);
@@ -40,43 +39,11 @@
     })
   );
 
-  // ---- Objetivos: marcados pelo usuário e guardados neste navegador ----
-  const storeKey = 'mundidata-cenario-' + (scenario.id || 'padrao');
-  let done = [];
-  try {
-    done = JSON.parse(localStorage.getItem(storeKey) || '[]');
-  } catch {}
-  function drawObjectives() {
-    const count = objectives.filter((_, i) => done.includes(i)).length;
-    $('objCount').textContent = count + ' de ' + objectives.length + ' concluídos';
-    $('objBar').style.width = (objectives.length ? (100 * count) / objectives.length : 0) + '%';
-  }
-  $('objList').replaceChildren(
-    ...objectives.map((text, i) => {
-      const li = document.createElement('li'),
-        label = document.createElement('label'),
-        checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = done.includes(i);
-      checkbox.onchange = () => {
-        done = checkbox.checked ? [...new Set([...done, i])] : done.filter(x => x !== i);
-        try {
-          localStorage.setItem(storeKey, JSON.stringify(done));
-        } catch {}
-        drawObjectives();
-      };
-      label.append(checkbox, document.createTextNode(text));
-      li.append(label);
-      return li;
-    })
-  );
-  drawObjectives();
-
   // ---- Relógio ----
   let elapsed = 0,
     running = false,
     lastTick = 0;
-  const approved = new Set();
+  const decisions = new Map(); // título da ação -> 'aprovado' | 'recusado'
   const shown = {insights: -1, actions: -1, alerts: -1};
   function reached(list) {
     return list.filter(x => x.t <= elapsed);
@@ -124,33 +91,89 @@
       );
       return;
     }
+    // Cada ação sugerida pode ser aprovada ou recusada; a decisão pode ser desfeita enquanto o cenário corre.
+    const button = (label, className, onclick) => Object.assign(document.createElement('button'), {type: 'button', textContent: label, className, onclick});
+    const decide = (a, decision) => {
+      if (decision) decisions.set(a.titulo, decision);
+      else decisions.delete(a.titulo);
+      if (decision === 'aprovado' && a.equipamento) window.coreUI?.focusEquipment(a.equipamento);
+      drawActions(reached(actions));
+    };
     $('copilotActions').replaceChildren(
       ...acts.map(a => {
         const card = document.createElement('div'),
           text = document.createElement('div'),
           title = document.createElement('strong'),
           detail = document.createElement('small'),
-          approveButton = document.createElement('button');
-        card.className = 'actionCard';
+          footer = document.createElement('div');
+        const decision = decisions.get(a.titulo);
+        card.className = 'actionCard' + (decision ? ' ' + decision : '');
         title.textContent = a.titulo;
         detail.textContent = a.detalhe || '';
         text.append(title, detail);
-        const isApproved = approved.has(a.titulo);
-        approveButton.textContent = isApproved ? 'Aprovado' : 'Aprovar';
-        approveButton.className = isApproved ? 'approved' : 'approve';
-        approveButton.disabled = isApproved;
-        approveButton.onclick = () => {
-          approved.add(a.titulo);
-          if (a.equipamento) window.coreUI?.focusEquipment(a.equipamento);
-          drawActions(reached(actions));
-        };
-        card.append(text, approveButton);
+        footer.className = 'actionButtons';
+        if (decision) {
+          const status = document.createElement('span');
+          status.className = 'decision';
+          status.textContent = decision === 'aprovado' ? '✓ Aprovado' : '✕ Recusado';
+          footer.append(status, button('Desfazer', 'undo', () => decide(a, null)));
+        } else
+          footer.append(
+            button('Recusar', 'reject', () => decide(a, 'recusado')),
+            button('Aprovar', 'approve', () => decide(a, 'aprovado'))
+          );
+        card.append(text, footer);
         return card;
       })
     );
   }
+  // ---- Estado dos sistemas: cada evento pode mudar o nível de um sistema; vale o último evento já alcançado ----
+  const systems = Array.isArray(scenario.sistemas) ? scenario.sistemas : [];
+  const levelNames = {normal: 'Normal', alerta: 'Alerta', falha: 'Falha'};
+  $('systemsCard').hidden = !systems.length;
+  let lastStateKey = '';
+  function currentStates() {
+    const started = running || elapsed > 0;
+    const states = systems.map(s => ({system: s, nivel: 'normal', texto: 'Operação normal'}));
+    if (started)
+      for (const ev of reached(events))
+        for (const st of states) {
+          const change = ev.estados?.[st.system.nome];
+          if (!change) continue;
+          const c = typeof change === 'string' ? {nivel: change} : change;
+          st.nivel = levelNames[c.nivel] ? c.nivel : 'normal';
+          st.texto = c.texto || levelNames[st.nivel];
+        }
+    return states;
+  }
+  function drawSystems() {
+    const states = currentStates(),
+      started = running || elapsed > 0;
+    const key = JSON.stringify([started, states.map(s => [s.nivel, s.texto])]);
+    if (key === lastStateKey) return;
+    lastStateKey = key;
+    $('systemList').replaceChildren(
+      ...states.map(st => {
+        const li = document.createElement('li'),
+          info = document.createElement('div'),
+          name = document.createElement('strong'),
+          text = document.createElement('small'),
+          tag = document.createElement('span');
+        li.className = st.nivel;
+        name.textContent = st.system.nome;
+        text.textContent = st.texto;
+        tag.textContent = levelNames[st.nivel];
+        info.append(name, text);
+        li.append(document.createElement('i'), info, tag);
+        return li;
+      })
+    );
+    // Vista 3D (integracao/cenario-visual.js): pontos das etiquetas, sinalizadores e brilho dos equipamentos.
+    window.cenarioVisual?.update(states, started);
+  }
   function draw() {
     $('scnElapsed').textContent = clock(elapsed);
+    drawSystems();
     $('scnProgress').style.width = (100 * elapsed) / total + '%';
     // Linha do tempo: marcos igualmente espaçados; o preenchimento avança entre um marco e o seguinte.
     const items = [...$('scnEvents').children];
@@ -191,8 +214,9 @@
   function restart() {
     running = false;
     elapsed = 0;
-    approved.clear();
+    decisions.clear();
     shown.insights = shown.actions = shown.alerts = -1;
+    lastStateKey = '';
     draw();
   }
   $('scnPlay').onclick = () => {

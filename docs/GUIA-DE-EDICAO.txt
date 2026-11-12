@@ -10,7 +10,7 @@ Se houver um erro, a faixa vermelha mostra o arquivo e, quando disponível, a li
 
 ARQUIVOS PRINCIPAIS
 app/edicao/configuracoes.js — nome, marca, unidade, link "Voltar ao Core", usuário exibido, modo escuro padrão, pé-direito inicial, escala horizontal, animações e cores principais.
-app/edicao/cenarios.js — cenário de treinamento DEMONSTRATIVO: eventos da linha do tempo, objetivos, alertas, insights e ações sugeridas.
+app/edicao/cenarios.js — cenário de treinamento DEMONSTRATIVO: eventos da linha do tempo, estado dos sistemas, alertas, insights e ações sugeridas.
 app/edicao/segundo-subsolo.js — paredes, pilares, equipamentos e ambientes do 2º subsolo.
 app/edicao/primeiro-subsolo.js — dados do 1º subsolo.
 app/edicao/terreo.js — dados do térreo.
@@ -68,14 +68,14 @@ app/js/integracao/carregar-three.js — carrega o Three.js e depois executa, em 
 app/js/integracao/interface.js — layout Conatus Core: cabeçalho, menu lateral, barra da vista (Navegar, Camadas, Medir,
   Expandir), busca do cabeçalho, indicador de conexão e menu Explorar. Os controles originais continuam no menu
   Explorar; a barra da vista usa cópias sincronizadas deles.
-app/js/integracao/cenario.js — relógio, linha do tempo, objetivos, alertas e assistente do cenário (dados de edicao/cenarios.js).
+app/js/integracao/cenario.js — relógio, linha do tempo, estado dos sistemas, alertas e assistente do cenário (dados de edicao/cenarios.js).
+app/js/integracao/cenario-visual.js — reflexo do cenário na vista 3D: cor do ponto das etiquetas, sinalizadores e brilho dos equipamentos.
 
 LAYOUT CONATUS CORE
 O cabeçalho, o menu lateral, a barra do cenário e o painel direito estão em app/index.html; os estilos ficam no
 bloco "Layout Conatus Core" no fim de app/css/estilos.css.
-O cenário, os objetivos e o Conatus Copilot são DEMONSTRATIVOS: não leem sensores, supervisório nem sistemas reais.
+O cenário, o estado dos sistemas e o Conatus Copilot são DEMONSTRATIVOS: não leem sensores, supervisório nem sistemas reais.
 O botão "Aprovar" de uma ação leva a câmera até o equipamento indicado em "equipamento" (nome exato).
-Os objetivos marcados ficam guardados no navegador de cada usuário.
 Telas abaixo de 1280 px mostram o menu lateral só com ícones; abaixo de 1000 px o painel direito some; no celular
 ficam a vista e o botão Menu (sem barra de cenário).
 
