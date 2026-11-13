@@ -11,7 +11,13 @@
   const body = document.body;
 
   // ---- Textos configuráveis (edicao/configuracoes.js) ----
-  $('coreBrandLogo').alt = config.marca || 'Conatus Core'; // a marca aparece como logo; o nome fica no texto alternativo
+  // Nome da marca: a última palavra fica em destaque azul (ex.: "Conatus" + "Core").
+  const brandWords = (config.marca || 'Conatus Core').trim().split(/\s+/);
+  const brandAccent = brandWords.length > 1 ? brandWords.pop() : '';
+  $('coreBrandName').replaceChildren(
+    brandWords.join(' ') + (brandAccent ? ' ' : ''),
+    ...(brandAccent ? [Object.assign(document.createElement('span'), {textContent: brandAccent})] : [])
+  );
   for (const id of ['coreSiteName', 'stageSiteName']) $(id).textContent = config.local || '';
   $('coreSiteName').parentElement.hidden = !config.local;
   const user = config.usuario || {};
