@@ -1694,27 +1694,15 @@ body > header.coreHeader #alertsBtn[aria-expanded='true'] { background: var(--co
 /* O desfoque do cabeçalho cria uma camada própria; sem z-index, o menu de alertas ficava por baixo da área principal. */
 body > header.coreHeader { position: relative; z-index: 40; }
 
-/* ===== Logo Conatus no cabeçalho (substitui o ícone circular e o texto "Conatus Core") =====
-   Duas peças lado a lado: símbolo e bloco de texto ("CONATUS" + subtítulo). O símbolo é maior que o texto, como no
-   original; o conjunto (~200 px) cabe sobre o menu lateral de 220 px. O cabeçalho tem 68 px para acomodá-la. */
-body > header.coreHeader { height: 68px; }
-.layout { height: calc(100dvh - 68px); }
-.coreBrand { gap: 7px; }
-.coreBrand img { display: block; width: auto; }
-.coreBrand img.coreBrandSymbol { height: 58px; }
-.coreBrand img.coreBrandWord { height: 42px; }
+/* ===== Marca no cabeçalho: símbolo branco da Conatus + nome em texto, com a última palavra ("Core") em azul ===== */
+.coreBrand { gap: 12px; }
+.coreBrand img.coreBrandSymbol { display: block; height: 38px; width: auto; }
+.coreBrand strong { font-size: 17px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.coreBrand strong span { color: var(--conatus-accent); }
 @media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
-  body > header.coreHeader { height: 56px; }
-  .layout { height: calc(100dvh - 56px); }
-  .coreBrand { gap: 6px; }
-  .coreBrand img.coreBrandSymbol { height: 48px; }
-  .coreBrand img.coreBrandWord { height: 35px; }
-}
-@media (max-height: 500px) and (pointer: coarse) {
-  body > header.coreHeader { height: 46px; }
-  .layout { height: calc(100dvh - 46px); }
-  .coreBrand img.coreBrandSymbol { height: 40px; }
-  .coreBrand img.coreBrandWord { height: 29px; }
+  .coreBrand { gap: 9px; }
+  .coreBrand img.coreBrandSymbol { height: 32px; }
+  .coreBrand strong { font-size: 14px; }
 }
 /* Item ativo do menu lateral: ao passar o mouse, mantém o realce suave (não o azul cheio dos botões de ação). */
 .coreMenu button.active:hover { background: rgb(56 189 248 / 22%); }
