@@ -33,6 +33,7 @@
       <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
       <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
       <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-report" viewBox="0 0 24 24"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4M9 17h6"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     </svg>
     <header class="coreHeader">
@@ -63,6 +64,8 @@
           <span><strong id="coreUserName">Operador</strong><small id="coreUserRole">Simulação</small></span>
         </div>
         <!-- Botões usados pelos scripts (Sobre e Tela cheia); no layout Conatus Core ficam no menu lateral e na barra da vista. -->
+        <!-- Só no celular: abre a folha com o cenário, o estado dos sistemas e o Copilot. -->
+        <button id="sheetBtn" class="sheetBtn" aria-expanded="false" aria-controls="mobileSheet"><i></i><span id="sheetBtnText">Cenário</span></button>
         <button class="desktop legacyHeaderBtn" id="aboutBtn">Sobre</button
         ><button class="desktop legacyHeaderBtn" id="fullBtn">Tela cheia</button
         ><button id="mobileBtn" aria-expanded="false">Menu</button>
@@ -76,7 +79,7 @@
         <p class="apiStatus" id="apiStatus"><i></i><span>Verificando conexão…</span></p>
         <div class="coreMenu">
           <button data-nav="cenarios" class="active"><svg><use href="#i-scenario" /></svg>Cenários</button>
-          <button class="soon" disabled title="Em breve" aria-label="Treinamentos (em breve)"><svg><use href="#i-training" /></svg>Treinamentos</button>
+          <button data-nav="treinamentos"><svg><use href="#i-training" /></svg>Treinamentos</button>
           <button data-nav="explorar"><svg><use href="#i-compass" /></svg>Explorar e controles</button>
           <button data-nav="equipamentos"><svg><use href="#i-box" /></svg>Equipamentos</button>
           <button class="soon" disabled title="Em breve" aria-label="Procedimentos (em breve)"><svg><use href="#i-file" /></svg>Procedimentos</button>
@@ -266,7 +269,7 @@
           <span class="scnIcon"><svg><use href="#i-file" /></svg></span>
           <div>
             <small>Cenário em execução</small>
-            <strong id="scnName">—</strong>
+            <select id="scnSelect" class="scnSelect" aria-label="Cenário"></select>
             <p id="scnDesc"></p>
           </div>
         </div>
@@ -286,9 +289,15 @@
             <div class="scnRail"><i id="scnRailFill"></i></div>
             <ol id="scnEvents"></ol>
           </div>
-          <button id="scnRestart" class="iconBtn" aria-label="Reiniciar cenário" title="Reiniciar cenário"
-            ><svg><use href="#i-restart" /></svg></button
-          >
+          <div class="scnControls">
+            <button id="scnSpeed" class="speedBtn" aria-label="Velocidade da simulação: 1 vez" title="Velocidade da simulação">1×</button>
+            <button id="scnReport" class="iconBtn" aria-label="Relatório do cenário" title="Relatório do cenário"
+              ><svg><use href="#i-report" /></svg></button
+            >
+            <button id="scnRestart" class="iconBtn" aria-label="Reiniciar cenário" title="Reiniciar cenário"
+              ><svg><use href="#i-restart" /></svg></button
+            >
+          </div>
         </div>
       </section>
       </main>
@@ -312,6 +321,33 @@
         <p class="demoNote">Conceito de interface • Dados demonstrativos</p>
       </div>
     </div>
+    <!-- No celular, a barra do cenário e o painel direito são movidos para esta folha (js/integracao/cenario.js). -->
+    <div id="mobileSheet" class="mobileSheet" hidden>
+      <div class="sheetHead"><strong>Cenário e sistemas</strong><button id="sheetClose" class="iconBtn" aria-label="Fechar"><svg><use href="#i-close" /></svg></button></div>
+      <div id="mobileSheetBody" class="sheetBody"></div>
+    </div>
+    <dialog id="reportDialog">
+      <header>
+        <h2>Relatório do cenário</h2>
+        <button data-close="reportDialog">Fechar</button>
+      </header>
+      <div id="reportBody" class="reportBody"></div>
+      <div class="toolFooter">
+        <button id="reportExport">Exportar relatório (CSV)</button>
+      </div>
+      <p class="note">Simulação demonstrativa: tempos e consequências são exemplos para treinamento, sem ligação com sistemas reais.</p>
+    </dialog>
+    <dialog id="trainingDialog">
+      <header>
+        <h2>Treinamentos</h2>
+        <button data-close="trainingDialog">Fechar</button>
+      </header>
+      <p class="small">Escolha um cenário para praticar. Ao terminar, o relatório fica guardado neste computador.</p>
+      <div id="trainingList" class="resultList"></div>
+      <h3 class="dialogSub">Histórico de relatórios</h3>
+      <div id="historyList" class="resultList"></div>
+      <div class="toolFooter"><button id="historyClear">Limpar histórico</button></div>
+    </dialog>
     <dialog id="aboutDialog">
       <header>
         <h2>Integração e premissas</h2>
@@ -446,5 +482,6 @@
     <script type="text/x-depois-do-three" src="js/integracao/interface.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/cenario-visual.js"></script>
     <script type="text/x-depois-do-three" src="js/integracao/cenario.js"></script>
+    <script type="text/x-depois-do-three" src="js/integracao/treinamento.js"></script>
   </body>
 </html>
