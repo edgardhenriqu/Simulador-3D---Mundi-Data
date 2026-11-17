@@ -130,6 +130,7 @@
       $('scenarioBar').scrollIntoView({block: 'nearest'});
     },
     explorar: () => setPanel(!body.classList.contains('panel-open')),
+    treinamentos: () => window.treinamentoUI?.abrirTreinamentos(), // treinamento.js
     equipamentos: () => openSearch(''),
     historico: () => $('viewsBtn').click(),
     sobre: () => $('aboutBtn').click()
@@ -187,6 +188,8 @@
         w = 360;
       c.width = w;
       c.height = Math.round((w * cv.height) / cv.width) || 200;
+      // Desenha o quadro na hora: fora de um quadro recém-desenhado, a cópia da vista 3D sai preta.
+      window.renderModel?.();
       c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
       $('coreSnapshot').src = c.toDataURL('image/jpeg', 0.82);
       $('coreSnapshot').hidden = false;

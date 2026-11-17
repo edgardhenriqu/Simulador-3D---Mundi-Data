@@ -48,6 +48,6 @@ WebGL-capable browser with graphics acceleration.
 repository on purpose, but web mode never serves it. Access to these documents is
 planned for logged-in users only; replace the web-mode block in `server.cjs` with
 an authentication check when login exists.
-Until then, library links to PDFs and previews return 404 in web mode. The
+The viewer does not display these documents (there is no document library in the interface), so nothing in the page links to them. The
 model's embedded floor images are included. Do not remove the block or upload
 these documents elsewhere without the owner's approval.

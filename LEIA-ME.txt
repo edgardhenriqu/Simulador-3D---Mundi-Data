@@ -8,9 +8,19 @@ O runtime Node.js está incluído; não é necessário instalar ferramentas de p
 
 LAYOUT
 Cabeçalho com busca de equipamentos e alertas; menu lateral com Cenários, Explorar e controles, Equipamentos,
-Histórico e vistas e Sobre o modelo (Treinamentos e Procedimentos aparecem desabilitados, em breve); barra da vista com pavimento, Navegar, Camadas, Medir e Expandir.
+Treinamentos, Histórico e vistas e Sobre o modelo (Procedimentos aparece desabilitado, em breve); barra da vista com pavimento, Navegar, Camadas, Medir e Expandir.
 Abaixo da vista, o cenário em execução; à direita, o estado dos sistemas (verde, âmbar ou vermelho) e o Conatus Copilot.
 O cenário, o estado dos sistemas, os alertas e o assistente são DEMONSTRATIVOS: não há ligação com sensores ou sistemas reais.
+
+CENÁRIOS DE TREINAMENTO
+Pressione iniciar na barra abaixo da vista, ou abra o cenário em Treinamentos.
+O botão 1× alterna a velocidade (1×, 2× e 5×); clicar em um marco da linha do tempo leva a simulação até ele.
+O Copilot sugere ações: aprove ou recuse. As decisões têm consequência — podem atrasar os próximos eventos,
+mudar o estado dos sistemas e gerar alertas. Nem toda sugestão deve ser aceita; algumas têm prazo para resposta.
+Durante a falha, a vista escurece, o caminho da energia fica vermelho e as baterias mostram a autonomia restante.
+Ao final abre o relatório, com as decisões, o tempo de resposta e o resultado; ele pode ser exportado em CSV
+e fica no histórico de Treinamentos, guardado neste computador.
+Em telas estreitas e no celular, o botão do cenário no cabeçalho abre uma folha com o cenário, os sistemas e o Copilot.
 Medir: clique em dois pontos do pavimento; a distância usa a escala nominal da planta e é aproximada.
 
 EXPLORAR
